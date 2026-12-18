@@ -239,8 +239,15 @@ match under the three decodings. Grey bands: retraining noise floor.}
 %   +\vEraserTypeGxiCompRelchange\% (grad x input), but sufficiency also gets worse
 %   (\vEraserTypeAttnUncSuff{} -> \vEraserTypeAttnEgSuff; \vEraserTypeGxiUncSuff{} -> \vEraserTypeGxiEgSuff).
 % NOTE: one seed, one checkpoint pair, no CI. Report as mixed evidence (claim C7 is weak).
-% NOTE: do not report the BANHADEX plausibility numbers from NB3 (word-piece vs word bug);
-%   use the rescored ones only if analysis/rescore_nb3_plausibility.py has been run.
+\input{tables/tab_plausibility.tex}
+% TODO: plausibility against BANHADEX human explanations (Table~\ref{tab:plausibility}): at word
+%   level, grad x input finds the gold words far above chance (F1 \vBhxPlausUncGxiWordMaxFOne{} vs
+%   random \vBhxPlausUncGxiRandomFOne), attention less so (\vBhxPlausUncAttnWordMaxFOne); EG does not
+%   change plausibility (Delta F1 \vBhxPlausDeltaGxiDeltaFOne, 95\% CI
+%   [\vBhxPlausDeltaGxiCiNineFiveLow, \vBhxPlausDeltaGxiCiNineFiveHigh]).
+% NOTE: never report the original NB3 numbers as plausibility (they compare WordPiece pieces with
+%   whole words); the NB3 column is there only to show the size of that bias. Gold words are a
+%   proxy (explanation words that also occur in the comment). One seed.
 
 \begin{figure}[t]
 \centering

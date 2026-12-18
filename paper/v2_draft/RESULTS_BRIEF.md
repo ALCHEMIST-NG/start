@@ -46,7 +46,7 @@ loss improves hate-speech detection". Two framings fit the data:
 | C4 | They lower joint exact match under every decoding: −1.0 to −2.8 pp, negative in all 3 seeds for all 4 losses, bootstrap CIs exclude 0. The loss comes from benign comments (exact on benign −1.7 to −4.2 pp), while exact on hateful comments is unchanged. Higher λ lowers exact match (ρ = −0.89). | `tab:blp_stats`, `tab:exact_decomp`, `fig_consistency_tradeoff`, `fig_lambda_sweep` | Strong for additive and exact-semantic (beyond noise floor 0.65 pp). Moderate for EG (−0.99 pp). |
 | C5 | Decoding-time consistency is free and better. Rule repair on the unconstrained model: 1C 0.7143, exact 0.5567, CVR 0. Calibrated legal argmax: 0.7136 / 0.5540 / 0, and ECE 0.037 → 0.023. Every loss-trained model, under any decoding, has lower exact match than unconstrained + repair. | `tab:blp_main`, `tab:blp_stats` (mixed rows in `stats/blp_ttests_matched.csv`) | Strong |
 | C6 | It generalises. XLM-R: EG lowers 1C (−0.0073, p = 0.005) and exact (−2.5 pp, p = 0.001) and halves CVR (1.67% → 0.82%). BANHADEX: EG lowers exact (−2.2 pp, p = 0.018), and the multi-label rule is almost never broken anyway (unconstrained CVR 0.17%). | `tab:xlmr`, `tab:banhadex` | Strong |
-| C7 | Faithfulness: EG raises ERASER comprehensiveness on the Type head (AOPC +8.4% attention, +11.3% G×I) but also worsens sufficiency (0.106 → 0.112, 0.095 → 0.104). Target/Severity heads change little (|Δ| ≤ 0.006). | `tab:eraser`, `fig_eraser_type` | Weak: one seed, one checkpoint pair, no CI. Report as "mixed". |
+| C7 | Faithfulness: EG raises ERASER comprehensiveness on the Type head (AOPC +8.4% attention, +11.3% G×I) but also worsens sufficiency (0.106 → 0.112, 0.095 → 0.104). Target/Severity heads change little (|Δ| ≤ 0.006). Plausibility on BANHADEX (rescored, word level): G×I finds the gold words well above chance (F1 0.401 unconstrained / 0.406 EG vs random 0.247), attention less so (0.316 / 0.311 vs 0.245). EG does not change plausibility (ΔF1 +0.006 [−0.012, +0.023] G×I; −0.004 [−0.026, +0.016] attention). | `tab:eraser`, `fig_eraser_type`, `tab:plausibility` | Weak: one seed, one checkpoint pair, no CI for ERASER. Report as "mixed" (faithfulness) and "no change" (plausibility). |
 | C8 | Small LLMs are far below the encoder on the 1,000-comment slice. Best LLM 1C 0.648 (QLoRA, free generation) vs BanglaBERT 0.709 and all-None 0.608. 6 of 12 LLM settings are below all-None. Qwen2.5-3B answers all-None on 86.9% of comments. Rule-constrained decoding (L2a/L2b) guarantees CVR = 0 by construction, but accuracy does not improve. Schema-constrained decoding (L1) *raises* TigerLLM's CVR to 9.7%. | `tab:llm`, `fig_llm_ladder`, `stats/llm_all_none_share.csv` | Strong for prompted models. QLoRA L1/L2 rows are affected by a prompt-boundary bug (§5): do not interpret them. |
 
 ### Statistics to report (already computed)
@@ -74,7 +74,7 @@ The v1 paper is `Overleaf v284/main.tex` on Drive. Every headline claim in v1 ha
 | Target F1 +0.0250 (p = 0.0062) | **Not reproduced.** Target macro-F1 0.5738 (unc) vs 0.5744 (EG), 0.5717 (additive). |
 | CVR → 0.003% (99.9% eliminated) | **Partly.** The additive loss reaches 0.05%, EG 0.60%. Decoding reaches 0% for any model. |
 | +12.4% ERASER AOPC; exp4 best sufficiency 0.0745 | **Different evidence.** Comprehensiveness AOPC +8–11% on the Type head, but sufficiency gets worse. One seed. The exp3/exp4 rationale-decoder models do not exist in v2. |
-| 2,000 human-verified Bengali explanations, LSTM rationale decoder (exp3/exp4) | **Not in v2.** Drop it, or keep it only as a dataset contribution backed by its own documentation. BANHADEX's human explanations are used instead (NB3 plausibility, provisional). |
+| 2,000 human-verified Bengali explanations, LSTM rationale decoder (exp3/exp4) | **Not in v2.** Drop it, or keep it only as a dataset contribution backed by its own documentation. BANHADEX's human explanations are used instead (word-level plausibility, `tab:plausibility`). |
 | Grammar-constrained TigerLLM: 100% schema, 5.60% CVR | **Replaced.** L1 schema-constrained TigerLLM: 100% schema, 9.7% CVR. Type-first rule decoding (L2a): 0% by construction. TituLM and BanglaLLaMA are not in v2. Qwen2.5-3B and QLoRA-TigerLLM are new. |
 | 5-class taxonomy (Profane merged into Abusive, Sexism renamed Gender Hate) | **Changed.** v2 keeps the official 6 Type classes. 5-class numbers are in `stats/blp_main_mean_std.csv` (`official_1c_5cls`) for comparison only. |
 | Training: CLS pooling, γ = 2, inverse-frequency α, batch 16, lr 2e-5, 10 epochs, λ 0.01→1 over 10 epochs | **Changed.** See §4. |
@@ -155,12 +155,16 @@ Ordered by impact on the paper:
    together. The token boundary differs, so the scored continuation is off-distribution.
    L0 (generation) is fine. Either re-run NB4 Part 2 scoring with matched boundaries, or
    report only L0 for QLoRA.
-2. **NB3 plausibility metric compares WordPiece pieces with whole words.** A piece like
-   "##দের" can never match. The numbers in `banhadex_plausibility_nb3.json` are biased
-   downwards and should not be reported. `analysis/rescore_nb3_plausibility.py` fixes this
-   (word-level merge plus a random baseline). It needs the BanglaBERT tokenizer from
-   huggingface.co; see the commit message / chat for its status. The gold "evidence words"
-   are only explanation ∩ comment word overlap: describe it as a proxy.
+2. **NB3 plausibility metric compares WordPiece pieces with whole words.** RESOLVED by re-scoring.
+   A piece like "##দের" can never match a word, so the numbers in `banhadex_plausibility_nb3.json` are biased
+   downwards (G×I F1 0.267 → 0.401 at word level). `analysis/rescore_nb3_plausibility.py` recomputes the attributions
+   from the NB3 seed-42 checkpoints (CPU) and first re-implements NB3's metric unchanged: it reproduces the JSON exactly
+   (difference 0.0000 in all 4 cells), which validates the pipeline. Results: `tab:plausibility`,
+   `stats/banhadex_plausibility_{rescored,eg_vs_unc,items}.csv`, macros `\vBhxPlaus…`. 427 of the 500 comments have at least
+   one gold word; 92.6% of gold words exist as a merged word. Word ranking by max over pieces is the pre-chosen primary
+   variant. Sum over pieces gives the same conclusions (well above random; EG−unconstrained CIs include 0). NB3's token
+   selection mapped to words is also well above random (no CI computed for its EG−unconstrained difference). The gold "evidence words"
+   are only explanation ∩ comment overlap: describe them as a proxy. Never report the `\vBhxPlausProvisional…` macros.
 3. **"5-shot" is 6-shot** (six demonstrations, one per Type). Call it 6-shot or few-shot.
 4. **No chat template for the instruct LLMs.** This may understate Qwen2.5-3B. Name it as a
    limitation, or re-run with `apply_chat_template`.
@@ -187,7 +191,7 @@ Ordered by impact on the paper:
   shifts. A threshold-tuned unconstrained baseline that matches the losses' hate recall was
   not run. It would show whether the losses add anything beyond a bias shift. Cheap to
   compute from the saved logits; this would be a good addition.
-* ERASER is applied to a mean-pooled encoder with attention and G×I attributions only.
+* ERASER and plausibility use a mean-pooled encoder with attention and G×I attributions only, one seed.
   Faithfulness conclusions do not transfer to other attributors.
 * LLM results: small models, a single prompt, no chat template, 4-bit Qwen, a 1,000-comment slice.
 * BANHADEX: rule violations are nearly absent in the gold data and the baseline, so the
@@ -212,7 +216,7 @@ Skeleton with every table and figure wired in: `main.tex`.
    6.1 Main BLP results: `tab:blp_main`, `tab:blp_stats`, `fig_consistency_tradeoff`.
    6.2 Why exact match drops: `tab:exact_decomp`, `fig_lambda_sweep`, `tab:ablations`.
    6.3 Generalisation: `tab:xlmr`, `tab:banhadex`.
-   6.4 Faithfulness: `tab:eraser`, `fig_eraser_type`.
+   6.4 Faithfulness and plausibility: `tab:eraser`, `fig_eraser_type`, `tab:plausibility`.
    6.5 LLMs: `tab:llm`, `fig_llm_ladder`.
 7. **Discussion.** When to prefer decoding; the losses as a recall knob; v1 lessons
    (recipe bugs can produce fake gains). Consider a short "reproducibility note".
@@ -251,6 +255,7 @@ Drive in `docs/references/BanHADEX_ACL2026.pdf`), and the TigerLLM model card.
 # data: kaggle datasets download adityaroy2004/banglahateml-v2-data --unzip -p DATA
 python analysis/validation/validate_nb12.py results/v2 DATA/BanglaMultiHate   # expects test.csv, dev.csv
 python analysis/validation/validate_nb34.py results/v2 <dir with test.csv, banhadex_test.json, v2_ids.csv>
+python analysis/rescore_nb3_plausibility.py --ckpt_dir <dir with NB3 ml_*_seed42.pt> --data_dir DATA   # CPU (4 cores) ~30 min; needs huggingface.co
 python analysis/build_manuscript_assets.py --data_dir DATA
 python analysis/make_figures.py
 cd paper/v2_draft && pdflatex assets_preview.tex   # every table and figure on a few pages

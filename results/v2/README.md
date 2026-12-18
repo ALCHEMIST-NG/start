@@ -69,5 +69,7 @@ Some things cannot be re-derived from these files:
 * `nb3/results_nb3/banhadex_runs_nb3.csv`, `ml_*_test_logits.npz`
   (`zh/zc/zt` = hateful/category/target logits), `banhadex_plausibility_nb3.json`.
 * `nb4/results_nb4/llm_v2_summary.{csv,json}`, `predictions/<model>__<level>.csv`
-  (`raw_output` is cut at 200 characters).
+  (`raw_output` is cut at 200 characters). Comments are referenced by `id` only; no dataset
+  comment text is stored. `raw_output` does hold model-generated Bengali text: TigerLLM
+  often continues the prompt with invented "Comment: …" lines, some of them offensive.
 * `*/…log`: Kaggle stdout/stderr logs (JSON lines).

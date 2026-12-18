@@ -715,26 +715,27 @@ def plausibility():
     S, C = pd.read_csv(f), pd.read_csv(fc)
     src = "paper/v2_draft/stats/banhadex_plausibility_rescored.csv"
     L = [r"\begin{table}[t]", r"\centering",
-         r"\caption{Plausibility of BANHADEX rationales (seed 42; first " + f"{int(S.n_items.iloc[0])}" +
-         r" hateful test comments with a human explanation). Gold words: content words shared by the comment and the explanation "
+         r"\caption{Plausibility of BANHADEX rationales (seed 42). Of the first 500 hateful test comments with a human explanation, the " +
+         f"{int(S.n_items.iloc[0])}" + r" with at least one gold word are scored. Gold words: content words shared by the comment and the explanation "
          r"(a proxy for human rationales). Words are ranked by the maximum attribution over their WordPiece pieces and the top 20\% are kept. "
          r"Random: expected score of choosing the same number of words at random. NB3: the original metric, which compares pieces with whole words "
-         r"and is biased downwards. $\Delta$: EG minus unconstrained on the same items, 95\% bootstrap CI.}",
-         r"\label{tab:plausibility}", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{llccccc}", r"\toprule",
-         r"Attributor & Model & NB3 F1 & P & R & F1 $\uparrow$ & Random F1 \\"]
+         r"and is biased downwards. $\Delta$F1: EG minus unconstrained on the same items, with a 95\% bootstrap CI.}",
+         r"\label{tab:plausibility}", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{llcccccc}", r"\toprule",
+         r"Attributor & Model & NB3 F1 & P & R & F1 $\uparrow$ & Random F1 & $\Delta$F1 [95\% CI] \\"]
     for attr, alab, ak in [("attention", "Attention", "attn"), ("grad_x_input", "G$\\times$I", "gxi")]:
         L.append(r"\midrule")
+        c = C[(C.attributor == attr) & (C.metric == "word_max")].iloc[0]
         for i, (mo, mlab, mk) in enumerate([("ml_unconstrained", "Unconstrained", "unc"), ("ml_entropy_gated_semantic", "EG", "eg")]):
             r = S[(S.model == mo) & (S.attributor == attr)].iloc[0]
+            dcell = "--" if mk == "unc" else f"${c.delta_f1:+.4f}$ [${c.ci95_low:+.3f}$, ${c.ci95_high:+.3f}$]"
             L.append(f"{alab if i == 0 else ''} & {mlab} & {r.nb3_original_f1:.4f} & {r.word_max_p:.4f} & {r.word_max_r:.4f} & "
-                     f"{r.word_max_f1:.4f} & {r.random_f1:.4f} \\\\")
-            for c in ["word_max_p", "word_max_r", "word_max_f1", "word_sum_f1", "token_to_word_f1", "random_f1", "nb3_original_f1",
-                      "nb3_reproduction_abs_diff_f1", "gold_coverage"]:
-                reg(f"bhx.plaus.{mk}.{ak}.{c}", r[c], src, "seed 42, word-level rescoring")
-        c = C[(C.attributor == attr) & (C.metric == "word_max")].iloc[0]
-        L.append(f" & $\\Delta$ EG$-$Unc. & & & & {c.delta_f1:+.4f} [{c.ci95_low:+.4f}, {c.ci95_high:+.4f}] & \\\\")
+                     f"{r.word_max_f1:.4f} & {r.random_f1:.4f} & {dcell} \\\\")
+            for col in ["word_max_p", "word_max_r", "word_max_f1", "word_sum_f1", "token_to_word_f1", "random_f1", "nb3_original_f1",
+                        "nb3_reproduction_abs_diff_f1", "gold_coverage"]:
+                reg(f"bhx.plaus.{mk}.{ak}.{col}", r[col], src, "seed 42, word-level rescoring")
         for k in ["delta_f1", "ci95_low", "ci95_high"]:
             reg(f"bhx.plaus.delta.{ak}.{k}", c[k], "paper/v2_draft/stats/banhadex_plausibility_eg_vs_unc.csv", "EG minus unc, word_max F1", "+.4f")
+    reg("bhx.plaus.n_items", int(S.n_items.iloc[0]), src, "items with >=1 gold word (of 500)")
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     write_table("tab_plausibility", L)
 

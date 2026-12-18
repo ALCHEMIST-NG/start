@@ -4241,6 +4241,264 @@
   "note": "PROVISIONAL: subword pieces compared with whole words, see brief",
   "fmt": null
  },
+ "bhx.plaus.unc.attn.word_max_p": {
+  "value": 0.38624409028390294,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.unc.attn.word_max_r": {
+  "value": 0.32835954053752653,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.unc.attn.word_max_f1": {
+  "value": 0.31552852508907064,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.unc.attn.word_sum_f1": {
+  "value": 0.34438574619729045,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.unc.attn.token_to_word_f1": {
+  "value": 0.3554015144477163,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.unc.attn.random_f1": {
+  "value": 0.24527955379467303,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.unc.attn.nb3_original_f1": {
+  "value": 0.25957636484224167,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.unc.attn.nb3_reproduction_abs_diff_f1": {
+  "value": 0.0,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.unc.attn.gold_coverage": {
+  "value": 0.9262518122002898,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.attn.word_max_p": {
+  "value": 0.37110060119427796,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.attn.word_max_r": {
+  "value": 0.33547916434333297,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.attn.word_max_f1": {
+  "value": 0.3112268163790412,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.attn.word_sum_f1": {
+  "value": 0.33082998570669053,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.attn.token_to_word_f1": {
+  "value": 0.3385731578059779,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.attn.random_f1": {
+  "value": 0.24622139615800376,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.attn.nb3_original_f1": {
+  "value": 0.24431732351218713,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.attn.nb3_reproduction_abs_diff_f1": {
+  "value": 0.0,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.attn.gold_coverage": {
+  "value": 0.9262518122002898,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.delta.attn.delta_f1": {
+  "value": -0.004301708710029417,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_eg_vs_unc.csv",
+  "note": "EG minus unc, word_max F1",
+  "fmt": "+.4f"
+ },
+ "bhx.plaus.delta.attn.ci95_low": {
+  "value": -0.025821829808260446,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_eg_vs_unc.csv",
+  "note": "EG minus unc, word_max F1",
+  "fmt": "+.4f"
+ },
+ "bhx.plaus.delta.attn.ci95_high": {
+  "value": 0.016265792170358895,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_eg_vs_unc.csv",
+  "note": "EG minus unc, word_max F1",
+  "fmt": "+.4f"
+ },
+ "bhx.plaus.unc.gxi.word_max_p": {
+  "value": 0.4783857568400894,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.unc.gxi.word_max_r": {
+  "value": 0.4276021337496747,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.unc.gxi.word_max_f1": {
+  "value": 0.4007250464097137,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.unc.gxi.word_sum_f1": {
+  "value": 0.3982180705214181,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.unc.gxi.token_to_word_f1": {
+  "value": 0.4226953043568998,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.unc.gxi.random_f1": {
+  "value": 0.24654182605595726,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.unc.gxi.nb3_original_f1": {
+  "value": 0.26685097485588033,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.unc.gxi.nb3_reproduction_abs_diff_f1": {
+  "value": 0.0,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.unc.gxi.gold_coverage": {
+  "value": 0.9262518122002898,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.gxi.word_max_p": {
+  "value": 0.4819125514090385,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.gxi.word_max_r": {
+  "value": 0.4395273409910413,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.gxi.word_max_f1": {
+  "value": 0.40624637642133166,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.gxi.word_sum_f1": {
+  "value": 0.39255182221155493,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.gxi.token_to_word_f1": {
+  "value": 0.41684767007335094,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.gxi.random_f1": {
+  "value": 0.24677643273660352,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.gxi.nb3_original_f1": {
+  "value": 0.2601376221120101,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.gxi.nb3_reproduction_abs_diff_f1": {
+  "value": 0.0,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.eg.gxi.gold_coverage": {
+  "value": 0.9262518122002898,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "seed 42, word-level rescoring",
+  "fmt": null
+ },
+ "bhx.plaus.delta.gxi.delta_f1": {
+  "value": 0.00552133001161793,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_eg_vs_unc.csv",
+  "note": "EG minus unc, word_max F1",
+  "fmt": "+.4f"
+ },
+ "bhx.plaus.delta.gxi.ci95_low": {
+  "value": -0.012389528693513402,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_eg_vs_unc.csv",
+  "note": "EG minus unc, word_max F1",
+  "fmt": "+.4f"
+ },
+ "bhx.plaus.delta.gxi.ci95_high": {
+  "value": 0.023408200482608107,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_eg_vs_unc.csv",
+  "note": "EG minus unc, word_max F1",
+  "fmt": "+.4f"
+ },
+ "bhx.plaus.n_items": {
+  "value": 427,
+  "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
+  "note": "items with >=1 gold word (of 500)",
+  "fmt": null
+ },
  "llm.tiger.L0.valid_schema_pct": {
   "value": 86.5,
   "source": "results/v2/nb4/results_nb4/llm_v2_summary.csv",
