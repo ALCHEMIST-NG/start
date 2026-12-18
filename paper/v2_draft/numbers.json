@@ -3035,6 +3035,306 @@
   "note": "3-seed mean, argmax",
   "fmt": null
  },
+ "thr.add.loss.hate_recall": {
+  "value": 0.8138158387652656,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.add.shift.hate_recall": {
+  "value": 0.8190604630253989,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.add.loss.joint_exact_match": {
+  "value": 0.528921568627451,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.add.shift.joint_exact_match": {
+  "value": 0.5278104575163399,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.add.loss.official_1c": {
+  "value": 0.708921568627451,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.add.shift.official_1c": {
+  "value": 0.7101742919389978,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.add.loss.avg_macro_f1": {
+  "value": 0.5746970480831949,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.add.shift.avg_macro_f1": {
+  "value": 0.5761244171798753,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.add.loss.cvr_pct": {
+  "value": 0.0457516339869281,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.add.shift.cvr_pct": {
+  "value": 0.23202614379084965,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.add.delta": {
+  "value": -0.31119805077711743,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "mean logit shift",
+  "fmt": "+.2f"
+ },
+ "thr.add.exact.p": {
+  "value": 0.42999857006381315,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "paired t-test loss vs shift, exact match",
+  "fmt": ".2f"
+ },
+ "thr.exact.loss.hate_recall": {
+  "value": 0.8085712145051324,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.exact.shift.hate_recall": {
+  "value": 0.8137409155615494,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.exact.loss.joint_exact_match": {
+  "value": 0.5311437908496731,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.exact.shift.joint_exact_match": {
+  "value": 0.5302941176470588,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.exact.loss.official_1c": {
+  "value": 0.7100762527233114,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.exact.shift.official_1c": {
+  "value": 0.7105555555555555,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.exact.loss.avg_macro_f1": {
+  "value": 0.5702722856930414,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.exact.shift.avg_macro_f1": {
+  "value": 0.5760658694927691,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.exact.loss.cvr_pct": {
+  "value": 0.23856209150326801,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.exact.shift.cvr_pct": {
+  "value": 0.2973856209150327,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.exact.delta": {
+  "value": -0.28255217522382736,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "mean logit shift",
+  "fmt": "+.2f"
+ },
+ "thr.exact.exact.p": {
+  "value": 0.6376284623302703,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "paired t-test loss vs shift, exact match",
+  "fmt": ".2f"
+ },
+ "thr.eg.loss.hate_recall": {
+  "value": 0.7886416423166255,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.eg.shift.hate_recall": {
+  "value": 0.7921630328912864,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.eg.loss.joint_exact_match": {
+  "value": 0.5398039215686276,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.eg.shift.joint_exact_match": {
+  "value": 0.5398039215686276,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.eg.loss.official_1c": {
+  "value": 0.7115795206971677,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.eg.shift.official_1c": {
+  "value": 0.7120261437908496,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.eg.loss.avg_macro_f1": {
+  "value": 0.5710647803254235,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.eg.shift.avg_macro_f1": {
+  "value": 0.5757152165556171,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.eg.loss.cvr_pct": {
+  "value": 0.5980392156862745,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.eg.shift.cvr_pct": {
+  "value": 0.5588235294117648,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.eg.delta": {
+  "value": -0.16471364721655846,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "mean logit shift",
+  "fmt": "+.2f"
+ },
+ "thr.eg.exact.p": {
+  "value": 0.9999999999999876,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "paired t-test loss vs shift, exact match",
+  "fmt": ".2f"
+ },
+ "thr.cross.loss.hate_recall": {
+  "value": 0.7941110361879073,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.cross.shift.hate_recall": {
+  "value": 0.7986813516145951,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.cross.loss.joint_exact_match": {
+  "value": 0.5353921568627451,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.cross.shift.joint_exact_match": {
+  "value": 0.53718954248366,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.cross.loss.official_1c": {
+  "value": 0.7104030501089325,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.cross.shift.official_1c": {
+  "value": 0.7117320261437908,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.cross.loss.avg_macro_f1": {
+  "value": 0.5694798676129272,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.cross.shift.avg_macro_f1": {
+  "value": 0.5758249939994459,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.cross.loss.cvr_pct": {
+  "value": 1.1797385620915033,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "thr.cross.shift.cvr_pct": {
+  "value": 0.49346405228758167,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, raw, threshold-matched unconstrained",
+  "fmt": null
+ },
+ "thr.cross.delta": {
+  "value": -0.1875001279016336,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "mean logit shift",
+  "fmt": "+.2f"
+ },
+ "thr.cross.exact.p": {
+  "value": 0.7517454941064825,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "paired t-test loss vs shift, exact match",
+  "fmt": ".2f"
+ },
+ "thr.max_abs_exact_gap": {
+  "value": 0.0017973856209149153,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "max |exact(loss) - exact(shift)| over methods, 3-seed means",
+  "fmt": null
+ },
+ "thr.max_abs_onec_gap": {
+  "value": 0.0013289760348583757,
+  "source": "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv",
+  "note": "max |1C(loss) - 1C(shift)| over methods, 3-seed means",
+  "fmt": null
+ },
  "diag.buggy.official_1c": {
   "value": 0.47297385620915033,
   "source": "results/v2/nb1/results_nb1/diag_v1_buggy_focal_cls_s42.json",
@@ -3387,6 +3687,12 @@
   "value": 0.00431372549019593,
   "source": "paper/v2_draft/stats/noise_floor.csv",
   "note": "max |delta| over the 3 pairs",
+  "fmt": ".4f"
+ },
+ "noise_floor.exact.max_abs": {
+  "value": 0.006470588235294117,
+  "source": "paper/v2_draft/stats/noise_floor.csv",
+  "note": "joint exact match",
   "fmt": ".4f"
  },
  "noise_floor.cvr.max_abs": {
@@ -4498,6 +4804,126 @@
   "source": "paper/v2_draft/stats/banhadex_plausibility_rescored.csv",
   "note": "items with >=1 gold word (of 500)",
   "fmt": null
+ },
+ "bhx.ttest.exact.joint_exact_match.delta": {
+  "value": -0.005554109172958399,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "raw",
+  "fmt": "+.4f"
+ },
+ "bhx.ttest.exact.joint_exact_match.p": {
+  "value": 0.09254085108134578,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "raw",
+  "fmt": ".3f"
+ },
+ "bhx.ttest.exact.mean_macro_f1.delta": {
+  "value": -0.002244939023595127,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "raw",
+  "fmt": "+.4f"
+ },
+ "bhx.ttest.exact.mean_macro_f1.p": {
+  "value": 0.20126682877436186,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "raw",
+  "fmt": ".3f"
+ },
+ "bhx.ttest.exact.cvr_pct.delta": {
+  "value": -0.16488761607220345,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "raw",
+  "fmt": "+.4f"
+ },
+ "bhx.ttest.exact.cvr_pct.p": {
+  "value": 0.03417572122683712,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "raw",
+  "fmt": ".3f"
+ },
+ "bhx.ttest.exact.binary_macro_f1.delta": {
+  "value": -0.002059103423369272,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "raw",
+  "fmt": "+.4f"
+ },
+ "bhx.ttest.exact.binary_macro_f1.p": {
+  "value": 0.3068653064689906,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "raw",
+  "fmt": ".3f"
+ },
+ "bhx.ttest.eg.joint_exact_match.delta": {
+  "value": -0.021522173045213866,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "raw",
+  "fmt": "+.4f"
+ },
+ "bhx.ttest.eg.joint_exact_match.p": {
+  "value": 0.018327836976408607,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "raw",
+  "fmt": ".3f"
+ },
+ "bhx.ttest.eg.mean_macro_f1.delta": {
+  "value": -0.004423054579587249,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "raw",
+  "fmt": "+.4f"
+ },
+ "bhx.ttest.eg.mean_macro_f1.p": {
+  "value": 0.2458630252910812,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "raw",
+  "fmt": ".3f"
+ },
+ "bhx.ttest.eg.cvr_pct.delta": {
+  "value": -0.10413954699297061,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "raw",
+  "fmt": "+.4f"
+ },
+ "bhx.ttest.eg.cvr_pct.p": {
+  "value": 0.12011730987188027,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "raw",
+  "fmt": ".3f"
+ },
+ "bhx.ttest.eg.binary_macro_f1.delta": {
+  "value": -0.005637283488072316,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "raw",
+  "fmt": "+.4f"
+ },
+ "bhx.ttest.eg.binary_macro_f1.p": {
+  "value": 0.024835687122727594,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "raw",
+  "fmt": ".3f"
+ },
+ "xlmr.ttest.official_1c.delta": {
+  "value": -0.0073420479302831465,
+  "source": "paper/v2_draft/stats/xlmr_ttests.csv",
+  "note": "EG minus unc, raw",
+  "fmt": "+.4f"
+ },
+ "xlmr.ttest.joint_exact_match.delta": {
+  "value": -0.025326797385620898,
+  "source": "paper/v2_draft/stats/xlmr_ttests.csv",
+  "note": "EG minus unc, raw",
+  "fmt": "+.4f"
+ },
+ "xlmr.ttest.cvr_pct.delta": {
+  "value": -0.8529411764705882,
+  "source": "paper/v2_draft/stats/xlmr_ttests.csv",
+  "note": "EG minus unc, raw",
+  "fmt": "+.4f"
+ },
+ "xlmr.ttest.avg_macro_f1.delta": {
+  "value": 0.0015955291770792062,
+  "source": "paper/v2_draft/stats/xlmr_ttests.csv",
+  "note": "EG minus unc, raw",
+  "fmt": "+.4f"
  },
  "llm.tiger.L0.valid_schema_pct": {
   "value": 86.5,

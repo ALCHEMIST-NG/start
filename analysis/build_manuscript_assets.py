@@ -148,7 +148,7 @@ def tex_escape(s: str) -> str:
     return s.replace("\\", r"\textbackslash{}").replace("_", r"\_").replace("%", r"\%").replace("&", r"\&").replace("#", r"\#")
 
 
-FIT_COLUMN = {"tab_xlmr", "tab_banhadex", "tab_llm", "tab_exact_decomposition", "tab_plausibility"}  # tables scaled to \columnwidth
+FIT_COLUMN = {"tab_xlmr", "tab_banhadex", "tab_llm", "tab_exact_decomposition", "tab_plausibility", "tab_threshold"}  # tables scaled to \columnwidth
 
 
 def write_table(name: str, lines: list[str]):
@@ -375,6 +375,35 @@ def nb1(args, data):
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     write_table("tab_blp_stats", L)
 
+    # ---- compact main-text table (single column) ----
+    def _cell(m, d, c, dg=4):
+        a = agg.loc[(m, d)]
+        return f"{a[(c, 'mean')]:.{dg}f}"
+    def _sig(m, d, c):
+        r = tt[(tt.comparison == f"{m} vs unconstrained") & (tt.decoding == d) & (tt.metric == c)]
+        return mark(r.p.iloc[0]) if len(r) else ""
+    L = [r"\begin{table}[t]", r"\centering",
+         r"\caption{BLP-2025 Subtask~1C test set ($n=10{,}200$), BanglaBERT, mean of three seeds. 1C: official score (mean per-head accuracy). "
+         r"Macro: mean macro-F1 of the three heads. Exact: joint exact match. CVR: share of rule violations. "
+         r"$^{*}p<0.05$, $^{**}p<0.01$ vs.\ unconstrained under the same decoding (paired $t$-test over seeds). "
+         r"Re-training one configuration moved 1C by up to \vNoiseFloorOneCMaxAbs{}.}",
+         r"\label{tab:main}", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{lcccc}", r"\toprule",
+         r"Model & 1C $\uparrow$ & Macro $\uparrow$ & Exact $\uparrow$ & CVR (\%) $\downarrow$ \\", r"\midrule",
+         r"\multicolumn{5}{l}{\textit{Training-time consistency (argmax decoding)}} \\"]
+    for m in METHODS:
+        a = agg.loc[(m, "raw")]
+        L.append(f"{METHOD_TEX[m]} & {pm(a[('official_1c','mean')], a[('official_1c','std')])}{_sig(m,'raw','official_1c')} & "
+                 f"{_cell(m,'raw','avg_macro_f1')}{_sig(m,'raw','avg_macro_f1')} & {_cell(m,'raw','joint_exact_match')}{_sig(m,'raw','joint_exact_match')} & "
+                 f"{a[('cvr_pct','mean')]:.2f}{_sig(m,'raw','cvr_pct')} \\\\")
+    L += [r"\midrule", r"\multicolumn{5}{l}{\textit{Decoding-time consistency (unconstrained model)}} \\"]
+    for d in ["repaired", "cal_legal_argmax"]:
+        a = agg.loc[("unconstrained", d)]
+        L.append(f"+ {DEC_TEX[d].lower()} & {pm(a[('official_1c','mean')], a[('official_1c','std')])} & {_cell('unconstrained', d, 'avg_macro_f1')} & "
+                 f"{_cell('unconstrained', d, 'joint_exact_match')} & 0.00 \\\\")
+    L += [r"\midrule", f"All-None predictor & {maj['official_1c']:.4f} & {maj['avg_macro_f1']:.4f} & {maj['joint_exact_match']:.4f} & 0.00 \\\\",
+          r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    write_table("tab_main", L)
+
     # ---- where does joint exact match change? hateful vs benign gold items (argmax) ----
     hb = []
     for m in METHODS:
@@ -413,6 +442,72 @@ def nb1(args, data):
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     write_table("tab_exact_decomposition", L)
     pd.DataFrame(trows).to_csv(OUT / "stats" / "blp_exact_decomposition_ttests.csv", index=False)
+
+    # ---- threshold-matched baseline: shift the unconstrained Type=None logit to each loss's dev hate recall ----
+    def _pred(d, split, delta=0.0, rep=False):
+        lt = d[f"{split}_lt"].copy()
+        lt[:, 0] += delta
+        pt, pg, ps = lt.argmax(1), d[f"{split}_lg"].argmax(1), d[f"{split}_ls"].argmax(1)
+        if rep:
+            pg, ps = pg.copy(), ps.copy()
+            pg[pt == 0] = 0
+            ps[pt == 0] = 0
+        return pt, pg, ps
+
+    def _recall(d, split, delta):
+        pt = _pred(d, split, delta)[0]
+        return (pt[d[f"{split}_yt"] != 0] != 0).mean()
+
+    th = []
+    for sd in SEEDS:
+        u = npz[f"unconstrained_seed{sd}"]
+        for m in METHODS[1:]:
+            c = npz[f"{m}_seed{sd}"]
+            target = _recall(c, "dev", 0.0)
+            lo, hi = -5.0, 5.0
+            for _ in range(60):  # recall falls as delta rises
+                mid = (lo + hi) / 2
+                lo, hi = (mid, hi) if _recall(u, "dev", mid) > target else (lo, mid)
+            delta = (lo + hi) / 2
+            for rep in (False, True):
+                for who, d, dl in (("loss", c, 0.0), ("shifted_unc", u, delta)):
+                    pt, pg, ps = _pred(d, "test", dl, rep)
+                    sc_ = score(yt, yg, ys, pt, pg, ps)
+                    h = yt != 0
+                    th.append({"method": m, "seed": sd, "decoding": "repaired" if rep else "raw", "model": who, "delta": delta,
+                               "dev_hate_recall_target": target, "hate_recall": (pt[h] != 0).mean(), "benign_specificity": (pt[~h] == 0).mean(),
+                               **{k: sc_[k] for k in ("official_1c", "avg_macro_f1", "joint_exact_match", "cvr_pct")}})
+    th = pd.DataFrame(th)
+    th.to_csv(OUT / "stats" / "blp_threshold_matched_per_seed.csv", index=False)
+    src_th = "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv"
+    L = [r"\begin{table}[t]", r"\centering",
+         r"\caption{A one-parameter threshold shift reproduces the consistency losses (BLP-2025 test, argmax decoding, 3-seed mean). "
+         r"For each loss and seed, a constant $\delta$ is added to the unconstrained model's Type$=$None logit so that its dev-set hate recall "
+         r"matches the loss-trained model's. Loss: the consistency-trained model. Shift: the shifted unconstrained model. "
+         r"$p$: paired $t$-test of exact match (loss vs.\ shift) over seeds.}",
+         r"\label{tab:threshold}", r"\scriptsize", r"\setlength{\tabcolsep}{2.4pt}", r"\begin{tabular}{lcccccccc}", r"\toprule",
+         r" & & \multicolumn{2}{c}{Hate recall} & \multicolumn{2}{c}{Exact $\uparrow$} & \multicolumn{2}{c}{Official 1C $\uparrow$} & \\",
+         r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}",
+         r"Method & $\bar\delta$ & Loss & Shift & Loss & Shift & Loss & Shift & $p$ \\", r"\midrule"]
+    trow, trow1 = [], []
+    for m in METHODS[1:]:
+        g = th[(th.method == m) & (th.decoding == "raw")]
+        a, b = g[g.model == "loss"].sort_values("seed"), g[g.model == "shifted_unc"].sort_values("seed")
+        p = stats.ttest_rel(a.joint_exact_match.values, b.joint_exact_match.values).pvalue
+        L.append(f"{METHOD_TEX[m]} & {b.delta.mean():+.2f} & {a.hate_recall.mean():.3f} & {b.hate_recall.mean():.3f} & "
+                 f"{a.joint_exact_match.mean():.4f} & {b.joint_exact_match.mean():.4f} & {a.official_1c.mean():.4f} & {b.official_1c.mean():.4f} & {p:.2f} \\\\")
+        k = short[m]
+        for col in ("hate_recall", "joint_exact_match", "official_1c", "avg_macro_f1", "cvr_pct"):
+            reg(f"thr.{k}.loss.{col}", a[col].mean(), src_th, "3-seed mean, raw")
+            reg(f"thr.{k}.shift.{col}", b[col].mean(), src_th, "3-seed mean, raw, threshold-matched unconstrained")
+        reg(f"thr.{k}.delta", b.delta.mean(), src_th, "mean logit shift", "+.2f")
+        reg(f"thr.{k}.exact.p", p, src_th, "paired t-test loss vs shift, exact match", ".2f")
+        trow.append(abs(a.joint_exact_match.mean() - b.joint_exact_match.mean()))
+        trow1.append(abs(a.official_1c.mean() - b.official_1c.mean()))
+    reg("thr.max_abs_exact_gap", max(trow), src_th, "max |exact(loss) - exact(shift)| over methods, 3-seed means")
+    reg("thr.max_abs_onec_gap", max(trow1), src_th, "max |1C(loss) - 1C(shift)| over methods, 3-seed means")
+    L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    write_table("tab_threshold", L)
 
     # ---- diagnostics (seed 42) ----
     diag = pd.read_csv(R1 / "diagnostics_nb1.csv").set_index("run_id")
@@ -570,6 +665,7 @@ def nb2(args, ctx):
     reg("noise_floor.oneC", d1, "paper/v2_draft/stats/noise_floor.csv", "unconstrained seed42, NB2 rerun minus NB1", "+.4f")
     reg("noise_floor.oneC.max_abs", nf[nf.metric == "official_1c"].delta.abs().max(), "paper/v2_draft/stats/noise_floor.csv",
         "max |delta| over the 3 pairs", ".4f")
+    reg("noise_floor.exact.max_abs", nf[nf.metric == "joint_exact_match"].delta.abs().max(), "paper/v2_draft/stats/noise_floor.csv", "joint exact match", ".4f")
     reg("noise_floor.cvr.max_abs", nf[nf.metric == "cvr_pct"].delta.abs().max(), "paper/v2_draft/stats/noise_floor.csv", "pp", ".2f")
 
     # ---- XLM-R ----
@@ -704,6 +800,48 @@ def nb3(args, data):
             for m in ["p20", "r20", "f1_20"]:
                 reg(f"bhx.plaus.provisional.{lab}.{ak}.{m}", P[mk][attr][m], "results/v2/nb3/results_nb3/banhadex_plausibility_nb3.json",
                     "PROVISIONAL: subword pieces compared with whole words, see brief")
+
+
+def generalization():
+    """XLM-R (BLP-2025) and BANHADEX in one compact table, argmax/threshold decoding."""
+    X = pd.read_csv(OUT / "stats" / "xlmr_mean_std.csv", header=[0, 1], index_col=[0, 1])
+    XT = pd.read_csv(OUT / "stats" / "xlmr_ttests.csv")
+    B = pd.read_csv(OUT / "stats" / "banhadex_mean_std.csv", header=[0, 1], index_col=[0, 1])
+    BT = pd.read_csv(OUT / "stats" / "banhadex_ttests.csv")
+    def xs(c):
+        return mark(XT[(XT.decoding == "raw") & (XT.metric == c)].p.iloc[0])
+    def bs(mo, c):
+        return mark(BT[(BT.comparison == f"{mo} vs ml_unconstrained") & (BT.decoding == "raw") & (BT.metric == c)].p.iloc[0])
+    xkey = [k for k in X.index if k[1] == "raw"]
+    unc = [k for k in xkey if "none" in k[0] or "unconstrained" in k[0]][0]
+    eg = [k for k in xkey if "entropy" in k[0]][0]
+    L = [r"\begin{table}[t]", r"\centering",
+         r"\caption{Second backbone and second dataset (test sets, mean of three seeds, argmax or 0.5-threshold decoding). "
+         r"Score: Official 1C for XLM-R on BLP-2025; mean macro-F1 of the hateful, category and target heads for BANHADEX "
+         r"($n=3{,}841$; rule: not hateful $\Rightarrow$ no category and no target). $^{*}p<0.05$, $^{**}p<0.01$ vs.\ unconstrained.}",
+         r"\label{tab:general}", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{llccc}", r"\toprule",
+         r"Setting & Model & Score $\uparrow$ & Exact $\uparrow$ & CVR (\%) $\downarrow$ \\", r"\midrule"]
+    for i, (k, lab) in enumerate([(unc, "Unconstrained"), (eg, "EG")]):
+        r = X.loc[k]
+        sg = (lambda c: xs(c)) if lab == "EG" else (lambda c: "")
+        L.append(f"{'XLM-R, BLP-2025' if i == 0 else ''} & {lab} & {r[('official_1c','mean')]:.4f}{sg('official_1c')} & "
+                 f"{r[('joint_exact_match','mean')]:.4f}{sg('joint_exact_match')} & {r[('cvr_pct','mean')]:.2f}{sg('cvr_pct')} \\\\")
+    L.append(r"\midrule")
+    for i, (mo, lab) in enumerate([("ml_unconstrained", "Unconstrained"), ("ml_exact_semantic", "Exact semantic"), ("ml_entropy_gated_semantic", "EG")]):
+        r = B.loc[(mo, "raw")]
+        sg = (lambda c: "") if mo == "ml_unconstrained" else (lambda c, mo=mo: bs(mo, c))
+        L.append(f"{'BanglaBERT, BANHADEX' if i == 0 else ''} & {lab} & {r[('mean_macro_f1','mean')]:.4f}{sg('mean_macro_f1')} & "
+                 f"{r[('joint_exact_match','mean')]:.4f}{sg('joint_exact_match')} & {r[('cvr_pct','mean')]:.2f}{sg('cvr_pct')} \\\\")
+    for mo, k in [("ml_exact_semantic", "exact"), ("ml_entropy_gated_semantic", "eg")]:
+        for c in ["joint_exact_match", "mean_macro_f1", "cvr_pct", "binary_macro_f1"]:
+            r = BT[(BT.comparison == f"{mo} vs ml_unconstrained") & (BT.decoding == "raw") & (BT.metric == c)].iloc[0]
+            reg(f"bhx.ttest.{k}.{c}.delta", r.delta_mean, "paper/v2_draft/stats/banhadex_ttests.csv", "raw", "+.4f")
+            reg(f"bhx.ttest.{k}.{c}.p", r.p, "paper/v2_draft/stats/banhadex_ttests.csv", "raw", ".3f")
+    for c in ["official_1c", "joint_exact_match", "cvr_pct", "avg_macro_f1"]:
+        r = XT[(XT.decoding == "raw") & (XT.metric == c)].iloc[0]
+        reg(f"xlmr.ttest.{c}.delta", r.delta_mean, "paper/v2_draft/stats/xlmr_ttests.csv", "EG minus unc, raw", "+.4f")
+    L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    write_table("tab_general", L)
 
 
 def plausibility():
@@ -882,6 +1020,7 @@ def main():
     nb2(args, ctx)
     nb3(args, data)
     plausibility()
+    generalization()
     nb4(args, ctx)
     write_registry()
     print(f"tables: {sorted(p.name for p in (OUT / 'tables').glob('*.tex'))}")

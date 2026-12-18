@@ -1,0 +1,18 @@
+{
+  "id": "nahidgazi/nb6-qlora-rescore",
+  "title": "NB6_QLoRA_Rescore",
+  "code_file": "nb6-qlora-rescore.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": ["gpu"],
+  "dataset_sources": ["adityaroy2004/banglahateml-v2-data"],
+  "kernel_sources": ["nahidgazi/nb4-banhateml"],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4"
+}
