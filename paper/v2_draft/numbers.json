@@ -4925,6 +4925,810 @@
   "note": "EG minus unc, raw",
   "fmt": "+.4f"
  },
+ "low.thr.max_abs_exact_gap": {
+  "value": 0.0034640522875816204,
+  "source": "paper/v2_draft/stats/lowdata_threshold_matched_per_seed.csv",
+  "note": "max |exact(loss)-exact(shift)| over 5/10/25% and add/EG, 3-seed means",
+  "fmt": null
+ },
+ "low.thr.max_abs_onec_gap": {
+  "value": 0.0028758169934640643,
+  "source": "paper/v2_draft/stats/lowdata_threshold_matched_per_seed.csv",
+  "note": "max |1C(loss)-1C(shift)| over 5/10/25% and add/EG, 3-seed means",
+  "fmt": null
+ },
+ "low.f5.unc.official_1c": {
+  "value": 0.6585729847494552,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f5.unc.avg_macro_f1": {
+  "value": 0.4541037086861212,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f5.unc.joint_exact_match": {
+  "value": 0.49637254901960787,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f5.unc.cvr_pct": {
+  "value": 0.0,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": ".2f"
+ },
+ "low.f5.unc.rep.joint_exact_match": {
+  "value": 0.49637254901960787,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, repaired",
+  "fmt": null
+ },
+ "low.f5.add.official_1c": {
+  "value": 0.6577015250544662,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f5.add.avg_macro_f1": {
+  "value": 0.44978339333881395,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f5.add.joint_exact_match": {
+  "value": 0.47650326797385617,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f5.add.cvr_pct": {
+  "value": 0.0,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": ".2f"
+ },
+ "low.f5.add.rep.joint_exact_match": {
+  "value": 0.47650326797385617,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, repaired",
+  "fmt": null
+ },
+ "low.f5.add.shift.joint_exact_match": {
+  "value": 0.47647058823529415,
+  "source": "paper/v2_draft/stats/lowdata_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, threshold-matched unc",
+  "fmt": null
+ },
+ "low.f5.add.delta.official_1c": {
+  "value": -0.0008714596949890666,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f5.add.p.official_1c": {
+  "value": 0.7359002333151328,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f5.add.delta.avg_macro_f1": {
+  "value": -0.004320315347307276,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f5.add.p.avg_macro_f1": {
+  "value": 0.021886368157385334,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f5.add.delta.joint_exact_match": {
+  "value": -0.01986928104575166,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f5.add.p.joint_exact_match": {
+  "value": 0.04318031451794608,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f5.add.delta.cvr_pct": {
+  "value": 0.0,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.2f"
+ },
+ "low.f5.add.p.cvr_pct": {
+  "value": 1.0,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f5.eg.official_1c": {
+  "value": 0.6565468409586056,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f5.eg.avg_macro_f1": {
+  "value": 0.45387405212457016,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f5.eg.joint_exact_match": {
+  "value": 0.47823529411764704,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f5.eg.cvr_pct": {
+  "value": 0.0,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": ".2f"
+ },
+ "low.f5.eg.rep.joint_exact_match": {
+  "value": 0.47823529411764704,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, repaired",
+  "fmt": null
+ },
+ "low.f5.eg.shift.joint_exact_match": {
+  "value": 0.4763398692810457,
+  "source": "paper/v2_draft/stats/lowdata_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, threshold-matched unc",
+  "fmt": null
+ },
+ "low.f5.eg.delta.official_1c": {
+  "value": -0.002026143790849644,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f5.eg.p.official_1c": {
+  "value": 0.026324794002597674,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f5.eg.delta.avg_macro_f1": {
+  "value": -0.0002296565615510134,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f5.eg.p.avg_macro_f1": {
+  "value": 0.9403427330552284,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f5.eg.delta.joint_exact_match": {
+  "value": -0.018137254901960814,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f5.eg.p.joint_exact_match": {
+  "value": 0.007863414317541062,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f5.eg.delta.cvr_pct": {
+  "value": 0.0,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.2f"
+ },
+ "low.f5.eg.p.cvr_pct": {
+  "value": 1.0,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f10.unc.official_1c": {
+  "value": 0.6752941176470588,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f10.unc.avg_macro_f1": {
+  "value": 0.5124427039340028,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f10.unc.joint_exact_match": {
+  "value": 0.5036601307189542,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f10.unc.cvr_pct": {
+  "value": 0.11111111111111112,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": ".2f"
+ },
+ "low.f10.unc.rep.joint_exact_match": {
+  "value": 0.5042483660130719,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, repaired",
+  "fmt": null
+ },
+ "low.f10.add.official_1c": {
+  "value": 0.6727342047930284,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f10.add.avg_macro_f1": {
+  "value": 0.5086076550767978,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f10.add.joint_exact_match": {
+  "value": 0.48591503267973857,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f10.add.cvr_pct": {
+  "value": 0.0,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": ".2f"
+ },
+ "low.f10.add.rep.joint_exact_match": {
+  "value": 0.48591503267973857,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, repaired",
+  "fmt": null
+ },
+ "low.f10.add.shift.joint_exact_match": {
+  "value": 0.48794117647058827,
+  "source": "paper/v2_draft/stats/lowdata_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, threshold-matched unc",
+  "fmt": null
+ },
+ "low.f10.add.delta.official_1c": {
+  "value": -0.002559912854030455,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f10.add.p.official_1c": {
+  "value": 0.08511817965006944,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f10.add.delta.avg_macro_f1": {
+  "value": -0.0038350488572049257,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f10.add.p.avg_macro_f1": {
+  "value": 0.04544435072179446,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f10.add.delta.joint_exact_match": {
+  "value": -0.017745098039215645,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f10.add.p.joint_exact_match": {
+  "value": 0.010761558755143312,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f10.add.delta.cvr_pct": {
+  "value": -0.11111111111111112,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.2f"
+ },
+ "low.f10.add.p.cvr_pct": {
+  "value": 0.1536945222993523,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f10.eg.official_1c": {
+  "value": 0.6735838779956427,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f10.eg.avg_macro_f1": {
+  "value": 0.5107763697757114,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f10.eg.joint_exact_match": {
+  "value": 0.48954248366013076,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f10.eg.cvr_pct": {
+  "value": 0.0,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": ".2f"
+ },
+ "low.f10.eg.rep.joint_exact_match": {
+  "value": 0.48954248366013076,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, repaired",
+  "fmt": null
+ },
+ "low.f10.eg.shift.joint_exact_match": {
+  "value": 0.4919934640522876,
+  "source": "paper/v2_draft/stats/lowdata_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, threshold-matched unc",
+  "fmt": null
+ },
+ "low.f10.eg.delta.official_1c": {
+  "value": -0.0017102396514160716,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f10.eg.p.official_1c": {
+  "value": 0.41275061532247614,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f10.eg.delta.avg_macro_f1": {
+  "value": -0.0016663341582913531,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f10.eg.p.avg_macro_f1": {
+  "value": 0.33677141250863185,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f10.eg.delta.joint_exact_match": {
+  "value": -0.014117647058823476,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f10.eg.p.joint_exact_match": {
+  "value": 0.03592081356198002,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f10.eg.delta.cvr_pct": {
+  "value": -0.11111111111111112,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.2f"
+ },
+ "low.f10.eg.p.cvr_pct": {
+  "value": 0.1536945222993523,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f25.unc.official_1c": {
+  "value": 0.6964923747276689,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f25.unc.avg_macro_f1": {
+  "value": 0.5455480887283517,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f25.unc.joint_exact_match": {
+  "value": 0.5336274509803922,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f25.unc.cvr_pct": {
+  "value": 1.1568627450980393,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": ".2f"
+ },
+ "low.f25.unc.rep.joint_exact_match": {
+  "value": 0.5395424836601307,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, repaired",
+  "fmt": null
+ },
+ "low.f25.add.official_1c": {
+  "value": 0.6975490196078432,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f25.add.avg_macro_f1": {
+  "value": 0.5433261409732043,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f25.add.joint_exact_match": {
+  "value": 0.5276470588235295,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f25.add.cvr_pct": {
+  "value": 0.08823529411764706,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": ".2f"
+ },
+ "low.f25.add.rep.joint_exact_match": {
+  "value": 0.5281372549019608,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, repaired",
+  "fmt": null
+ },
+ "low.f25.add.shift.joint_exact_match": {
+  "value": 0.5242483660130719,
+  "source": "paper/v2_draft/stats/lowdata_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, threshold-matched unc",
+  "fmt": null
+ },
+ "low.f25.add.delta.official_1c": {
+  "value": 0.0010566448801743178,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f25.add.p.official_1c": {
+  "value": 0.8016782855920574,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f25.add.delta.avg_macro_f1": {
+  "value": -0.002221947755147428,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f25.add.p.avg_macro_f1": {
+  "value": 0.28694163773998377,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f25.add.delta.joint_exact_match": {
+  "value": -0.005980392156862783,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f25.add.p.joint_exact_match": {
+  "value": 0.5215011680353102,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f25.add.delta.cvr_pct": {
+  "value": -1.0686274509803924,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.2f"
+ },
+ "low.f25.add.p.cvr_pct": {
+  "value": 0.2553609404075029,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f25.eg.official_1c": {
+  "value": 0.6930610021786493,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f25.eg.avg_macro_f1": {
+  "value": 0.5455378927666897,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f25.eg.joint_exact_match": {
+  "value": 0.5242483660130719,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f25.eg.cvr_pct": {
+  "value": 0.41830065359477125,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": ".2f"
+ },
+ "low.f25.eg.rep.joint_exact_match": {
+  "value": 0.5262745098039215,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, repaired",
+  "fmt": null
+ },
+ "low.f25.eg.shift.joint_exact_match": {
+  "value": 0.5207843137254903,
+  "source": "paper/v2_draft/stats/lowdata_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, threshold-matched unc",
+  "fmt": null
+ },
+ "low.f25.eg.delta.official_1c": {
+  "value": -0.003431372549019559,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f25.eg.p.official_1c": {
+  "value": 0.439947560042399,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f25.eg.delta.avg_macro_f1": {
+  "value": -1.0195961661962905e-05,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f25.eg.p.avg_macro_f1": {
+  "value": 0.9946845721670006,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f25.eg.delta.joint_exact_match": {
+  "value": -0.00937908496732028,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f25.eg.p.joint_exact_match": {
+  "value": 0.36629767081314807,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f25.eg.delta.cvr_pct": {
+  "value": -0.738562091503268,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.2f"
+ },
+ "low.f25.eg.p.cvr_pct": {
+  "value": 0.25595876187638134,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f100.unc.official_1c": {
+  "value": 0.7135403050108932,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f100.unc.avg_macro_f1": {
+  "value": 0.5736239662171728,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f100.unc.joint_exact_match": {
+  "value": 0.549673202614379,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f100.unc.cvr_pct": {
+  "value": 1.375816993464052,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": ".2f"
+ },
+ "low.f100.unc.rep.joint_exact_match": {
+  "value": 0.5566666666666666,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, repaired",
+  "fmt": null
+ },
+ "low.f100.add.official_1c": {
+  "value": 0.708921568627451,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f100.add.avg_macro_f1": {
+  "value": 0.5746970480831949,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f100.add.joint_exact_match": {
+  "value": 0.528921568627451,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f100.add.cvr_pct": {
+  "value": 0.0457516339869281,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": ".2f"
+ },
+ "low.f100.add.rep.joint_exact_match": {
+  "value": 0.5292156862745098,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, repaired",
+  "fmt": null
+ },
+ "low.f100.add.shift.joint_exact_match": {
+  "value": 0.5278104575163399,
+  "source": "paper/v2_draft/stats/lowdata_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, threshold-matched unc",
+  "fmt": null
+ },
+ "low.f100.add.delta.official_1c": {
+  "value": -0.004618736383442272,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f100.add.p.official_1c": {
+  "value": 0.272083428088824,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f100.add.delta.avg_macro_f1": {
+  "value": 0.001073081866022137,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f100.add.p.avg_macro_f1": {
+  "value": 0.5962088083025718,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f100.add.delta.joint_exact_match": {
+  "value": -0.02075163398692807,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f100.add.p.joint_exact_match": {
+  "value": 0.023893276914514733,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f100.add.delta.cvr_pct": {
+  "value": -1.3300653594771241,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.2f"
+ },
+ "low.f100.add.p.cvr_pct": {
+  "value": 0.015848247141719823,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f100.eg.official_1c": {
+  "value": 0.7115795206971677,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f100.eg.avg_macro_f1": {
+  "value": 0.5710647803254235,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f100.eg.joint_exact_match": {
+  "value": 0.5398039215686274,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": null
+ },
+ "low.f100.eg.cvr_pct": {
+  "value": 0.5980392156862745,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, raw",
+  "fmt": ".2f"
+ },
+ "low.f100.eg.rep.joint_exact_match": {
+  "value": 0.5423529411764706,
+  "source": "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv",
+  "note": "3-seed mean, repaired",
+  "fmt": null
+ },
+ "low.f100.eg.shift.joint_exact_match": {
+  "value": 0.5398039215686276,
+  "source": "paper/v2_draft/stats/lowdata_threshold_matched_per_seed.csv",
+  "note": "3-seed mean, threshold-matched unc",
+  "fmt": null
+ },
+ "low.f100.eg.delta.official_1c": {
+  "value": -0.0019607843137254832,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f100.eg.p.official_1c": {
+  "value": 0.29643470449831116,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f100.eg.delta.avg_macro_f1": {
+  "value": -0.002559185891749194,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f100.eg.p.avg_macro_f1": {
+  "value": 0.3015977043552206,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f100.eg.delta.joint_exact_match": {
+  "value": -0.009869281045751613,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.4f"
+ },
+ "low.f100.eg.p.joint_exact_match": {
+  "value": 0.05972370762604928,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
+ "low.f100.eg.delta.cvr_pct": {
+  "value": -0.7777777777777778,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "vs unc, raw",
+  "fmt": "+.2f"
+ },
+ "low.f100.eg.p.cvr_pct": {
+  "value": 0.02919390347213414,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "paired t-test vs unc, raw",
+  "fmt": ".3f"
+ },
  "llm.tiger.L0.valid_schema_pct": {
   "value": 86.5,
   "source": "results/v2/nb4/results_nb4/llm_v2_summary.csv",

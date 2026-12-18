@@ -54,7 +54,7 @@ tuned on the development set, reproduces each loss's exact match to within
 \vThrMaxAbsExactGap. The losses act as a bias towards hateful labels, not as added knowledge.
 Decoding the unconstrained model with rule repair or a calibrated search over the 76 legal
 label tuples removes every violation and keeps the best exact match. The pattern holds for
-XLM-R and for the multi-label BANHADEX dataset. Small generative LLMs stay far below the
+XLM-R, for the multi-label BANHADEX dataset and with as little as 5\% of the training data. Small generative LLMs stay far below the
 fine-tuned encoder, and constraining their output makes it valid but not accurate.
 \end{abstract}
 
@@ -85,8 +85,8 @@ practitioner use?
 
 We answer this question with a controlled study. We compare four training-time consistency
 losses with three decoding strategies on BLP-2025 Subtask~1C, over three seeds, and
-repeat the comparison with a second encoder (XLM-R) and a second, multi-label dataset
-(BANHADEX \cite{raquib2026banhadex}). We also measure how small generative LLMs behave
+repeat the comparison with a second encoder (XLM-R), a second, multi-label dataset
+(BANHADEX \cite{raquib2026banhadex}) and reduced training sets. We also measure how small generative LLMs behave
 under the same rule, and whether the losses change the model's token attributions. Our
 contributions are:
 \begin{itemize}
@@ -95,7 +95,8 @@ not improve the official score and consistently lower joint exact match.
 \item A mechanism: a one-parameter shift of the unconstrained model's \lnone{} threshold
 reproduces every loss's accuracy profile, so the losses mainly move the hate/benign boundary.
 \item Evidence that decoding-time consistency is free: rule repair or calibrated legal
-decoding gives zero violations with the best exact match, on both encoders and both datasets.
+decoding gives zero violations with the best exact match, on both encoders, both datasets
+and down to 5\% of the training data.
 \item An LLM decoding ladder and an explanation analysis that place these results in context.
 \end{itemize}
 
@@ -251,8 +252,8 @@ same configuration and seed.}
 \end{figure*}
 
 \subsection{Why exact match drops: the losses shift a threshold}
-Every term of the consistency losses is reduced by lowering $\pi=P(t{=}\lnone)$, so a model
-can satisfy them by calling more comments hateful. This is what happens. Hate recall rises
+Every consistency loss falls as $\pi=P(t{=}\lnone)$ falls, so a model can satisfy it by
+calling more comments hateful, and it does. Hate recall rises
 from \vDecompUncHateRecall{} to \vDecompAddHateRecall{} with the additive penalty, while the
 share of benign comments predicted as benign falls from \vDecompUncBenignSpecificity{} to
 \vDecompAddBenignSpecificity. Exact match on gold-hateful comments is unchanged
@@ -300,7 +301,21 @@ BANHADEX the unconstrained model breaks its rule on only \vBhxUncRawCvrPctMean\%
 comments, and EG lowers exact match by $\vBhxTtestEgJointExactMatchDelta$
 ($p=\vBhxTtestEgJointExactMatchP$).
 
-% TODO(NB5): low-data subsection goes here once nahidgazi/nb5-lowdata finishes.
+\subsection{Less training data}
+\input{tables/tab_lowdata.tex}
+A training-time constraint might help most when labels are scarce, since the rule then
+carries more information relative to the data. We retrain the unconstrained, additive and EG
+models on Type-stratified 5\%, 10\% and 25\% subsets of the training set, one subset per
+seed shared by all methods (Table~\ref{tab:lowdata}). Smaller training sets make the
+unconstrained model break the rule less often, not more: \vLowFOneZeroZeroUncCvrPct\% of
+test comments with all the data, \vLowFTwoFiveUncCvrPct\% at 25\% and
+\vLowFFiveUncCvrPct\% at 5\%. The losses then have nothing to fix, yet at 5\% they still
+lower exact match by $\vLowFFiveAddDeltaJointExactMatch$ (additive,
+$p=\vLowFFiveAddPJointExactMatch$) and $\vLowFFiveEgDeltaJointExactMatch$ (EG,
+$p=\vLowFFiveEgPJointExactMatch$). No loss raises Official 1C significantly at any size (EG lowers it by
+$\vLowFFiveEgDeltaOfficialOnec$ at 5\%, $p=\vLowFFiveEgPOfficialOnec$), and
+the threshold-shifted unconstrained model again matches each loss's exact match to within
+\vLowThrMaxAbsExactGap. Scarce labels do not change the conclusion.
 
 \subsection{Generative LLMs under the same rule}
 \input{tables/tab_llm.tex}
@@ -347,8 +362,8 @@ come from the baseline rather than from the method.
 The study has limits. Each configuration uses three seeds, so the $t$-tests have two
 degrees of freedom; we therefore also report bootstrap intervals and a retraining noise
 floor. The ablations and explanation analyses use one seed. Both datasets come from
-Bengali social media, and the rule we study is simple; more complex constraints, or
-settings with few labels, may favour training-time losses. The LLM results cover small
+Bengali social media, and the rule we study is simple; more complex constraints, which
+cannot be checked as cheaply at inference, may favour training-time losses. The LLM results cover small
 models, one prompt format and no chat template.
 
 \section{Conclusion}

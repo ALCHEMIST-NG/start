@@ -7,7 +7,7 @@ limitations, an outline and the reference problems.
 | File | What it is |
 |---|---|
 | `RESULTS_BRIEF.md` | The writing brief. Read first. |
-| `main.tex` | IEEEtran skeleton. Every table and figure is wired in; draft sentences use live macros; `% TODO` / `% NOTE` comments mark what to write and what to avoid. |
+| `main.tex` | Full 6-page IEEEtran manuscript (QPAIN). Every number is a live macro from `numbers.tex`; `\blindtrue` gives the anonymous version. |
 | `numbers.tex`, `numbers.json` | Every reported number as a LaTeX macro (`\vBlpUncRawOfficialOnecMean` → 0.7135) and as JSON with its source file. **Generated: do not edit.** |
 | `tables/*.tex` | 13 generated booktabs tables (`\input{tables/tab_….tex}`). **Generated.** |
 | `figures/*.pdf, *.png` | 5 generated figures (vector PDF for the paper, 300-dpi PNG for slides). **Generated.** |

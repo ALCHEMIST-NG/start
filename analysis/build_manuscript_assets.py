@@ -872,13 +872,52 @@ def lowdata():
                                "delta_per_seed": ";".join(f"{v:+.4f}" for v in x), "p": p})
     tt = pd.DataFrame(tt)
     tt.to_csv(OUT / "stats" / "lowdata_ttests.csv", index=False)
+
+    # threshold-matched unconstrained model at every size (same procedure as tab_threshold)
+    def _npz(fr, rid):
+        return np.load((R5 / "npz" / f"{rid}.npz") if fr < 1 else (V2 / "nb1" / "results_nb1" / "npz" / f"{rid}.npz"))
+
+    def _pt(d, split, delta):
+        lt = d[f"{split}_lt"].copy()
+        lt[:, 0] += delta
+        return lt.argmax(1)
+
+    th = []
+    for fr in sorted(allr.fraction.unique()):
+        tag = "" if fr == 1 else f"_f{int(round(fr * 100)):02d}"
+        for sd in SEEDS:
+            u = _npz(fr, f"unconstrained{tag}_seed{sd}")
+            for m in ["additive_v1", "entropy_gated_semantic"]:
+                c = _npz(fr, f"{m}{tag}_seed{sd}")
+                rec = lambda d, dl: (_pt(d, "dev", dl)[d["dev_yt"] != 0] != 0).mean()
+                target, lo, hi = rec(c, 0.0), -5.0, 5.0
+                for _ in range(60):
+                    mid = (lo + hi) / 2
+                    lo, hi = (mid, hi) if rec(u, mid) > target else (lo, mid)
+                delta = (lo + hi) / 2
+                yt, yg, ys = u["test_yt"], u["test_yg"], u["test_ys"]
+                for who, d, dl in (("loss", c, 0.0), ("shift", u, delta)):
+                    sc_ = score(yt, yg, ys, _pt(d, "test", dl), d["test_lg"].argmax(1), d["test_ls"].argmax(1))
+                    th.append({"fraction": fr, "seed": sd, "method": m, "model": who, "delta": delta,
+                               **{k: sc_[k] for k in ("official_1c", "avg_macro_f1", "joint_exact_match", "cvr_pct")}})
+    th = pd.DataFrame(th)
+    th.to_csv(OUT / "stats" / "lowdata_threshold_matched_per_seed.csv", index=False)
+    thm = th.groupby(["fraction", "method", "model"])[["joint_exact_match", "official_1c", "delta"]].mean()
+    gaps = [abs(thm.loc[(fr, m, "loss"), "joint_exact_match"] - thm.loc[(fr, m, "shift"), "joint_exact_match"])
+            for fr in sorted(allr.fraction.unique()) if fr < 1 for m in ["additive_v1", "entropy_gated_semantic"]]
+    gaps1 = [abs(thm.loc[(fr, m, "loss"), "official_1c"] - thm.loc[(fr, m, "shift"), "official_1c"])
+             for fr in sorted(allr.fraction.unique()) if fr < 1 for m in ["additive_v1", "entropy_gated_semantic"]]
+    srcth = "paper/v2_draft/stats/lowdata_threshold_matched_per_seed.csv"
+    reg("low.thr.max_abs_exact_gap", max(gaps), srcth, "max |exact(loss)-exact(shift)| over 5/10/25% and add/EG, 3-seed means")
+    reg("low.thr.max_abs_onec_gap", max(gaps1), srcth, "max |1C(loss)-1C(shift)| over 5/10/25% and add/EG, 3-seed means")
     sig = lambda fr, m, c, dec="raw": mark(tt[(tt.fraction == fr) & (tt.method == m) & (tt.metric == c) & (tt.decoding == dec)].p.iloc[0])
     L = [r"\begin{table}[t]", r"\centering",
          r"\caption{Consistency losses with less training data (BLP-2025 test, BanglaBERT, mean of three seeds, argmax decoding). "
          r"Each seed draws one Type-stratified subset that all methods share; development and test sets are the full official splits. "
-         r"Rep.: exact match after rule repair. $^{*}p<0.05$, $^{**}p<0.01$ vs.\ unconstrained at the same size.}",
-         r"\label{tab:lowdata}", r"\scriptsize", r"\setlength{\tabcolsep}{2.6pt}", r"\begin{tabular}{llccccc}", r"\toprule",
-         r"Train & Model & 1C $\uparrow$ & Macro $\uparrow$ & Exact $\uparrow$ & Rep. $\uparrow$ & CVR (\%) \\"]
+         r"Rep.: exact match after rule repair. Shift: exact match of the unconstrained model with its Type$=$None logit shifted to match the loss model's dev-set hate recall (as in Table~\ref{tab:threshold}). "
+         r"$^{*}p<0.05$, $^{**}p<0.01$ vs.\ unconstrained at the same size.}",
+         r"\label{tab:lowdata}", r"\scriptsize", r"\setlength{\tabcolsep}{2.6pt}", r"\begin{tabular}{llcccccc}", r"\toprule",
+         r"Train & Model & 1C $\uparrow$ & Macro $\uparrow$ & Exact $\uparrow$ & Shift & Rep. $\uparrow$ & CVR (\%) \\"]
     lab = {"unconstrained": "Unconstrained", "additive_v1": "Additive", "entropy_gated_semantic": "EG"}
     short = {"unconstrained": "unc", "additive_v1": "add", "entropy_gated_semantic": "eg"}
     for fr in sorted(allr.fraction.unique()):
@@ -888,13 +927,16 @@ def lowdata():
             r, rr = agg.loc[(fr, m, "raw")], agg.loc[(fr, m, "repaired")]
             g = (lambda c, dec="raw": "") if m == "unconstrained" else (lambda c, dec="raw", m=m, fr=fr: sig(fr, m, c, dec))
             head = f"{int(round(fr * 100))}\\% ({n:,})" if i == 0 else ""
+            shiftcell = "--" if m == "unconstrained" else f"{thm.loc[(fr, m, 'shift'), 'joint_exact_match']:.4f}"
             L.append(f"{head} & {lab[m]} & {r[('official_1c','mean')]:.4f}{g('official_1c')} & {r[('avg_macro_f1','mean')]:.4f}{g('avg_macro_f1')} & "
-                     f"{r[('joint_exact_match','mean')]:.4f}{g('joint_exact_match')} & {rr[('joint_exact_match','mean')]:.4f}{g('joint_exact_match','repaired')} & "
+                     f"{r[('joint_exact_match','mean')]:.4f}{g('joint_exact_match')} & {shiftcell} & {rr[('joint_exact_match','mean')]:.4f}{g('joint_exact_match','repaired')} & "
                      f"{r[('cvr_pct','mean')]:.2f}{g('cvr_pct')} \\\\")
             key = f"low.f{int(round(fr * 100))}.{short[m]}"
             for c in cols:
                 reg(f"{key}.{c}", r[(c, "mean")], src, "3-seed mean, raw", ".2f" if c == "cvr_pct" else None)
             reg(f"{key}.rep.joint_exact_match", rr[("joint_exact_match", "mean")], src, "3-seed mean, repaired")
+            if m != "unconstrained":
+                reg(f"{key}.shift.joint_exact_match", thm.loc[(fr, m, "shift"), "joint_exact_match"], srcth, "3-seed mean, threshold-matched unc")
             if m != "unconstrained":
                 for c in cols:
                     q = tt[(tt.fraction == fr) & (tt.method == m) & (tt.metric == c) & (tt.decoding == "raw")].iloc[0]

@@ -12,7 +12,7 @@ on Kaggle. Everything else is here unchanged.
 | `nb3/` | `nahidgazi/nb3-banhateml`, id 152861351 | BANHADEX multi-label transfer: 3 methods × 3 seeds, plus rationale plausibility (seed 42) | 11,625 s |
 | `nb4/` | `nahidgazi/nb4-banhateml`, id 152862009 | LLM decoding ladder L0/L1/L2a/L2b on a 1,000-item stratified slice: TigerLLM-1B-it 5-shot, Qwen2.5-3B-Instruct 5-shot, TigerLLM-1B QLoRA | 15,808 s |
 | `nb6/` | `nahidgazi/nb6-qlora-rescore` | Re-scores the NB4 QLoRA adapter at L1/L2a/L2b with prompt and answer tokenized separately (as in training); also re-runs NB4's original scoring in the same environment for a like-for-like comparison | GPU T4 |
-| `nb5/` | `nahidgazi/nb5-lowdata` | Low-data runs: 5/10/25% Type-stratified train subsets x 3 seeds x {unconstrained, additive_v1, entropy_gated_semantic} | (pending) |
+| `nb5/` | `nahidgazi/nb5-lowdata` | Low-data runs: 5/10/25% Type-stratified train subsets x 3 seeds x {unconstrained, additive_v1, entropy_gated_semantic} | 7,052 s (training) |
 
 All four kernels are private, ran on a T4 and use the dataset
 `adityaroy2004/banglahateml-v2-data`. The exact notebook sources that produced
