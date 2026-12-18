@@ -148,7 +148,7 @@ def tex_escape(s: str) -> str:
     return s.replace("\\", r"\textbackslash{}").replace("_", r"\_").replace("%", r"\%").replace("&", r"\&").replace("#", r"\#")
 
 
-FIT_COLUMN = {"tab_xlmr", "tab_banhadex", "tab_llm", "tab_exact_decomposition", "tab_plausibility", "tab_threshold"}  # tables scaled to \columnwidth
+FIT_COLUMN = {"tab_xlmr", "tab_banhadex", "tab_llm", "tab_exact_decomposition", "tab_plausibility", "tab_threshold", "tab_lowdata"}  # tables scaled to \columnwidth
 
 
 def write_table(name: str, lines: list[str]):
@@ -844,6 +844,66 @@ def generalization():
     write_table("tab_general", L)
 
 
+def lowdata():
+    """NB5: consistency losses with 5/10/25% of the training data (skipped until results/v2/nb5 exists)."""
+    R5 = V2 / "nb5" / "results_nb5"
+    if not (R5 / "lowdata_runs_nb5.csv").exists():
+        print("lowdata: results/v2/nb5 not found, table skipped")
+        return
+    src = "results/v2/nb5/results_nb5/lowdata_runs_nb5.csv"
+    d = pd.read_csv(R5 / "lowdata_runs_nb5.csv")
+    full = pd.read_csv(V2 / "nb1" / "results_nb1" / "all_runs_nb1.csv")
+    full = full[full.method.isin(["unconstrained", "additive_v1", "entropy_gated_semantic"])].assign(fraction=1.0, n_train=35522)
+    allr = pd.concat([d, full[d.columns.intersection(full.columns)]], ignore_index=True)
+    cols = ["official_1c", "avg_macro_f1", "joint_exact_match", "cvr_pct"]
+    agg = allr.groupby(["fraction", "method", "decoding"])[cols].agg(["mean", "std"])
+    agg.to_csv(OUT / "stats" / "lowdata_mean_std.csv")
+    tt = []
+    for fr in sorted(allr.fraction.unique()):
+        for dec in ["raw", "repaired"]:
+            b = allr[(allr.fraction == fr) & (allr.method == "unconstrained") & (allr.decoding == dec)].sort_values("seed")
+            for m in ["additive_v1", "entropy_gated_semantic"]:
+                a = allr[(allr.fraction == fr) & (allr.method == m) & (allr.decoding == dec)].sort_values("seed")
+                assert list(a.seed) == list(b.seed)
+                for c in cols:
+                    x = a[c].values - b[c].values
+                    t, p = stats.ttest_rel(a[c].values, b[c].values) if not np.allclose(x, 0) else (0.0, 1.0)
+                    tt.append({"fraction": fr, "decoding": dec, "method": m, "metric": c, "delta_mean": x.mean(),
+                               "delta_per_seed": ";".join(f"{v:+.4f}" for v in x), "p": p})
+    tt = pd.DataFrame(tt)
+    tt.to_csv(OUT / "stats" / "lowdata_ttests.csv", index=False)
+    sig = lambda fr, m, c, dec="raw": mark(tt[(tt.fraction == fr) & (tt.method == m) & (tt.metric == c) & (tt.decoding == dec)].p.iloc[0])
+    L = [r"\begin{table}[t]", r"\centering",
+         r"\caption{Consistency losses with less training data (BLP-2025 test, BanglaBERT, mean of three seeds, argmax decoding). "
+         r"Each seed draws one Type-stratified subset that all methods share; development and test sets are the full official splits. "
+         r"Rep.: exact match after rule repair. $^{*}p<0.05$, $^{**}p<0.01$ vs.\ unconstrained at the same size.}",
+         r"\label{tab:lowdata}", r"\scriptsize", r"\setlength{\tabcolsep}{2.6pt}", r"\begin{tabular}{llccccc}", r"\toprule",
+         r"Train & Model & 1C $\uparrow$ & Macro $\uparrow$ & Exact $\uparrow$ & Rep. $\uparrow$ & CVR (\%) \\"]
+    lab = {"unconstrained": "Unconstrained", "additive_v1": "Additive", "entropy_gated_semantic": "EG"}
+    short = {"unconstrained": "unc", "additive_v1": "add", "entropy_gated_semantic": "eg"}
+    for fr in sorted(allr.fraction.unique()):
+        L.append(r"\midrule")
+        n = int(allr[allr.fraction == fr].n_train.iloc[0])
+        for i, m in enumerate(["unconstrained", "additive_v1", "entropy_gated_semantic"]):
+            r, rr = agg.loc[(fr, m, "raw")], agg.loc[(fr, m, "repaired")]
+            g = (lambda c, dec="raw": "") if m == "unconstrained" else (lambda c, dec="raw", m=m, fr=fr: sig(fr, m, c, dec))
+            head = f"{int(round(fr * 100))}\\% ({n:,})" if i == 0 else ""
+            L.append(f"{head} & {lab[m]} & {r[('official_1c','mean')]:.4f}{g('official_1c')} & {r[('avg_macro_f1','mean')]:.4f}{g('avg_macro_f1')} & "
+                     f"{r[('joint_exact_match','mean')]:.4f}{g('joint_exact_match')} & {rr[('joint_exact_match','mean')]:.4f}{g('joint_exact_match','repaired')} & "
+                     f"{r[('cvr_pct','mean')]:.2f}{g('cvr_pct')} \\\\")
+            key = f"low.f{int(round(fr * 100))}.{short[m]}"
+            for c in cols:
+                reg(f"{key}.{c}", r[(c, "mean")], src, "3-seed mean, raw", ".2f" if c == "cvr_pct" else None)
+            reg(f"{key}.rep.joint_exact_match", rr[("joint_exact_match", "mean")], src, "3-seed mean, repaired")
+            if m != "unconstrained":
+                for c in cols:
+                    q = tt[(tt.fraction == fr) & (tt.method == m) & (tt.metric == c) & (tt.decoding == "raw")].iloc[0]
+                    reg(f"{key}.delta.{c}", q.delta_mean, "paper/v2_draft/stats/lowdata_ttests.csv", "vs unc, raw", "+.2f" if c == "cvr_pct" else "+.4f")
+                    reg(f"{key}.p.{c}", q.p, "paper/v2_draft/stats/lowdata_ttests.csv", "paired t-test vs unc, raw", ".3f")
+    L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    write_table("tab_lowdata", L)
+
+
 def plausibility():
     """Word-level BANHADEX plausibility from analysis/rescore_nb3_plausibility.py (skipped if it has not been run)."""
     f, fc = OUT / "stats" / "banhadex_plausibility_rescored.csv", OUT / "stats" / "banhadex_plausibility_eg_vs_unc.csv"
@@ -1021,6 +1081,7 @@ def main():
     nb3(args, data)
     plausibility()
     generalization()
+    lowdata()
     nb4(args, ctx)
     write_registry()
     print(f"tables: {sorted(p.name for p in (OUT / 'tables').glob('*.tex'))}")

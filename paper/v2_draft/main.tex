@@ -47,7 +47,7 @@ separate heads, so they can call a comment non-hateful and still give it a targe
 elevated severity. We ask whether this annotation rule should be enforced while training or
 while decoding. On the BLP-2025 Subtask~1C benchmark, a carefully trained BanglaBERT already
 breaks the rule on only \vBlpUncRawCvrPctMean\% of 10,200 test comments. Four training-time
-consistency losses, including two semantic-loss variants, lower this rate to as little as
+consistency losses, three of them built on semantic loss, lower this rate to as little as
 \vBlpAddRawCvrPctMean\%, but none improves the official score, and all of them lower joint
 exact match. We show why: a single shift of the unconstrained model's \lnone{} threshold,
 tuned on the development set, reproduces each loss's exact match to within
@@ -139,22 +139,22 @@ Eq.~\eqref{eq:rule}.
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[font=\scriptsize, >={Stealth[length=4pt]},
-  box/.style={draw=cink!60, rounded corners=2pt, align=center, inner sep=3pt, minimum height=0.55cm},
+  box/.style={draw=cink!60, rounded corners=2pt, align=center, inner sep=3pt, minimum height=0.5cm},
   hd/.style={box, minimum width=1.05cm}]
-\node[box, minimum width=1.6cm] (enc) {BanglaBERT\\mean pooling};
-\node[left=0.35cm of enc, align=center] (x) {Comment\\$x$};
-\node[hd, right=0.55cm of enc, yshift=0.62cm] (ht) {Type};
-\node[hd, right=0.55cm of enc] (hg) {Target};
-\node[hd, right=0.55cm of enc, yshift=-0.62cm] (hs) {Severity};
+\node[align=center] (x) {Comment\\$x$};
+\node[box, right=0.3cm of x, minimum width=1.5cm] (enc) {BanglaBERT\\mean pooling};
+\node[hd, right=0.45cm of enc, yshift=0.6cm] (ht) {Type};
+\node[hd, right=0.45cm of enc] (hg) {Target};
+\node[hd, right=0.45cm of enc, yshift=-0.6cm] (hs) {Severity};
+\node[draw=cink!35, dashed, rounded corners=3pt, inner sep=3pt, fit=(ht)(hg)(hs)] (heads) {};
 \draw[->] (x) -- (enc);
 \foreach \h in {ht,hg,hs} \draw[->] (enc.east) -- (\h.west);
-\node[box, draw=corange, text=cink, right=0.5cm of ht, yshift=0.1cm, minimum width=2.35cm] (tr)
-  {\textbf{Train it}: $\sum_h \ell_h + \lambda\,\mathcal{L}_{\mathrm{cons}}$};
-\node[box, draw=cblue, text=cink, right=0.5cm of hs, yshift=-0.1cm, minimum width=2.35cm] (de)
-  {\textbf{Decode it}: argmax $\mid$ repair\\$\mid$ legal argmax over $\legal$};
-\draw[->, corange] (ht.east) -- (tr.west);
-\draw[->, cblue] (hs.east) -- (de.west);
-\draw[->, cblue] (hg.east) -- ++(0.22,0) |- (de.west);
+\node[box, draw=corange, right=0.55cm of heads.north east, anchor=north west, yshift=0.15cm, text width=2.6cm] (tr)
+  {\textbf{Train it}\\$\sum_h \ell_h + \lambda\,\mathcal{L}_{\mathrm{cons}}$};
+\node[box, draw=cblue, right=0.55cm of heads.south east, anchor=south west, yshift=-0.15cm, text width=2.6cm] (de)
+  {\textbf{Decode it}\\argmax $\mid$ repair $\mid$ legal argmax over $\legal$};
+\draw[->, corange, thick] (heads.east) ++(0,0.05) -- (tr.west);
+\draw[->, cblue, thick] (heads.east) ++(0,-0.05) -- (de.west);
 \end{tikzpicture}
 \caption{Two places to enforce Eq.~\eqref{eq:rule}: a consistency loss on the three heads'
 probabilities during training, or a decoding rule on their outputs at inference.}

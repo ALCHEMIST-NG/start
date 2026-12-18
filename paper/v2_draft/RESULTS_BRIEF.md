@@ -28,8 +28,8 @@ metric, and the rest beat it by at most 0.04. Constrained decoding makes their o
 This is a solid **negative / analysis result**. Do not frame the paper as "consistency
 loss improves hate-speech detection". Two framings fit the data:
 
-* **A (recommended): "Logical consistency in multi-task hate speech classification: decode it, don't train it."**
-  Main claims: C1–C5 below.
+* **A (chosen for the QPAIN draft, `main.tex`): "Train it or decode it? Label consistency in multi-task Bengali hate speech detection."**
+  Main claims: C1–C5 and C4b below.
 * **B: "Consistency losses trade benign precision for hate recall."** Lead with
   Table `tab:exact_decomp`. Hate recall +2.9 to +5.4 pp, benign specificity −2.4 to −5.4 pp.
   Present the losses as a knob for moderation settings that prefer recall. This is
@@ -44,6 +44,7 @@ loss improves hate-speech detection". Two framings fit the data:
 | C2 | Consistency losses lower raw CVR. Additive −1.33 pp (p=0.016), EG −0.78 pp (p=0.029), exact-semantic −1.14 pp (p=0.073). CVR falls monotonically with λ (Spearman ρ = −1.0, 7 values). | `tab:blp_stats`, `tab:ablations`, `fig_lambda_sweep` | Strong |
 | C3 | They do not raise Official 1C or average macro-F1. Δ1C between −0.0046 and −0.0020, all t-test p > 0.27. Re-training one configuration moved 1C by up to 0.0043. Note: the pooled bootstrap CIs for Δ1C lie *below* zero (additive [−0.0063, −0.0029], EG [−0.0035, −0.0003]), so test-set noise alone does not explain them, but they are inside the retraining noise. Write "no gain, possibly a small loss", not "no difference". | `tab:blp_stats`, `tab:noise_floor`, `stats/blp_bootstrap_pooled.csv` | Strong (as a null result, n = 3 seeds) |
 | C4 | They lower joint exact match under every decoding: −1.0 to −2.8 pp, negative in all 3 seeds for all 4 losses, bootstrap CIs exclude 0. The loss comes from benign comments (exact on benign −1.7 to −4.2 pp), while exact on hateful comments is unchanged. Higher λ lowers exact match (ρ = −0.89). | `tab:blp_stats`, `tab:exact_decomp`, `fig_consistency_tradeoff`, `fig_lambda_sweep` | Strong for additive and exact-semantic (beyond noise floor 0.65 pp). Moderate for EG (−0.99 pp). |
+| C4b | The losses act as a threshold shift. Adding one constant δ to the unconstrained model's Type=None logit, tuned on dev to match each loss's hate recall, reproduces its test exact match to within 0.0018 and Official 1C to within 0.0013 (all paired p > 0.4); the shifted model even has slightly higher macro-F1. | `tab:threshold`, `stats/blp_threshold_matched_per_seed.csv` | Strong (3 seeds × 4 losses, no test tuning) |
 | C5 | Decoding-time consistency is free and better. Rule repair on the unconstrained model: 1C 0.7143, exact 0.5567, CVR 0. Calibrated legal argmax: 0.7136 / 0.5540 / 0, and ECE 0.037 → 0.023. Every loss-trained model, under any decoding, has lower exact match than unconstrained + repair. | `tab:blp_main`, `tab:blp_stats` (mixed rows in `stats/blp_ttests_matched.csv`) | Strong |
 | C6 | It generalises. XLM-R: EG lowers 1C (−0.0073, p = 0.005) and exact (−2.5 pp, p = 0.001) and halves CVR (1.67% → 0.82%). BANHADEX: EG lowers exact (−2.2 pp, p = 0.018), and the multi-label rule is almost never broken anyway (unconstrained CVR 0.17%). | `tab:xlmr`, `tab:banhadex` | Strong |
 | C7 | Faithfulness: EG raises ERASER comprehensiveness on the Type head (AOPC +8.4% attention, +11.3% G×I) but also worsens sufficiency (0.106 → 0.112, 0.095 → 0.104). Target/Severity heads change little (|Δ| ≤ 0.006). Plausibility on BANHADEX (rescored, word level): G×I finds the gold words well above chance (F1 0.401 unconstrained / 0.406 EG vs random 0.247), attention less so (0.316 / 0.311 vs 0.245). EG does not change plausibility (ΔF1 +0.006 [−0.012, +0.023] G×I; −0.004 [−0.026, +0.016] attention). | `tab:eraser`, `fig_eraser_type`, `tab:plausibility` | Weak: one seed, one checkpoint pair, no CI for ERASER. Report as "mixed" (faithfulness) and "no change" (plausibility). |
@@ -187,10 +188,9 @@ Ordered by impact on the paper:
 * Exact match is dominated by the all-None class: the trivial all-None predictor gets 0.5638,
   more than any model's raw exact match. Always pair it with the hateful/benign split
   (`tab:exact_decomp`) and macro-F1.
-* The C4 mechanism (consistency losses raise P(Type ≠ None)) is inferred from prediction
-  shifts. A threshold-tuned unconstrained baseline that matches the losses' hate recall was
-  not run. It would show whether the losses add anything beyond a bias shift. Cheap to
-  compute from the saved logits; this would be a good addition.
+* The C4 mechanism is now tested directly (C4b, `tab:threshold`): a single dev-tuned shift of the
+  unconstrained Type=None logit reproduces every loss. The shift is matched on dev hate recall, so no
+  test information is used.
 * ERASER and plausibility use a mean-pooled encoder with attention and G×I attributions only, one seed.
   Faithfulness conclusions do not transfer to other attributors.
 * LLM results: small models, a single prompt, no chat template, 4-bit Qwen, a 1,000-comment slice.
