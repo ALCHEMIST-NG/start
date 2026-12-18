@@ -1,0 +1,13 @@
+model,mode,all_none_pct,pred_none_type_pct
+Qwen25_3B_5shot,L0_freeform,86.9,86.9
+Qwen25_3B_5shot,L1_schema_cfg,85.6,85.6
+Qwen25_3B_5shot,L2a_logic_cfg_type_first,85.6,85.6
+Qwen25_3B_5shot,L2b_logic_cfg_sev_first,74.5,74.5
+TigerLLM_1B_5shot,L0_freeform,13.5,13.900000000000002
+TigerLLM_1B_5shot,L1_schema_cfg,0.6,10.299999999999999
+TigerLLM_1B_5shot,L2a_logic_cfg_type_first,10.299999999999999,10.299999999999999
+TigerLLM_1B_5shot,L2b_logic_cfg_sev_first,1.6,1.6
+TigerLLM_1B_QLoRA,L0_freeform,61.3,61.3
+TigerLLM_1B_QLoRA,L1_schema_cfg,22.5,22.5
+TigerLLM_1B_QLoRA,L2a_logic_cfg_type_first,22.5,22.5
+TigerLLM_1B_QLoRA,L2b_logic_cfg_sev_first,95.5,95.5

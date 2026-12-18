@@ -1,0 +1,65 @@
+comparison,decoding,metric,delta_point,ci95_low,ci95_high,p_two_sided,B
+additive_v1 vs unconstrained,raw,official_1c,-0.0045860386453568935,-0.006252767145633697,-0.002875804901123047,0.0,2000
+additive_v1 vs unconstrained,raw,avg_macro_f1,0.0010832873022114792,-0.0017459641562567769,0.0039747337058739125,0.457,2000
+additive_v1 vs unconstrained,raw,joint_exact_match,-0.020705638453364372,-0.023627400398254395,-0.017647087574005127,0.0,2000
+additive_v1 vs unconstrained,raw,cvr_pct,-1.3313840627670288,-1.4738562107086182,-1.1960784196853638,0.0,2000
+exact_semantic vs unconstrained,raw,official_1c,-0.0034100101329386234,-0.005381986498832703,-0.0015032872557640075,0.003,2000
+exact_semantic vs unconstrained,raw,avg_macro_f1,-0.003238572598828208,-0.0070289469427531285,0.00028110519603438005,0.074,2000
+exact_semantic vs unconstrained,raw,joint_exact_match,-0.018453463912010193,-0.021764697134494783,-0.015227873623371128,0.0,2000
+exact_semantic vs unconstrained,raw,cvr_pct,-1.1376943588256836,-1.2810456782579422,-0.9934641122817993,0.0,2000
+entropy_gated_semantic vs unconstrained,raw,official_1c,-0.0019302840810269117,-0.0035078853368759157,-0.00028330087661743164,0.014,2000
+entropy_gated_semantic vs unconstrained,raw,avg_macro_f1,-0.0023940010265067774,-0.005631577262171952,0.0007501560891115409,0.13,2000
+entropy_gated_semantic vs unconstrained,raw,joint_exact_match,-0.009803741239011288,-0.012287558615207672,-0.007254955172538757,0.0,2000
+entropy_gated_semantic vs unconstrained,raw,cvr_pct,-0.7771241664886475,-0.9117647424340248,-0.6503267884254456,0.0,2000
+cross_task_conditioned vs unconstrained,raw,official_1c,-0.0031338396947830915,-0.005665342509746552,-0.0007947012782096892,0.016,2000
+cross_task_conditioned vs unconstrained,raw,avg_macro_f1,-0.004094284335772195,-0.009332047833336663,0.0008606234523986268,0.102,2000
+cross_task_conditioned vs unconstrained,raw,joint_exact_match,-0.014246927574276924,-0.01787666529417038,-0.010522027313709263,0.0,2000
+cross_task_conditioned vs unconstrained,raw,cvr_pct,-0.195740208029747,-0.3660130500793457,-0.03913398683071181,0.02,2000
+additive_v1 vs unconstrained,repaired,official_1c,-0.00525665795430541,-0.007059128582477569,-0.0034423455595970153,0.0,2000
+additive_v1 vs unconstrained,repaired,avg_macro_f1,0.0022936160122906677,-0.0005863001611498192,0.005225270169752582,0.128,2000
+additive_v1 vs unconstrained,repaired,joint_exact_match,-0.027404624968767166,-0.03045831173658371,-0.024183034896850586,0.0,2000
+additive_v1 vs unconstrained,repaired,cvr_pct,0.0,0.0,0.0,1.0,2000
+exact_semantic vs unconstrained,repaired,official_1c,-0.003926966805011034,-0.005958616733551025,-0.0019499033689498902,0.002,2000
+exact_semantic vs unconstrained,repaired,avg_macro_f1,-0.002144533957375421,-0.005918006632063108,0.0015347398651971477,0.271,2000
+exact_semantic vs unconstrained,repaired,joint_exact_match,-0.024135522544384003,-0.02735292911529541,-0.020881551504135135,0.0,2000
+exact_semantic vs unconstrained,repaired,cvr_pct,0.0,0.0,0.0,1.0,2000
+entropy_gated_semantic vs unconstrained,repaired,official_1c,-0.002575367921963334,-0.004204750061035156,-0.0009470537304878265,0.0,2000
+entropy_gated_semantic vs unconstrained,repaired,avg_macro_f1,-0.001920272047872898,-0.005197710880526859,0.0012443173814701584,0.247,2000
+entropy_gated_semantic vs unconstrained,repaired,joint_exact_match,-0.014236830174922943,-0.01673203706741333,-0.011699318885803223,0.0,2000
+entropy_gated_semantic vs unconstrained,repaired,cvr_pct,0.0,0.0,0.0,1.0,2000
+cross_task_conditioned vs unconstrained,repaired,official_1c,-0.0028600329533219337,-0.005414220690727234,-0.00033771693706512456,0.031,2000
+cross_task_conditioned vs unconstrained,repaired,avg_macro_f1,-0.0035604765534400927,-0.00883958169707541,0.0014144454620501309,0.166,2000
+cross_task_conditioned vs unconstrained,repaired,joint_exact_match,-0.01468686107546091,-0.01836685389280319,-0.010980425775051117,0.0,2000
+cross_task_conditioned vs unconstrained,repaired,cvr_pct,0.0,0.0,0.0,1.0,2000
+additive_v1 vs unconstrained,cal_legal_argmax,official_1c,-0.004749524872750044,-0.0064927652478218075,-0.0030607238411903396,0.0,2000
+additive_v1 vs unconstrained,cal_legal_argmax,avg_macro_f1,0.0013599624704431603,-0.0015311934550602591,0.004217677800743762,0.348,2000
+additive_v1 vs unconstrained,cal_legal_argmax,joint_exact_match,-0.024954410269856453,-0.02794116735458374,-0.021959978342056277,0.0,2000
+additive_v1 vs unconstrained,cal_legal_argmax,cvr_pct,0.0,0.0,0.0,1.0,2000
+exact_semantic vs unconstrained,cal_legal_argmax,official_1c,-0.00346632138825953,-0.005534085631370545,-0.0015680134296417265,0.003,2000
+exact_semantic vs unconstrained,cal_legal_argmax,avg_macro_f1,-0.003049542188202892,-0.006773119502597458,0.0005661994881100414,0.11,2000
+exact_semantic vs unconstrained,cal_legal_argmax,joint_exact_match,-0.021952418610453606,-0.02513156533241272,-0.018757301568984988,0.0,2000
+exact_semantic vs unconstrained,cal_legal_argmax,cvr_pct,0.0,0.0,0.0,1.0,2000
+entropy_gated_semantic vs unconstrained,cal_legal_argmax,official_1c,-0.0018277195049449801,-0.0034096837043762207,-0.00018492192029953151,0.034,2000
+entropy_gated_semantic vs unconstrained,cal_legal_argmax,avg_macro_f1,-0.0021892910317138367,-0.005509299547584159,0.0009675472754019614,0.175,2000
+entropy_gated_semantic vs unconstrained,cal_legal_argmax,joint_exact_match,-0.012213527224957943,-0.014641383290290832,-0.009705901145935059,0.0,2000
+entropy_gated_semantic vs unconstrained,cal_legal_argmax,cvr_pct,0.0,0.0,0.0,1.0,2000
+cross_task_conditioned vs unconstrained,cal_legal_argmax,official_1c,-0.0030418983660638332,-0.005642712116241455,-0.000620689988136293,0.016,2000
+cross_task_conditioned vs unconstrained,cal_legal_argmax,avg_macro_f1,-0.004201678090625339,-0.009335657181563076,0.0008405415437839044,0.101,2000
+cross_task_conditioned vs unconstrained,cal_legal_argmax,joint_exact_match,-0.014236749149858952,-0.01787666529417038,-0.010490179061889648,0.0,2000
+cross_task_conditioned vs unconstrained,cal_legal_argmax,cvr_pct,0.0,0.0,0.0,1.0,2000
+additive_v1 (raw) vs unconstrained (repaired),mixed,official_1c,-0.005309770815074444,-0.007113221287727356,-0.003518307209014894,0.0,2000
+additive_v1 (raw) vs unconstrained (repaired),mixed,avg_macro_f1,0.00230271138438472,-0.0005691240231196797,0.005276043304690771,0.127,2000
+additive_v1 (raw) vs unconstrained (repaired),mixed,joint_exact_match,-0.027693381533026695,-0.03078425079584122,-0.024541635811328892,0.0,2000
+additive_v1 (raw) vs unconstrained (repaired),mixed,cvr_pct,0.04513071849942207,0.022875815629959106,0.07189542800188065,0.0,2000
+exact_semantic (raw) vs unconstrained (repaired),mixed,official_1c,-0.004133742302656174,-0.006198227405548096,-0.0021677613258361816,0.0,2000
+exact_semantic (raw) vs unconstrained (repaired),mixed,avg_macro_f1,-0.002019148516654967,-0.005728324276429639,0.0016958876450856703,0.294,2000
+exact_semantic (raw) vs unconstrained (repaired),mixed,joint_exact_match,-0.025441206991672516,-0.028692783415317537,-0.02222052961587907,0.0,2000
+exact_semantic (raw) vs unconstrained (repaired),mixed,cvr_pct,0.23882026970386505,0.18619278594851493,0.29411765933036804,0.0,2000
+entropy_gated_semantic (raw) vs unconstrained (repaired),mixed,official_1c,-0.0026540164835751057,-0.0042594999074935915,-0.000991013646125795,0.0,2000
+entropy_gated_semantic (raw) vs unconstrained (repaired),mixed,avg_macro_f1,-0.0011745769443335368,-0.004462184596944707,0.002059414982795719,0.499,2000
+entropy_gated_semantic (raw) vs unconstrained (repaired),mixed,joint_exact_match,-0.016791488975286484,-0.019379079341888428,-0.014183042943477631,0.0,2000
+entropy_gated_semantic (raw) vs unconstrained (repaired),mixed,cvr_pct,0.5993905663490295,0.5098039507865906,0.6863562270998951,0.0,2000
+cross_task_conditioned (raw) vs unconstrained (repaired),mixed,official_1c,-0.003857572330161929,-0.0064164713025093075,-0.001382549107074742,0.004,2000
+cross_task_conditioned (raw) vs unconstrained (repaired),mixed,avg_macro_f1,-0.0028748602535989547,-0.008114561482712066,0.0021034931474261925,0.269,2000
+cross_task_conditioned (raw) vs unconstrained (repaired),mixed,joint_exact_match,-0.021234672516584396,-0.024869205057621004,-0.017516371607780457,0.0,2000
+cross_task_conditioned (raw) vs unconstrained (repaired),mixed,cvr_pct,1.180774450302124,1.0555555820465088,1.3071895837783813,0.0,2000

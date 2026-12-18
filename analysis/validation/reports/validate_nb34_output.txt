@@ -1,0 +1,20 @@
+########## NB3 ##########
+BANHADEX test parsed: n=3841, hateful=1827, ground-truth violations=4
+labels in all 9 npz match test.json: True
+max |recomputed - JSON|: {'raw': '0.00e+00', 'repaired': '0.00e+00', 'legal_argmax': '0.00e+00'}
+banhadex_runs_nb3.csv vs JSON max diff: 0.00e+00
+log lines checked against JSON: 9
+plausibility json: values in [0,1]; not recomputable here (needs model + tokenizer)
+
+########## NB4 ##########
+TigerLLM_1B_5shot/L0_freeform: re-parsed raw_output flag mismatches = 0 (raw_output is cut at 200 chars); invalid rows = 135, all fall back to None/None/Little = True
+Qwen25_3B_5shot/L0_freeform: re-parsed raw_output flag mismatches = 0 (raw_output is cut at 200 chars); invalid rows = 0, all fall back to None/None/Little = True
+TigerLLM_1B_QLoRA/L0_freeform: re-parsed raw_output flag mismatches = 0 (raw_output is cut at 200 chars); invalid rows = 0, all fall back to None/None/Little = True
+summary metrics max |recomputed - reported|: 0.00e+00
+TigerLLM_1B_5shot: L2a Type == L1 Type on all rows: True; rest identical where Type!=None: True; L1 violations repaired by L2a: 97
+Qwen25_3B_5shot: L2a Type == L1 Type on all rows: True; rest identical where Type!=None: True; L1 violations repaired by L2a: 0
+TigerLLM_1B_QLoRA: L2a Type == L1 Type on all rows: True; rest identical where Type!=None: True; L1 violations repaired by L2a: 0
+log lines checked against summary: 12
+
+=========== PROBLEMS FOUND (NB3+NB4) ===========
+none

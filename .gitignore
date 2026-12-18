@@ -1,0 +1,20 @@
+# LaTeX build files (build into a separate directory if you can)
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+paper/v2_draft/main.pdf
+paper/v2_draft/assets_preview.pdf
+# Python
+__pycache__/
+*.pyc
+.venv/
+# model weights and archives are never committed (see results/v2/README.md)
+*.pt
+*.safetensors
+*.bin
+*.zip

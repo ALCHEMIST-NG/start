@@ -1,0 +1,39 @@
+% Compiles every generated table and figure in IEEEtran to check they typeset.
+% pdflatex -output-directory=/tmp/build assets_preview.tex   (run from paper/v2_draft/)
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\input{numbers.tex}
+\begin{document}
+\title{BanglaHateML v2: generated tables and figures}
+\maketitle
+\section{Tables}
+\input{tables/tab_data.tex}
+\input{tables/tab_blp_main.tex}
+\input{tables/tab_blp_stats.tex}
+\input{tables/tab_noise_floor.tex}
+\input{tables/tab_exact_decomposition.tex}
+\input{tables/tab_diagnostics.tex}
+\input{tables/tab_ablations.tex}
+\input{tables/tab_per_class.tex}
+\input{tables/tab_xlmr.tex}
+\input{tables/tab_eraser.tex}
+\input{tables/tab_banhadex.tex}
+\input{tables/tab_llm.tex}
+\clearpage
+\section{Figures}
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{figures/fig_consistency_tradeoff.pdf}
+\caption{Consistency losses versus the unconstrained baseline (BLP-2025 test, BanglaBERT, three seeds).}\label{fig:tradeoff}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{figures/fig_lambda_sweep.pdf}
+\caption{Effect of the EG loss weight.}\label{fig:lambda}\end{figure*}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/fig_eraser_type.pdf}
+\caption{ERASER curves for the Type head.}\label{fig:eraser}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/fig_dev_dynamics.pdf}
+\caption{Dev-set dynamics.}\label{fig:dyn}\end{figure}
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{figures/fig_llm_ladder.pdf}
+\caption{LLM decoding ladder.}\label{fig:llm}\end{figure*}
+\section{Macro check}
+Unconstrained 1C: \vBlpUncRawOfficialOnecMean; EG CVR: \vBlpEgRawCvrPctMean\%; noise: \vNoiseFloorOneC.
+\end{document}

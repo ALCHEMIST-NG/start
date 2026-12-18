@@ -1,0 +1,15 @@
+field,class,train,dev,test,slice
+Type,None,19954,2898,5751,564
+Type,Abusive,8212,1113,2312,227
+Type,Profane,2331,342,709,69
+Type,Political Hate,4227,574,1220,120
+Type,Religious Hate,676,78,179,17
+Type,Sexism,122,19,29,3
+Target,None,21190,3064,6093,604
+Target,Individual,5646,755,1571,148
+Target,Organization,3846,584,1152,109
+Target,Community,2635,338,759,77
+Target,Society,2205,283,625,62
+Severity,Little to None,23489,3417,6737,656
+Severity,Mild,6853,909,2001,199
+Severity,Severe,5180,698,1462,145

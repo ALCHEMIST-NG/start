@@ -1,0 +1,285 @@
+% references_v2.bib, a starting point for the v2 manuscript.
+%
+% EVERY ENTRY MUST BE CHECKED against DBLP / ACL Anthology / the publisher before submission.
+% The v1 bibliography contained placeholder IDs and invented entries (see RESULTS_BRIEF.md, section 8).
+% Status tags:
+%   % VERIFY-LIGHT : well-known paper; confirm pages/venue formatting only
+%   % VERIFY       : details are uncertain; confirm title, authors, venue and year
+%   % TODO         : placeholder; fill from the source named in the comment
+
+% ───────── Bengali hate speech: data and shared task ─────────
+% [hasan2025blptask1] VERIFY: carried over from v1 (title, authors, venue)
+@inproceedings{hasan2025blptask1,
+  title     = {Overview of {BLP-2025} Shared Task 1: Violence Inciting and Hate Speech Detection},
+  author    = {Hasan, Md Arid and others},
+  booktitle = {Proceedings of the Second Workshop on Bangla Language Processing (BLP-2025)},
+  year      = {2025}
+}
+
+% [hasan2025banglamultihate] VERIFY: carried over from v1; venue uncertain
+@article{hasan2025banglamultihate,
+  title   = {{BanglaMultiHate}: A Multi-Aspect Dataset for {Bengali} Hate Speech Detection},
+  author  = {Hasan, Md Arid and others},
+  journal = {Language Resources and Evaluation},
+  year    = {2025}
+}
+
+% [banhadex2026] TODO: fill from docs/references/BanHADEX_ACL2026.pdf on Drive
+@misc{banhadex2026,
+  title  = {{BanHADEX}: TODO full title},
+  author = {TODO},
+  year   = {2026},
+  note   = {ACL 2026}
+}
+
+% [romim2022bdshs] VERIFY: v1 gave a different title, "Romim, Nawshad Farruque" and Data in Brief 43:108343; the LREC 2022 version below is from memory
+@inproceedings{romim2022bdshs,
+  title     = {{BD-SHS}: A Benchmark Dataset for Learning to Detect Online {Bangla} Hate Speech in Different Social Contexts},
+  author    = {Romim, Nauros and Ahmed, Mosahed and Islam, Md Saiful and Sen Sharma, Arnab and Talukder, Hriteshwar and Amin, Mohammad Ruhul},
+  booktitle = {Proceedings of the Thirteenth Language Resources and Evaluation Conference (LREC)},
+  year      = {2022}
+}
+
+% [karim2021deephateexplainer] VERIFY: v1 used placeholder arXiv:2012.00000; arXiv id believed to be 2012.14353; fill the full author list
+@inproceedings{karim2021deephateexplainer,
+  title     = {{DeepHateExplainer}: Explainable Hate Speech Detection in Under-resourced {Bengali} Language},
+  author    = {Karim, Md. Rezaul and others},
+  booktitle = {IEEE 8th International Conference on Data Science and Advanced Analytics (DSAA)},
+  year      = {2021}
+}
+
+% ───────── encoders ─────────
+% [bhattacharjee2022banglabert] VERIFY-LIGHT: v1 had a wrong title and author list; check the page range
+@inproceedings{bhattacharjee2022banglabert,
+  title     = {{BanglaBERT}: Language Model Pretraining and Benchmarks for Low-Resource Language Understanding Evaluation in {Bangla}},
+  author    = {Bhattacharjee, Abhik and Hasan, Tahmid and Ahmad, Wasi Uddin and Mubasshir, Kazi Samin and Islam, Md Saiful and Iqbal, Anindya and Rahman, M. Sohel and Shahriyar, Rifat},
+  booktitle = {Findings of the Association for Computational Linguistics: NAACL 2022},
+  pages     = {1318--1327},
+  year      = {2022}
+}
+
+% [clark2020electra] VERIFY-LIGHT
+@inproceedings{clark2020electra,
+  title     = {{ELECTRA}: Pre-training Text Encoders as Discriminators Rather Than Generators},
+  author    = {Clark, Kevin and Luong, Minh-Thang and Le, Quoc V. and Manning, Christopher D.},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2020}
+}
+
+% [conneau2020xlmr] VERIFY-LIGHT
+@inproceedings{conneau2020xlmr,
+  title     = {Unsupervised Cross-lingual Representation Learning at Scale},
+  author    = {Conneau, Alexis and Khandelwal, Kartikay and Goyal, Naman and Chaudhary, Vishrav and Wenzek, Guillaume and Guzm{\'a}n, Francisco and Grave, Edouard and Ott, Myle and Zettlemoyer, Luke and Stoyanov, Veselin},
+  booktitle = {Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics},
+  pages     = {8440--8451},
+  year      = {2020}
+}
+
+% ───────── multi-task learning, losses, consistency ─────────
+% [caruana1997multitask] VERIFY-LIGHT
+@article{caruana1997multitask,
+  title   = {Multitask Learning},
+  author  = {Caruana, Rich},
+  journal = {Machine Learning},
+  volume  = {28},
+  pages   = {41--75},
+  year    = {1997}
+}
+
+% [liu2019mtdnn] VERIFY-LIGHT
+@inproceedings{liu2019mtdnn,
+  title     = {Multi-Task Deep Neural Networks for Natural Language Understanding},
+  author    = {Liu, Xiaodong and He, Pengcheng and Chen, Weizhu and Gao, Jianfeng},
+  booktitle = {Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics},
+  pages     = {4487--4496},
+  year      = {2019}
+}
+
+% [lin2017focal] VERIFY-LIGHT
+@inproceedings{lin2017focal,
+  title     = {Focal Loss for Dense Object Detection},
+  author    = {Lin, Tsung-Yi and Goyal, Priya and Girshick, Ross and He, Kaiming and Doll{\'a}r, Piotr},
+  booktitle = {Proceedings of the IEEE International Conference on Computer Vision (ICCV)},
+  pages     = {2980--2988},
+  year      = {2017}
+}
+
+% [xu2018semantic] VERIFY-LIGHT: v1 had the last author as "Broeck, Guy"
+@inproceedings{xu2018semantic,
+  title     = {A Semantic Loss Function for Deep Learning with Symbolic Knowledge},
+  author    = {Xu, Jingyi and Zhang, Zilu and Friedman, Tal and Liang, Yitao and Van den Broeck, Guy},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  pages     = {5502--5511},
+  year      = {2018}
+}
+
+% [inoue2019msd] VERIFY
+@article{inoue2019msd,
+  title   = {Multi-Sample Dropout for Accelerated Training and Better Generalization},
+  author  = {Inoue, Hiroshi},
+  journal = {arXiv preprint arXiv:1905.09788},
+  year    = {2019}
+}
+
+% [loshchilov2019adamw] VERIFY-LIGHT
+@inproceedings{loshchilov2019adamw,
+  title     = {Decoupled Weight Decay Regularization},
+  author    = {Loshchilov, Ilya and Hutter, Frank},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2019}
+}
+
+% ───────── calibration ─────────
+% [guo2017calibration] VERIFY-LIGHT
+@inproceedings{guo2017calibration,
+  title     = {On Calibration of Modern Neural Networks},
+  author    = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning (ICML)},
+  pages     = {1321--1330},
+  year      = {2017}
+}
+
+% [naeini2015ece] VERIFY-LIGHT
+@inproceedings{naeini2015ece,
+  title     = {Obtaining Well Calibrated Probabilities Using {Bayesian} Binning},
+  author    = {Naeini, Mahdi Pakdaman and Cooper, Gregory F. and Hauskrecht, Milos},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2015}
+}
+
+% ───────── explainability / faithfulness ─────────
+% [deyoung2020eraser] VERIFY-LIGHT: v1 had a wrong author list
+@inproceedings{deyoung2020eraser,
+  title     = {{ERASER}: A Benchmark to Evaluate Rationalized {NLP} Models},
+  author    = {DeYoung, Jay and Jain, Sarthak and Rajani, Nazneen Fatema and Lehman, Eric and Xiong, Caiming and Socher, Richard and Wallace, Byron C.},
+  booktitle = {Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics},
+  pages     = {4443--4458},
+  year      = {2020}
+}
+
+% [jain2019attention] VERIFY-LIGHT
+@inproceedings{jain2019attention,
+  title     = {Attention is not Explanation},
+  author    = {Jain, Sarthak and Wallace, Byron C.},
+  booktitle = {Proceedings of NAACL-HLT 2019},
+  pages     = {3543--3556},
+  year      = {2019}
+}
+
+% [wiegreffe2019attention] VERIFY-LIGHT
+@inproceedings{wiegreffe2019attention,
+  title     = {Attention is not not Explanation},
+  author    = {Wiegreffe, Sarah and Pinter, Yuval},
+  booktitle = {Proceedings of EMNLP-IJCNLP 2019},
+  pages     = {11--20},
+  year      = {2019}
+}
+
+% [shrikumar2016gxi] VERIFY
+@article{shrikumar2016gxi,
+  title   = {Not Just a Black Box: Learning Important Features Through Propagating Activation Differences},
+  author  = {Shrikumar, Avanti and Greenside, Peyton and Shcherbina, Anna and Kundaje, Anshul},
+  journal = {arXiv preprint arXiv:1605.01713},
+  year    = {2016}
+}
+
+% ───────── LLMs and constrained decoding ─────────
+% [raihan2025tigerllm] VERIFY: v1 had two conflicting entries for this paper
+@inproceedings{raihan2025tigerllm,
+  title     = {{TigerLLM} -- A Family of {Bangla} Large Language Models},
+  author    = {Raihan, Nishat and Zampieri, Marcos},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics},
+  year      = {2025}
+}
+
+% [qwen2024qwen25] VERIFY
+@article{qwen2024qwen25,
+  title   = {{Qwen2.5} Technical Report},
+  author  = {{Qwen Team}},
+  journal = {arXiv preprint arXiv:2412.15115},
+  year    = {2024}
+}
+
+% [hu2022lora] VERIFY-LIGHT
+@inproceedings{hu2022lora,
+  title     = {{LoRA}: Low-Rank Adaptation of Large Language Models},
+  author    = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2022}
+}
+
+% [dettmers2023qlora] VERIFY-LIGHT
+@inproceedings{dettmers2023qlora,
+  title     = {{QLoRA}: Efficient Finetuning of Quantized {LLMs}},
+  author    = {Dettmers, Tim and Pagnoni, Artidoro and Holtzman, Ari and Zettlemoyer, Luke},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023}
+}
+
+% [willard2023outlines] VERIFY: v1 had a different title for this arXiv id
+@article{willard2023outlines,
+  title   = {Efficient Guided Generation for Large Language Models},
+  author  = {Willard, Brandon T. and Louf, R{\'e}mi},
+  journal = {arXiv preprint arXiv:2307.09702},
+  year    = {2023}
+}
+
+% [dong2024xgrammar] VERIFY: v1 used placeholder arXiv:2501.00000
+@article{dong2024xgrammar,
+  title   = {{XGrammar}: Flexible and Efficient Structured Generation Engine for Large Language Models},
+  author  = {Dong, Yixin and others},
+  journal = {arXiv preprint arXiv:2411.15100},
+  year    = {2024}
+}
+
+% ───────── Bengali hate speech: carried over from v1 unchanged (check every field) ─────────
+% [sazzed2021vulgarity] VERIFY: as in v1
+@inproceedings{sazzed2021vulgarity,
+  title     = {Abusive Content Detection in Transliterated and Native {Bengali} Texts},
+  author    = {Sazzed, Salim},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2021},
+  pages     = {2501--2510},
+  year      = {2021}
+}
+
+% [islam2021bangla] VERIFY: as in v1; author list is only "Islam, M and others"
+@article{islam2021bangla,
+  title   = {Bangla Hate Speech Detection on Social Media Using Attention-Based Recurrent Neural Network},
+  author  = {Islam, M. and others},
+  journal = {Journal of Information Science},
+  year    = {2021}
+}
+
+% [almaruf2024survey] VERIFY: as in v1
+@article{almaruf2024survey,
+  title   = {A Comprehensive Survey on {Bengali} Hate Speech and Cyberbullying Detection},
+  author  = {Al-Maruf, Abdullah and others},
+  journal = {IEEE Access},
+  year    = {2024}
+}
+
+% [ashraf2026arrogant] VERIFY: as in v1
+@inproceedings{ashraf2026arrogant,
+  title     = {Analyzing Arrogant Comments in the {Bengali} Language Through Explainable {AI} and {NLP}},
+  author    = {Ashraf, Kahakashan and Siddika, Atiya Masuda and Arefin, Mohammad Shamsul},
+  booktitle = {2026 5th International Conference on Electrical, Computer \& Telecommunication Engineering (ICECTE)},
+  year      = {2026}
+}
+
+% [devlin2019bert] VERIFY-LIGHT: v1 cited the 2018 arXiv version
+@inproceedings{devlin2019bert,
+  title     = {{BERT}: Pre-training of Deep Bidirectional Transformers for Language Understanding},
+  author    = {Devlin, Jacob and Chang, Ming-Wei and Lee, Kenton and Toutanova, Kristina},
+  booktitle = {Proceedings of NAACL-HLT 2019},
+  pages     = {4171--4186},
+  year      = {2019}
+}
+
+% ───────── v1 entries deliberately NOT carried over ─────────
+% romero2021hate, romero2019bengali      : look fabricated ("Romero, E and others"); not cited in v1 text
+% hasan2023banglamultihate               : conflicts with hasan2025banglamultihate; not cited
+% chen2023tigerbot, team2023gemini       : not cited
+% williams2017broad                      : not cited (MNLI, unrelated)
+% nishat2025tigerllm                     : duplicate of raihan2025tigerllm
+% hishab2024titullm, banglallm2024bongllama : models are not in v2
+% ahuja2023mega, touvron2023llama, ribeiro2016why : add back only if the v2 text cites them

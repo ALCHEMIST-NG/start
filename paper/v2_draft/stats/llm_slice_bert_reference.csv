@@ -1,0 +1,13 @@
+model,decoding,metric,mean,std
+unconstrained,raw,official_1c,0.7085555555555555,0.0005091750772173807
+unconstrained,raw,avg_macro_f1,0.5663240114771307,0.004963259137437961
+unconstrained,raw,cvr_pct,1.2666666666666666,0.2516611478423583
+unconstrained,cal_legal_argmax,official_1c,0.7092222222222221,0.0013877773329774557
+unconstrained,cal_legal_argmax,avg_macro_f1,0.5665183366585885,0.0063715569499299945
+unconstrained,cal_legal_argmax,cvr_pct,0.0,0.0
+entropy_gated_semantic,raw,official_1c,0.708888888888889,0.007904522849703286
+entropy_gated_semantic,raw,avg_macro_f1,0.5679740857460517,0.007405689208520122
+entropy_gated_semantic,raw,cvr_pct,0.6666666666666666,0.40414518843273795
+entropy_gated_semantic,cal_legal_argmax,official_1c,0.709111111111111,0.0079535689636326
+entropy_gated_semantic,cal_legal_argmax,avg_macro_f1,0.5677644188815232,0.007372020102309289
+entropy_gated_semantic,cal_legal_argmax,cvr_pct,0.0,0.0

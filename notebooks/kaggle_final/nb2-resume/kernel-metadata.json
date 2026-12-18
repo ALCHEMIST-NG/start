@@ -1,0 +1,25 @@
+{
+  "id": "adityaroy2004/nb2-resume",
+  "id_no": 153028145,
+  "title": "NB2_RESUME",
+  "code_file": "nb2-resume.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "adityaroy2004/banglahateml-v2-data"
+  ],
+  "kernel_sources": [
+    "adityaroy2004/nb2-ablations-backbone2-eraser-ipynb"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4"
+}

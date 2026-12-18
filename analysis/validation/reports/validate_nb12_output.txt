@@ -1,0 +1,26 @@
+test.csv 10200 rows, dev.csv 5024 rows
+
+########## NB1 ##########
+labels in all 18 npz match test.csv & dev.csv order: True
+max |recomputed - JSON|: {'raw': '0.00e+00', 'repaired': '0.00e+00', 'cal_legal_argmax': '0.00e+00', 'temps': '0.00e+00', 'ece': '0.00e+00'}
+epochs run / best epoch per run: {'additive_v1_seed1337': '7/4', 'additive_v1_seed2024': '6/3', 'additive_v1_seed42': '7/4', 'cross_task_conditioned_seed1337': '7/4', 'cross_task_conditioned_seed2024': '5/2', 'cross_task_conditioned_seed42': '5/2', 'diag_ce_meanpool_s42': '6/3', 'diag_fixed_focal_b050_s42': '7/4', 'diag_v1_buggy_focal_cls_s42': '8/8', 'entropy_gated_semantic_seed1337': '6/3', 'entropy_gated_semantic_seed2024': '5/2', 'entropy_gated_semantic_seed42': '7/4', 'exact_semantic_seed1337': '7/4', 'exact_semantic_seed2024': '6/3', 'exact_semantic_seed42': '5/2', 'unconstrained_seed1337': '6/3', 'unconstrained_seed2024': '6/3', 'unconstrained_seed42': '7/4'}
+all_runs_nb1.csv vs JSON max diff: 0.00e+00
+diagnostics_nb1.csv vs JSON max diff: 0.00e+00
+ttests_nb1.csv recomputed max diff: 1.67e-16
+log line entropy_gated_semantic_seed2024: matches JSON = True
+log line cross_task_conditioned_seed42: matches JSON = True
+log line cross_task_conditioned_seed1337: matches JSON = True
+log line cross_task_conditioned_seed2024: matches JSON = True
+
+########## NB2 ##########
+labels in all 16 npz match test.csv order: True
+raw metrics max |recomputed - JSON|: 0.00e+00
+ablations_nb2.csv vs JSON max diff: 0.00e+00
+xlmr_runs_nb2.csv vs JSON max diff: 0.00e+00
+ERASER: AOPC = mean over k, comp rises & suff falls with k -> checked for all 12 entries
+log line xlmr_entropy_gated_semantic_s42: matches JSON = True
+log line xlmr_entropy_gated_semantic_s1337: matches JSON = True
+log line xlmr_entropy_gated_semantic_s2024: matches JSON = True
+
+=========== PROBLEMS FOUND (NB1+NB2) ===========
+none
