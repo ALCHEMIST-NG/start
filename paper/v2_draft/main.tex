@@ -314,9 +314,9 @@ Official 1C \vLlmQloraLZeroOfficialOnec, against \vLlmSliceBertUncRawOfficialOne
 BanglaBERT and \vLlmSliceMajorityOfficialOnec{} for the all-\lnone{} predictor. Qwen2.5
 answers all-\lnone{} for \vLlmQwenLZeroAllNonePct\% of comments. Schema-constrained scoring
 guarantees valid labels but raises TigerLLM's \cvr{} to \vLlmTigerLOneCvrAllPct\%;
-rule-constrained decoding removes violations without improving accuracy. A valid, consistent
-output is not a correct one.
-% NOTE: QLoRA L1/L2 rows have a prompt-boundary mismatch (RESULTS_BRIEF.md 5.1); tab_llm marks them.
+rule-constrained decoding removes violations without improving accuracy: for fine-tuned
+TigerLLM, every constrained order stays below free generation, even when scored with the
+training tokenization. A valid, consistent output is not a correct one.
 
 \subsection{Do the losses change the explanations?}
 \input{tables/tab_plausibility.tex}

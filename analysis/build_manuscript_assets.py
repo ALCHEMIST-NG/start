@@ -950,15 +950,22 @@ def nb4(args, ctx):
          r"\caption{Generative LLMs on the 1{,}000-comment stratified BLP-2025 test slice. L0: greedy generation, parsed as JSON; "
          r"unparseable or off-schema outputs fall back to (None, None, Little to None). L1--L2b: each field is chosen by summed log-probability over "
          r"its allowed values (schema always valid). L2a returns the all-None tuple when Type$=$None. L2b decodes Severity, then Target, and forbids Type$=$None "
-         r"when either is non-null. Prompts contain six labelled demonstrations (one per Type). The code calls this setting ``5-shot''. "
-         r"QLoRA is zero-shot after fine-tuning on 15{,}000 training comments. Reference rows use the same 1{,}000 comments (BanglaBERT: 3-seed mean).}",
+         r"when either is non-null. Prompts contain six labelled demonstrations (one per Type). "
+         r"QLoRA is zero-shot after fine-tuning on 15{,}000 training comments. $^{\dagger}$Scored with the training tokenization (prompt and answer encoded separately); "
+         r"the original joint tokenization, re-run in the same environment, gave 1C @@REPRO@@. Reference rows use the same 1{,}000 comments (BanglaBERT: 3-seed mean).}",
          r"\label{tab:llm}", r"\scriptsize", r"\setlength{\tabcolsep}{2.2pt}", r"\begin{tabular}{llcccc}", r"\toprule",
          r"Model & Decoding & Schema (\%) & CVR (\%) $\downarrow$ & 1C $\uparrow$ & Macro $\uparrow$ \\"]
+    f6 = V2 / "nb6" / "results_nb6" / "llm_qlora_rescore_nb6.csv"
+    s6 = pd.read_csv(f6) if f6.exists() else None
     for model in ["TigerLLM_1B_5shot", "Qwen25_3B_5shot", "TigerLLM_1B_QLoRA"]:
         L.append(r"\midrule")
         for i, mode in enumerate(["L0_freeform", "L1_schema_cfg", "L2a_logic_cfg_type_first", "L2b_logic_cfg_sev_first"]):
             r = s[(s.model == model) & (s["mode"] == mode)].iloc[0]
-            L.append(f"{mlab[model] if i == 0 else ''} & {lev[mode]} & {r.valid_schema_pct:.1f} & {r.cvr_all_pct:.1f} & {r.official_1c:.4f} & {r.avg_macro_f1:.4f} \\\\")
+            dag = ""
+            if s6 is not None and model == "TigerLLM_1B_QLoRA" and mode != "L0_freeform":
+                r = s6[(s6.model == "TigerLLM_1B_QLoRA_splitfix") & (s6["mode"] == mode)].iloc[0]
+                dag = "$^{\\dagger}$"
+            L.append(f"{mlab[model] if i == 0 else ''} & {lev[mode]}{dag} & {r.valid_schema_pct:.1f} & {r.cvr_all_pct:.1f} & {r.official_1c:.4f} & {r.avg_macro_f1:.4f} \\\\")
             mk = {"TigerLLM_1B_5shot": "tiger", "Qwen25_3B_5shot": "qwen", "TigerLLM_1B_QLoRA": "qlora"}[model]
             lk = mode.split("_")[0]
             for c in ["valid_schema_pct", "cvr_all_pct", "cvr_schema_valid_pct", "official_1c", "avg_macro_f1"]:
@@ -970,7 +977,21 @@ def nb4(args, ctx):
         r = ref[(m, "raw")]
         L.append(f"{lab} & argmax & 100.0 & {r['cvr_pct'][0]:.1f} & {r['official_1c'][0]:.4f} & {r['avg_macro_f1'][0]:.4f} \\\\")
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    if s6 is not None:
+        rp = s6[s6.model == "TigerLLM_1B_QLoRA_nb4repro"].set_index("mode").official_1c
+        a, b, c = rp['L1_schema_cfg'], rp['L2a_logic_cfg_type_first'], rp['L2b_logic_cfg_sev_first']
+        txt = (f"{a:.3f} (L1, L2a) and {c:.3f} (L2b)" if f"{a:.3f}" == f"{b:.3f}"
+               else f"{a:.3f} (L1), {b:.3f} (L2a) and {c:.3f} (L2b)")
+        L = [l.replace("@@REPRO@@", txt) for l in L]
+    else:
+        L = [l.replace(r" $^{\dagger}$Scored", r" Scored").replace("@@REPRO@@", "--") for l in L]
     write_table("tab_llm", L)
+    if s6 is not None:
+        for _, r6 in s6.iterrows():
+            tag = "qlorafix" if r6.model.endswith("splitfix") else "qlorarepro"
+            for c in ["official_1c", "avg_macro_f1", "cvr_all_pct"]:
+                reg(f"llm.{tag}.{r6['mode'].split('_')[0]}.{c}", r6[c], "results/v2/nb6/results_nb6/llm_qlora_rescore_nb6.csv", r6["mode"],
+                    ".1f" if c.endswith("pct") else None)
     reg("llm.slice.majority.official_1c", maj["official_1c"], "test.csv + v2_stratified_1000_ids.csv", "all-None on the slice")
     reg("llm.slice.majority.avg_macro_f1", maj["avg_macro_f1"], "test.csv + v2_stratified_1000_ids.csv", "all-None on the slice")
     rows = []
