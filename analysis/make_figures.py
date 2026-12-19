@@ -236,10 +236,76 @@ def fig_dynamics():
     save(fig, "fig_dev_dynamics")
 
 
+# ═══════════════ threshold curve: losses sit on the unconstrained model's threshold curve ═══════════════
+
+def fig_threshold():
+    R = V2 / "nb1" / "results_nb1" / "npz"
+    seeds = [42, 1337, 2024]
+    methods = [("additive_v1", "Additive", "s"), ("exact_semantic", "Exact sem.", "D"),
+               ("entropy_gated_semantic", "EG", "^"), ("cross_task_conditioned", "EG + cross", "v")]
+
+    def metrics(d, delta):
+        lt = d["test_lt"].copy()
+        lt[:, 0] += delta
+        pt, pg, ps = lt.argmax(1), d["test_lg"].argmax(1), d["test_ls"].argmax(1)
+        yt, yg, ys = d["test_yt"], d["test_yg"], d["test_ys"]
+        rec = (pt[yt != 0] != 0).mean()
+        ex = ((pt == yt) & (pg == yg) & (ps == ys)).mean()
+        onec = ((pt == yt).mean() + (pg == yg).mean() + (ps == ys).mean()) / 3
+        return rec, ex, onec
+
+    deltas = np.linspace(-1.2, 0.6, 37)
+    curve = np.array([[metrics(np.load(R / f"unconstrained_seed{sd}.npz"), dl) for dl in deltas] for sd in seeds]).mean(0)
+    base = np.array([metrics(np.load(R / f"unconstrained_seed{sd}.npz"), 0.0) for sd in seeds]).mean(0)
+    pts = {m: np.array([metrics(np.load(R / f"{m}_seed{sd}.npz"), 0.0) for sd in seeds]).mean(0) for m, _, _ in methods}
+
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.6), gridspec_kw={"wspace": 0.42})
+    for ax, k, yl in [(axes[0], 1, "Joint exact match"), (axes[1], 2, "Official 1C")]:
+        ax.plot(curve[:, 0], curve[:, k], color=BLUE, lw=LW, zorder=2)
+        ax.plot(base[0], base[k], ls="none", marker="o", ms=MS + 0.5, color=BLUE, zorder=4, **RING)
+        for m, lab, mk in methods:
+            ax.plot(pts[m][0], pts[m][k], ls="none", marker=mk, ms=MS + 1, color=ORANGE, zorder=5, label=lab, **RING)
+        ax.set_xlabel("Hate recall (test)")
+        ax.set_ylabel(yl)
+        lo, hi = min(p[0] for p in pts.values()) - 0.03, max(base[0], max(p[0] for p in pts.values())) + 0.02
+        ax.set_xlim(base[0] - 0.035, hi)
+        sel = (curve[:, 0] >= base[0] - 0.035) & (curve[:, 0] <= hi)
+        yv = np.r_[curve[sel, k], [p[k] for p in pts.values()], base[k]]
+        pad = (yv.max() - yv.min()) * 0.12
+        ax.set_ylim(yv.min() - pad, yv.max() + pad)
+        ax.annotate("$\\delta=0$", (base[0], base[k]), xytext=(5, 3), textcoords="offset points", fontsize=6, color=INK, va="bottom")
+        ax.text(0.04, 0.05, "unconstrained,\nshifted threshold", transform=ax.transAxes, fontsize=5.8, color=BLUE, va="bottom")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, ["Loss: " + l[0]] + l[1:], loc="lower center", bbox_to_anchor=(0.5, 0.98), ncol=4, fontsize=5.8, handletextpad=0.1,
+               columnspacing=0.9, borderaxespad=0)
+    save(fig, "fig_threshold_curve")
+
+
+def fig_lambda_col():
+    """Single-column version of the lambda sweep: CVR and exact match."""
+    abl = pd.read_csv(V2 / "nb2" / "results_nb2" / "ablations_nb2.csv")
+    lam = abl[abl.ablation.str.startswith("lambda=")].copy()
+    lam["lam"] = lam.ablation.str.replace("lambda=", "").astype(float)
+    lam = lam.sort_values("lam")
+    x = np.arange(len(lam))
+    xt = [f"{v:g}".lstrip("0") if 0 < v < 1 else f"{v:g}" for v in lam.lam]
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 1.35), gridspec_kw={"wspace": 0.42})
+    for ax, (c, yl, dg) in zip(axes, [("cvr_pct", "CVR (%)", 2), ("joint_exact_match", "Joint exact match", 3)]):
+        y = lam[c].values
+        ax.plot(x, y, color=BLUE, lw=LW, marker="o", ms=MS, zorder=3, **RING)
+        ax.set_xticks(x, xt)
+        ax.set_xlabel("$\\lambda_{\\max}$ (0 = no loss)")
+        ax.set_ylabel(yl)
+        ax.grid(axis="x", visible=False)
+    save(fig, "fig_lambda_col")
+
+
 if __name__ == "__main__":
     fig_tradeoff()
     fig_lambda()
     fig_eraser()
     fig_llm()
     fig_dynamics()
+    fig_threshold()
+    fig_lambda_col()
     print(sorted(p.name for p in FIG.glob("*.pdf")))

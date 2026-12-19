@@ -1,4 +1,12 @@
 % references_v2.bib: bibliography for the v2 manuscript.
+% Compact style (venue abbreviations, no pages/URLs, "et al." beyond five authors via IEEEtranBSTCTL),
+% matching the group's ICCIT 2026 paper.
+
+@IEEEtranBSTCTL{IEEEexample:BSTcontrol,
+  CTLuse_forced_etal       = "yes",
+  CTLmax_names_forced_etal = "5",
+  CTLnames_show_etal       = "1"
+}
 % Entries marked [from v1 PDF] copy the reference list of the 6-page v1 manuscript
 % (Bengali_Hate_Speech_Manuscript_6_Pages_2.pdf), which the authors had checked.
 % Entries marked [VERIFY] were added for v2; check them against DBLP / ACL Anthology before submission.
@@ -7,8 +15,7 @@
 @inproceedings{sazzed2021abusive,
   title     = {Abusive Content Detection in Transliterated {Bengali-English} Social Media Corpus},
   author    = {Sazzed, Salim},
-  booktitle = {Proceedings of the Fifth Workshop on Computational Approaches to Linguistic Code-Switching},
-  pages     = {125--130},
+  booktitle = {Proc. Workshop on Computational Approaches to Linguistic Code-Switching},
   year      = {2021}
 }
 
@@ -16,8 +23,7 @@
 @inproceedings{romim2022bdshs,
   title     = {{BD-SHS}: A Benchmark Dataset for Learning to Detect Online {Bangla} Hate Speech in Different Social Contexts},
   author    = {Romim, Nauros and Ahmed, Mosahed and Islam, Md Saiful and Sen Sharma, Arnab and Talukder, Hriteshwar and Amin, Mohammad Ruhul},
-  booktitle = {Proceedings of the Thirteenth Language Resources and Evaluation Conference},
-  pages     = {5153--5162},
+  booktitle = {Proc. LREC},
   year      = {2022}
 }
 
@@ -25,28 +31,23 @@
 @inproceedings{hasan2026banglamultihate,
   title     = {{LLM}-Based Multi-Task {Bangla} Hate Speech Detection: Type, Severity, and Target},
   author    = {Hasan, Md Arid and Alam, Firoj and Hossain, Md Fahad and Naseem, Usman and Ahmed, Syed Ishtiaque},
-  booktitle = {Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Long Papers)},
-  pages     = {33962--33980},
-  year      = {2026},
-  url       = {https://aclanthology.org/2026.acl-long.1565/}
+  booktitle = {Proc. ACL},
+  year      = {2026}
 }
 
 % [from v1 PDF]
 @inproceedings{hasan2025blptask1,
   title     = {Overview of {BLP-2025} Task 1: {Bangla} Hate Speech Identification},
   author    = {Hasan, Md Arid and Alam, Firoj and Hossain, Md Fahad and Naseem, Usman and Ahmed, Syed Ishtiaque},
-  booktitle = {Proceedings of the Second Workshop on {Bangla} Language Processing},
-  pages     = {388--401},
-  year      = {2025},
-  url       = {https://aclanthology.org/2025.banglalp-1.32/}
+  booktitle = {Proc. Workshop on {Bangla} Language Processing (BLP)},
+  year      = {2025}
 }
 
 % [from v1 PDF]
 @inproceedings{hasan2025catalyst,
   title     = {Catalyst at {BLP-2025} Task 1: Transformer Ensembles and Multi-Task Learning Approaches for {Bangla} Hate Speech Detection},
   author    = {Hasan, Nahid},
-  booktitle = {Proceedings of the Second Workshop on {Bangla} Language Processing},
-  pages     = {468--475},
+  booktitle = {Proc. Workshop on {Bangla} Language Processing (BLP)},
   year      = {2025}
 }
 
@@ -62,8 +63,7 @@
 @inproceedings{raquib2026banhadex,
   title     = {{BanHADEX}: Towards Explainable Hate Speech Detection in {Bangla} Using Human Annotated Explanation},
   author    = {Raquib, F. H. and Mazumder, A. M. R. and Fahim, M. and Fuad, M. T. H. and Ishmam, M. F. and Sultana, F. and Amin, M. A. and Ali, A. A. and Rahman, A.},
-  booktitle = {Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Long Papers)},
-  pages     = {43652--43674},
+  booktitle = {Proc. ACL},
   year      = {2026}
 }
 
@@ -73,7 +73,6 @@
   author  = {Caruana, Rich},
   journal = {Machine Learning},
   volume  = {28},
-  pages   = {41--75},
   year    = {1997}
 }
 
@@ -81,8 +80,7 @@
 @inproceedings{xu2018semantic,
   title     = {A Semantic Loss Function for Deep Learning with Symbolic Knowledge},
   author    = {Xu, Jingyi and Zhang, Zilu and Friedman, Tal and Liang, Yitao and Van den Broeck, Guy},
-  booktitle = {Proceedings of the 35th International Conference on Machine Learning},
-  pages     = {5502--5511},
+  booktitle = {Proc. ICML},
   year      = {2018}
 }
 
@@ -106,8 +104,7 @@
 @inproceedings{jain2019attention,
   title     = {Attention is not Explanation},
   author    = {Jain, Sarthak and Wallace, Byron C.},
-  booktitle = {Proceedings of NAACL-HLT},
-  pages     = {3543--3556},
+  booktitle = {Proc. NAACL-HLT},
   year      = {2019}
 }
 
@@ -115,8 +112,7 @@
 @inproceedings{deyoung2020eraser,
   title     = {{ERASER}: A Benchmark to Evaluate Rationalized {NLP} Models},
   author    = {DeYoung, Jay and Jain, Sarthak and Rajani, Nazneen Fatema and Lehman, Eric and Xiong, Caiming and Socher, Richard and Wallace, Byron C.},
-  booktitle = {Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics},
-  pages     = {4443--4458},
+  booktitle = {Proc. ACL},
   year      = {2020}
 }
 
@@ -124,8 +120,7 @@
 @inproceedings{bhattacharjee2022banglabert,
   title     = {{BanglaBERT}: Language Model Pretraining and Benchmarks for Low-Resource Language Understanding Evaluation in {Bangla}},
   author    = {Bhattacharjee, Abhik and Hasan, Tahmid and Ahmad, Wasi and Mubasshir, Kazi Samin and Islam, Md Saiful and Iqbal, Anindya and Rahman, M. Sohel and Shahriyar, Rifat},
-  booktitle = {Findings of the Association for Computational Linguistics: NAACL 2022},
-  pages     = {1318--1327},
+  booktitle = {Findings of NAACL},
   year      = {2022}
 }
 
@@ -133,8 +128,7 @@
 @inproceedings{lin2017focal,
   title     = {Focal Loss for Dense Object Detection},
   author    = {Lin, Tsung-Yi and Goyal, Priya and Girshick, Ross and He, Kaiming and Doll{\'a}r, Piotr},
-  booktitle = {Proceedings of the IEEE International Conference on Computer Vision},
-  pages     = {2980--2988},
+  booktitle = {Proc. ICCV},
   year      = {2017}
 }
 
@@ -142,7 +136,7 @@
 @inproceedings{loshchilov2019adamw,
   title     = {Decoupled Weight Decay Regularization},
   author    = {Loshchilov, Ilya and Hutter, Frank},
-  booktitle = {International Conference on Learning Representations},
+  booktitle = {Proc. ICLR},
   year      = {2019}
 }
 
@@ -150,8 +144,7 @@
 @inproceedings{raihan2025tigerllm,
   title     = {{TigerLLM} -- A Family of {Bangla} Large Language Models},
   author    = {Raihan, Nishat and Zampieri, Marcos},
-  booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Short Papers)},
-  pages     = {887--896},
+  booktitle = {Proc. ACL},
   year      = {2025}
 }
 
@@ -159,8 +152,7 @@
 @inproceedings{conneau2020xlmr,
   title     = {Unsupervised Cross-lingual Representation Learning at Scale},
   author    = {Conneau, Alexis and Khandelwal, Kartikay and Goyal, Naman and Chaudhary, Vishrav and Wenzek, Guillaume and Guzm{\'a}n, Francisco and Grave, Edouard and Ott, Myle and Zettlemoyer, Luke and Stoyanov, Veselin},
-  booktitle = {Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics},
-  pages     = {8440--8451},
+  booktitle = {Proc. ACL},
   year      = {2020}
 }
 
@@ -176,7 +168,7 @@
 @inproceedings{dettmers2023qlora,
   title     = {{QLoRA}: Efficient Finetuning of Quantized {LLMs}},
   author    = {Dettmers, Tim and Pagnoni, Artidoro and Holtzman, Ari and Zettlemoyer, Luke},
-  booktitle = {Advances in Neural Information Processing Systems},
+  booktitle = {Proc. NeurIPS},
   year      = {2023}
 }
 
@@ -184,8 +176,7 @@
 @inproceedings{guo2017calibration,
   title     = {On Calibration of Modern Neural Networks},
   author    = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.},
-  booktitle = {Proceedings of the 34th International Conference on Machine Learning},
-  pages     = {1321--1330},
+  booktitle = {Proc. ICML},
   year      = {2017}
 }
 
@@ -209,7 +200,6 @@
 @inproceedings{wiegreffe2019attention,
   title     = {Attention is not not Explanation},
   author    = {Wiegreffe, Sarah and Pinter, Yuval},
-  booktitle = {Proceedings of EMNLP-IJCNLP},
-  pages     = {11--20},
+  booktitle = {Proc. EMNLP-IJCNLP},
   year      = {2019}
 }

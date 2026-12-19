@@ -28,7 +28,7 @@ metric, and the rest beat it by at most 0.04. Constrained decoding makes their o
 This is a solid **negative / analysis result**. Do not frame the paper as "consistency
 loss improves hate-speech detection". Two framings fit the data:
 
-* **A (chosen for the QPAIN draft, `main.tex`): "Train it or decode it? Label consistency in multi-task Bengali hate speech detection."**
+* **A (chosen for the QPAIN draft, `main.tex`): "Train it or decode it?" — final one-line title: "Label Consistency in Bengali Hate Speech".**
   Main claims: C1–C5, C4b and C6b below.
 * **B: "Consistency losses trade benign precision for hate recall."** Lead with
   Table `tab:exact_decomp`. Hate recall +2.9 to +5.4 pp, benign specificity −2.4 to −5.4 pp.

@@ -7,10 +7,10 @@ limitations, an outline and the reference problems.
 | File | What it is |
 |---|---|
 | `RESULTS_BRIEF.md` | The writing brief. Read first. |
-| `main.tex` | Full 6-page IEEEtran manuscript (QPAIN). Every number is a live macro from `numbers.tex`; `\blindtrue` gives the anonymous version. |
+| `main.tex` | Full IEEEtran manuscript for QPAIN, "Label Consistency in Bengali Hate Speech" (5 pages; limit 6). Styled after the group's ICCIT 2026 paper: numbered contributions with bold lead-ins, bold run-in paragraph heads, a research-gaps paragraph, a full-width comparison table with prior work, "Conclusion and Future Work", compact references. Every number is a live macro from `numbers.tex`; `\blindtrue` gives the anonymous version. |
 | `numbers.tex`, `numbers.json` | Every reported number as a LaTeX macro (`\vBlpUncRawOfficialOnecMean` → 0.7135) and as JSON with its source file. **Generated: do not edit.** |
-| `tables/*.tex` | 13 generated booktabs tables (`\input{tables/tab_….tex}`). **Generated.** |
-| `figures/*.pdf, *.png` | 5 generated figures (vector PDF for the paper, 300-dpi PNG for slides). **Generated.** |
+| `tables/*.tex` | Generated booktabs tables (the paper uses `tab_data`, `tab_main`, `tab_threshold`, `tab_general`, `tab_lowdata`, `tab_llm_compact`, `tab_plausibility_compact`; the comparison table is written in `main.tex`) (`\input{tables/tab_….tex}`). **Generated.** |
+| `figures/*.pdf, *.png` | Generated figures (the paper uses `fig_consistency_tradeoff`, `fig_threshold_curve`, `fig_lambda_col`; Fig. 1 is TikZ in `main.tex`) (vector PDF for the paper, 300-dpi PNG for slides). **Generated.** |
 | `stats/*.csv` | Every statistic behind the tables: means/SDs, matched t-tests, pooled bootstrap, noise floor, per-class F1, decompositions, LLM ladder. **Generated.** |
 | `references_v2.bib` | Bibliography. Each entry has a VERIFY/TODO note on the line above it. |
 | `assets_preview.tex` | Typesets all tables and figures on a few pages, for checking. |

@@ -481,10 +481,10 @@ def nb1(args, data):
     th.to_csv(OUT / "stats" / "blp_threshold_matched_per_seed.csv", index=False)
     src_th = "paper/v2_draft/stats/blp_threshold_matched_per_seed.csv"
     L = [r"\begin{table}[t]", r"\centering",
-         r"\caption{A one-parameter threshold shift reproduces the consistency losses (BLP-2025 test, argmax decoding, 3-seed mean). "
-         r"For each loss and seed, a constant $\delta$ is added to the unconstrained model's Type$=$None logit so that its dev-set hate recall "
-         r"matches the loss-trained model's. Loss: the consistency-trained model. Shift: the shifted unconstrained model. "
-         r"$p$: paired $t$-test of exact match (loss vs.\ shift) over seeds.}",
+         r"\caption{One threshold shift reproduces the consistency losses (BLP-2025 test, argmax, 3-seed mean). "
+         r"Loss: the loss-trained model. Shift: the unconstrained model with $\delta$ added to its Type$=$None logit, tuned on dev to match the loss model's hate recall. "
+         r""
+         r"$p$: paired $t$-test of exact match, loss vs.\ shift.}",
          r"\label{tab:threshold}", r"\scriptsize", r"\setlength{\tabcolsep}{2.4pt}", r"\begin{tabular}{lcccccccc}", r"\toprule",
          r" & & \multicolumn{2}{c}{Hate recall} & \multicolumn{2}{c}{Exact $\uparrow$} & \multicolumn{2}{c}{Official 1C $\uparrow$} & \\",
          r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}",
@@ -912,9 +912,9 @@ def lowdata():
     reg("low.thr.max_abs_onec_gap", max(gaps1), srcth, "max |1C(loss)-1C(shift)| over 5/10/25% and add/EG, 3-seed means")
     sig = lambda fr, m, c, dec="raw": mark(tt[(tt.fraction == fr) & (tt.method == m) & (tt.metric == c) & (tt.decoding == dec)].p.iloc[0])
     L = [r"\begin{table}[t]", r"\centering",
-         r"\caption{Consistency losses with less training data (BLP-2025 test, BanglaBERT, mean of three seeds, argmax decoding). "
-         r"Each seed draws one Type-stratified subset that all methods share; development and test sets are the full official splits. "
-         r"Rep.: exact match after rule repair. Shift: exact match of the unconstrained model with its Type$=$None logit shifted to match the loss model's dev-set hate recall (as in Table~\ref{tab:threshold}). "
+         r"\caption{Consistency losses with less training data (BLP-2025 test, BanglaBERT, 3-seed mean, argmax). "
+         r"Each seed uses one Type-stratified subset shared by all methods. "
+         r"Shift: exact match of the threshold-shifted unconstrained model (as in Table~\ref{tab:threshold}). Rep.: exact match after rule repair. "
          r"$^{*}p<0.05$, $^{**}p<0.01$ vs.\ unconstrained at the same size.}",
          r"\label{tab:lowdata}", r"\scriptsize", r"\setlength{\tabcolsep}{2.6pt}", r"\begin{tabular}{llcccccc}", r"\toprule",
          r"Train & Model & 1C $\uparrow$ & Macro $\uparrow$ & Exact $\uparrow$ & Shift & Rep. $\uparrow$ & CVR (\%) \\"]
@@ -976,6 +976,21 @@ def plausibility():
         for k in ["delta_f1", "ci95_low", "ci95_high"]:
             reg(f"bhx.plaus.delta.{ak}.{k}", c[k], "paper/v2_draft/stats/banhadex_plausibility_eg_vs_unc.csv", "EG minus unc, word_max F1", "+.4f")
     reg("bhx.plaus.n_items", int(S.n_items.iloc[0]), src, "items with >=1 gold word (of 500)")
+    # compact version for the 6-page paper
+    C = [r"\begin{table}[t]", r"\centering",
+         r"\caption{Word-level F1 of attributions against BANHADEX human explanations (top 20\% of words, seed 42, "
+         + f"{int(S.n_items.iloc[0])}" + r" comments). Random: F1 of random words. "
+         r"$\Delta$: EG minus unconstrained, 95\% bootstrap CI.}",
+         r"\label{tab:plausibility}", r"\scriptsize", r"\setlength{\tabcolsep}{3.5pt}", r"\begin{tabular}{lcccc}", r"\toprule",
+         r"Attribution & Unconstrained & EG & Random & $\Delta$ [95\% CI] \\", r"\midrule"]
+    for attr, alab in [("attention", "Attention"), ("grad_x_input", "Gradient$\\times$input")]:
+        cc = pd.read_csv(fc)
+        c = cc[(cc.attributor == attr) & (cc.metric == "word_max")].iloc[0]
+        u = S[(S.model == "ml_unconstrained") & (S.attributor == attr)].iloc[0]
+        e = S[(S.model == "ml_entropy_gated_semantic") & (S.attributor == attr)].iloc[0]
+        C.append(f"{alab} & {u.word_max_f1:.3f} & {e.word_max_f1:.3f} & {u.random_f1:.3f} & ${c.delta_f1:+.3f}$ [${c.ci95_low:+.3f}$, ${c.ci95_high:+.3f}$] \\\\")
+    C += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    write_table("tab_plausibility_compact", C)
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     write_table("tab_plausibility", L)
 
@@ -1028,6 +1043,31 @@ def nb4(args, ctx):
     else:
         L = [l.replace(r" $^{\dagger}$Scored", r" Scored").replace("@@REPRO@@", "--") for l in L]
     write_table("tab_llm", L)
+
+    # compact version for the 6-page paper: one row per model, Official 1C (CVR %) per decoding level
+    C = [r"\begin{table}[t]", r"\centering",
+         r"\caption{Generative LLMs on the 1{,}000-comment test slice: Official 1C (\cvr{} \% in brackets). "
+         r"L0: free generation. L1: labels scored within the schema. L2a/L2b: L1 with the rule enforced. "
+         r""
+         r"$^{\dagger}$Scored with the training tokenization.}",
+         r"\label{tab:llm}", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{lcccc}", r"\toprule",
+         r"Model & L0 free & L1 schema & L2a rule & L2b rule \\", r"\midrule"]
+    for model, lab in [("TigerLLM_1B_5shot", "TigerLLM-1B, prompted"), ("Qwen25_3B_5shot", "Qwen2.5-3B, prompted"), ("TigerLLM_1B_QLoRA", "TigerLLM-1B, QLoRA")]:
+        cells = []
+        for mode in ["L0_freeform", "L1_schema_cfg", "L2a_logic_cfg_type_first", "L2b_logic_cfg_sev_first"]:
+            r = s[(s.model == model) & (s["mode"] == mode)].iloc[0]
+            dag = ""
+            if s6 is not None and model == "TigerLLM_1B_QLoRA" and mode != "L0_freeform":
+                r = s6[(s6.model == "TigerLLM_1B_QLoRA_splitfix") & (s6["mode"] == mode)].iloc[0]
+                dag = "$^{\dagger}$"
+            cells.append(f"{r.official_1c:.3f}{dag} ({r.cvr_all_pct:.1f})")
+        C.append(f"{lab} & " + " & ".join(cells) + r" \\")
+    r = ref[("unconstrained", "raw")]
+    C += [r"\midrule",
+          f"All-\\textsc{{None}} predictor & \\multicolumn{{4}}{{l}}{{{maj['official_1c']:.3f} (0.0)}} \\\\",
+          f"BanglaBERT (3 seeds) & \\multicolumn{{4}}{{l}}{{{r['official_1c'][0]:.3f} ({r['cvr_pct'][0]:.1f}), argmax}} \\\\",
+          r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    write_table("tab_llm_compact", C)
     if s6 is not None:
         for _, r6 in s6.iterrows():
             tag = "qlorafix" if r6.model.endswith("splitfix") else "qlorarepro"
@@ -1062,7 +1102,7 @@ def nb4(args, ctx):
 def datasets(args, data):
     rows = []
     L = [r"\begin{table}[t]", r"\centering",
-         r"\caption{BLP-2025 Subtask~1C label distribution (all six Type classes kept). Viol.: gold tuples that break the rule (none in any split).}",
+         r"\caption{BLP-2025 Subtask~1C label distribution. Slice: the Type-stratified 1{,}000-comment test subset used for the LLMs. Viol.: gold tuples that break Eq.~(\ref{eq:rule}).}",
          r"\label{tab:data}", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{llrrrr}", r"\toprule",
          r"Field & Class & Train & Dev & Test & Slice \\", r"\midrule"]
     splits = {"train": data["train"], "dev": data["dev"], "test": data["test"], "slice": data["test"][data["test"]["id"].astype(str).isin(set(data["slice_ids"]))]}
