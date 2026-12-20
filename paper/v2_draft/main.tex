@@ -148,8 +148,8 @@ explanations \cite{jain2019attention,wiegreffe2019attention}.
 \textbf{Research gaps.} Three gaps remain: (G1) whether enforcing a label rule in training
 is better than enforcing it at decoding time on the same task, (G2) why consistency losses
 change accuracy the way they do, and (G3) whether the answer holds across encoders,
-datasets, training-set sizes and model families. Secs.~\ref{sec:losses}--\ref{sec:decoding},
-\ref{sec:threshold} and \ref{sec:general}--\ref{sec:llm} address G1--G3.
+datasets, training-set sizes and model families. G1 is addressed in Secs.~\ref{sec:losses} and~\ref{sec:decoding}, G2 in
+Sec.~\ref{sec:threshold}, and G3 in Secs.~\ref{sec:general}--\ref{sec:llm}.
 
 % ════════════════════════════════════════════════════════════════════
 \section{Task and Method}
@@ -175,10 +175,11 @@ three heads (Fig.~\ref{fig:method}). Each head has one 256-unit hidden layer and
 multi-sample dropout (five samples, $p=0.3$) \cite{inoue2019msd}, and is trained with a
 focal loss \cite{lin2017focal}, $\ell=-w_y(1-p_y)^{\gamma}\log p_y$, with $\gamma=1.5$ and
 class weights $w_c\propto(N/Kn_c)^{0.25}$. The weights scale the loss but do not enter
-$p_y$. This detail matters (Table~\ref{tab:diagnostics}): when the weights are folded
-into $p_y$, a common mistake, Official 1C at seed 42 falls from \vDiagFinalOfficialOnec{}
-to \vDiagBuggyOfficialOnec{} and Type macro-F1 from \vDiagFinalTypeMacroFOne{} to
-\vDiagBuggyTypeMacroFOne. We therefore compare all methods against this strong baseline.
+$p_y$. The recipe matters (Table~\ref{tab:diagnostics}): an earlier recipe that folds the
+weights into $p_y$, a common mistake, and uses $\gamma=2$, [CLS] pooling and no multi-sample dropout
+reaches only \vDiagBuggyOfficialOnec{} Official 1C at seed 42 (ours: \vDiagFinalOfficialOnec)
+and \vDiagBuggyTypeMacroFOne{} Type macro-F1 (ours: \vDiagFinalTypeMacroFOne). We therefore
+compare all methods against this strong baseline.
 
 \input{tables/tab_diagnostics_compact.tex}
 
@@ -249,7 +250,7 @@ test comments (Table~\ref{tab:main}). The additive penalty lowers this to
 $\vBlpTtestAddRawOfficialOnecDelta$ to $\vBlpTtestEgRawOfficialOnecDelta$, all with
 $p>0.27$ and all within the retraining noise. Joint exact match, in contrast, falls for
 every loss, under every decoding and in every seed (Fig.~\ref{fig:tradeoff}): by
-$\vBlpTtestEgRawJointExactMatchDelta$ (EG) to $\vBlpTtestAddRawJointExactMatchDelta$
+\vBlpTtestEgRawJointExactMatchAbsdeltaFour{} (EG) to \vBlpTtestAddRawJointExactMatchAbsdeltaFour{}
 (additive) under argmax. For the additive penalty the bootstrap 95\% interval,
 $[\vBlpBootAddRawJointExactMatchLo, \vBlpBootAddRawJointExactMatchHi]$, lies well outside
 the retraining noise.
@@ -277,8 +278,8 @@ If this is all the losses do, moving the decision threshold of the unconstrained
 should have the same effect. We add a constant $\delta$ to its \lnone{} logit, chosen on
 the development set so that its hate recall matches the loss-trained model of the same
 seed. This single number reproduces every loss (Table~\ref{tab:threshold},
-Fig.~\ref{fig:threshold}): exact match differs by at most \vThrMaxAbsExactGap{} (EG:
-\vThrEgLossJointExactMatch{} vs.\ \vThrEgShiftJointExactMatch) and Official 1C by at most
+Fig.~\ref{fig:threshold}): exact match differs by at most \vThrMaxAbsExactGap{} (EG + cross-task:
+\vThrCrossLossJointExactMatch{} vs.\ \vThrCrossShiftJointExactMatch) and Official 1C by at most
 \vThrMaxAbsOnecGap. The loss weight works like a dial on the same threshold
 (Fig.~\ref{fig:lambda}): as the maximum EG weight $\lambda_{\max}$ grows from 0 to 5,
 \cvr{} falls from \vAblLamZeropZeroCvrPct\% to \vAblLamFivepZeroCvrPct\% and exact match
@@ -322,11 +323,14 @@ we always read it together with Official 1C and macro-F1.
 \subsection{A second encoder and a second dataset}\label{sec:general}
 \input{tables/tab_general.tex}
 The pattern repeats (Table~\ref{tab:general}). With XLM-R, EG halves \cvr{} but lowers
-Official 1C by $\vXlmrTtestOfficialOnecDelta$ ($p=\vXlmrTtestRawOfficialOnecP$) and exact
-match by $\vXlmrTtestJointExactMatchDelta$ ($p=\vXlmrTtestRawJointExactMatchP$). On
+Official 1C by \vXlmrTtestOfficialOnecAbsdelta{} ($p=\vXlmrTtestRawOfficialOnecP$) and exact
+match by \vXlmrTtestJointExactMatchAbsdelta{} ($p=\vXlmrTtestRawJointExactMatchP$). On
 BANHADEX the unconstrained model breaks its rule on only \vBhxUncRawCvrPctMean\% of
-comments, and EG lowers exact match by $\vBhxTtestEgJointExactMatchDelta$
-($p=\vBhxTtestEgJointExactMatchP$).
+comments, and EG lowers exact match by \vBhxTtestEgJointExactMatchAbsdelta{}
+($p=\vBhxTtestEgJointExactMatchP$). Decoding again does best: calibrated legal argmax on the unconstrained
+XLM-R model reaches exact match \vXlmrUncCalJointExactMatchMean{} (best loss model under any
+decoding: \vXlmrLossBestJointExactMatch), and rule repair on BANHADEX reaches
+\vBhxUncRepJointExactMatchMean{} (\vBhxLossBestJointExactMatch), both with no violations.
 
 \subsection{Less training data}\label{sec:lowdata}
 \input{tables/tab_lowdata.tex}
@@ -336,8 +340,8 @@ subset per seed shared by all methods; Table~\ref{tab:lowdata}). With less data 
 unconstrained model breaks the rule less often, not more: \vLowFOneZeroZeroUncCvrPct\% with
 all the data, \vLowFTwoFiveUncCvrPct\% at 25\% and \vLowFFiveUncCvrPct\% at 5\%. The losses
 then have nothing to fix, yet at 5\% they still lower exact match, by
-$\vLowFFiveAddDeltaJointExactMatch$ (additive, $p=\vLowFFiveAddPJointExactMatch$) and
-$\vLowFFiveEgDeltaJointExactMatch$ (EG, $p=\vLowFFiveEgPJointExactMatch$). No loss raises
+\vLowFFiveAddAbsdeltaJointExactMatch{} (additive, $p=\vLowFFiveAddPJointExactMatch$) and
+\vLowFFiveEgAbsdeltaJointExactMatch{} (EG, $p=\vLowFFiveEgPJointExactMatch$). No loss raises
 Official 1C significantly at any size, and the threshold-shifted unconstrained model again
 matches each loss's exact match to within \vLowThrMaxAbsExactGap.
 
@@ -345,7 +349,7 @@ matches each loss's exact match to within \vLowThrMaxAbsExactGap.
 \input{tables/tab_per_class_compact.tex}
 Per-class F1 confirms the threshold view (Table~\ref{tab:per_class}). The additive penalty
 lowers F1 for the \lnone{} type from \vPcTypeNoneUnc{} to \vPcTypeNoneAdd{} and raises it
-for Abusive, the hate type closest to the benign boundary, from \vPcTypeAbusiveUnc{} to
+for Abusive, the most frequent hate type, from \vPcTypeAbusiveUnc{} to
 \vPcTypeAbusiveAdd. Target and Severity classes change by less than 0.02. The losses do not
 rescue rare classes: Sexism, with \vPcTypeSexismN{} test comments, stays near 0.1 F1 under
 every model (\vPcTypeSexismUnc, \vPcTypeSexismAdd{} and \vPcTypeSexismEg).
@@ -354,34 +358,9 @@ every model (\vPcTypeSexismUnc, \vPcTypeSexismAdd{} and \vPcTypeSexismEg).
 
 \subsection{Generative LLMs under the same rule}\label{sec:llm}
 \input{tables/tab_llm_compact.tex}
-We prompt TigerLLM-1B \cite{raihan2025tigerllm} and Qwen2.5-3B \cite{qwen2024qwen25} with
-six labelled examples, one per Type, and also fine-tune TigerLLM with QLoRA
-\cite{dettmers2023qlora} on 15,000 training comments. Each model is decoded in four ways, from free generation (L0) to
-decoding that makes violations impossible (L2a, L2b). On a 1,000-comment test slice
-(Table~\ref{tab:llm}), the best LLM, fine-tuned TigerLLM with free generation, reaches
-Official 1C \vLlmQloraLZeroOfficialOnec, against \vLlmSliceBertUncRawOfficialOnec{} for
-BanglaBERT and \vLlmSliceMajorityOfficialOnec{} for predicting \lnone{} everywhere. Qwen2.5
-answers all-\lnone{} for \vLlmQwenLZeroAllNonePct\% of comments. Restricting TigerLLM to the
-label schema (L1) even raises its \cvr{} to \vLlmTigerLOneCvrAllPct\%, and enforcing the
-rule (L2a, L2b) removes violations without improving accuracy. A valid, consistent output
-is not a correct one.
-
-\subsection{Do the losses change the explanations?}\label{sec:expl}
 \input{tables/tab_eraser_compact.tex}
-\input{tables/tab_plausibility_compact.tex}
-On the 1,000-comment slice, EG makes the Type head's top-ranked tokens matter more for its
-prediction (Table~\ref{tab:eraser}): ERASER comprehensiveness \cite{deyoung2020eraser} rises by
-\vEraserTypeAttnCompRelchange\% for attention and \vEraserTypeGxiCompRelchange\% for
-gradient$\times$input \cite{shrikumar2016gxi}. However, sufficiency gets worse (attention:
-\vEraserTypeAttnUncSuff{} to \vEraserTypeAttnEgSuff; lower is better), so faithfulness
-changes in both directions; the Target and Severity heads barely change. Against the human explanations of BANHADEX
-(Table~\ref{tab:plausibility}), gradient$\times$input finds the explanation words well above
-chance, and EG does not change this. Scoring word pieces against whole words, an easy
-mistake with WordPiece models, would understate this F1 (\vBhxPlausUncGxiWordMaxFOne{}) as
-\vBhxPlausUncGxiNbThreeOriginalFOne.
-
-% ════════════════════════════════════════════════════════════════════
-% Comparison table (Conclusion) (full-width float; defined after the single-column tables so float order is kept).
+% Full-width comparison table (cited in the Conclusion). Its source sits here, after the
+% last single-column table, so that it lands at the top of the final page in number order.
 \begin{table*}[t]
 \centering
 \caption{This work and major prior work (\yes: yes; \no: no; \partly: partly). Tr: label rule
@@ -405,6 +384,34 @@ Grammar-guided decoding \cite{willard2023outlines,dong2025xgrammar} & general & 
 \bottomrule
 \end{tabular}
 \end{table*}
+We prompt TigerLLM-1B \cite{raihan2025tigerllm} and Qwen2.5-3B \cite{qwen2024qwen25} with
+six labelled examples, one per Type, and also fine-tune TigerLLM with QLoRA
+\cite{dettmers2023qlora} on 15,000 training comments. Each model is decoded in four ways, from free generation (L0) to
+decoding that makes violations impossible (L2a, L2b). On a 1,000-comment test slice
+(Table~\ref{tab:llm}), the best LLM, fine-tuned TigerLLM with free generation, reaches
+Official 1C \vLlmQloraLZeroOfficialOnec, against \vLlmSliceBertUncRawOfficialOnec{} for
+BanglaBERT and \vLlmSliceMajorityOfficialOnec{} for predicting \lnone{} everywhere. Qwen2.5
+answers all-\lnone{} for \vLlmQwenLZeroAllNonePct\% of comments. Restricting TigerLLM to the
+label schema (L1) even raises its \cvr{} to \vLlmTigerLOneCvrAllPct\%, and enforcing the
+rule (L2a, L2b) removes the violations but never beats free generation. A valid, consistent output
+is not a correct one.
+
+
+\subsection{Do the losses change the explanations?}\label{sec:expl}
+On the 1,000-comment slice, EG makes the Type head's top-ranked tokens matter more for its
+prediction (Table~\ref{tab:eraser}): ERASER comprehensiveness \cite{deyoung2020eraser} rises by
+\vEraserTypeAttnCompRelchangeAbs\% for attention and \vEraserTypeGxiCompRelchangeAbs\% for
+gradient$\times$input \cite{shrikumar2016gxi}. However, sufficiency gets worse (attention:
+\vEraserTypeAttnUncSuff{} to \vEraserTypeAttnEgSuff; lower is better), so faithfulness
+changes in both directions; the Target and Severity heads barely change. We also compare the top 20\% of words with the
+human explanations of BANHADEX (427 hateful test comments, seed 42). Gradient$\times$input
+finds the explanation words well above chance (word-level F1 \vBhxPlausUncGxiWordMaxFOne{}
+vs.\ \vBhxPlausUncGxiRandomFOne{} for random words; attention: \vBhxPlausUncAttnWordMaxFOne),
+and EG does not change this ($\Delta=\vBhxPlausDeltaGxiDeltaFOne$, 95\% CI
+$[\vBhxPlausDeltaGxiCiNineFiveLow, \vBhxPlausDeltaGxiCiNineFiveHigh]$). Scoring word pieces
+against whole words, an easy mistake with WordPiece models, would understate this F1 as
+\vBhxPlausUncGxiNbThreeOriginalFOne.
+
 
 \section{Discussion and Limitations}
 
@@ -412,8 +419,8 @@ Grammar-guided decoding \cite{willard2023outlines,dong2025xgrammar} & general & 
 time, as in BLP-2025 Subtask~1C, our results favour decoding: it is exact, costs nothing
 and keeps the classifier's accuracy. The consistency losses act as a recall control rather
 than as a source of new knowledge; the same effect is available by moving one threshold,
-which is also easier to tune to a moderation policy. Baselines matter too: a weak
-classification loss makes the multi-task model far less accurate
+which is also easier to tune to a moderation policy. Baselines matter too: a weaker
+training recipe makes the multi-task model far less accurate
 (Table~\ref{tab:diagnostics}), and gains reported against such a baseline may come from the
 baseline rather than from the method.
 

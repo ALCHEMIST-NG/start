@@ -344,6 +344,7 @@ def nb1(args, data):
         reg(k + ".delta", r.delta_mean, "paper/v2_draft/stats/blp_ttests_matched.csv", "matched raw-vs-raw, 3 seeds")
         reg(k + ".p", r.p, "paper/v2_draft/stats/blp_ttests_matched.csv", "paired t-test, df=2", ".3f")
         reg(k + ".absdelta", abs(r.delta_mean), "paper/v2_draft/stats/blp_ttests_matched.csv", "|delta|, matched raw-vs-raw", ".3f")
+        reg(k + ".absdelta4", abs(r.delta_mean), "paper/v2_draft/stats/blp_ttests_matched.csv", "|delta|, matched raw-vs-raw", ".4f")
     for _, r in bt.iterrows():
         tag = short[r.comparison.split(' ')[0]] + ("" if r.decoding != "mixed" else "VsRep")
         dec = dshort.get(r.decoding, "raw")
@@ -793,6 +794,8 @@ def nb2(args, ctx):
                 reg(f"eraser.{head}.{ak}.{which}.suff", val["aopc_suff"], "results/v2/nb2/results_nb2/eraser_v2_results.json", "AOPC sufficiency")
             reg(f"eraser.{head}.{ak}.comp.relchange", (g["aopc_comp"] / u["aopc_comp"] - 1) * 100, "derived from eraser_v2_results.json",
                 "relative change of AOPC comp, %", "+.1f")
+            reg(f"eraser.{head}.{ak}.comp.relchange_abs", abs(g["aopc_comp"] / u["aopc_comp"] - 1) * 100, "derived from eraser_v2_results.json",
+                "|relative change of AOPC comp|, %", ".1f")
         if head != "severity":
             L.append(r"\midrule")
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
@@ -890,6 +893,10 @@ def generalization():
         sg = (lambda c: xs(c)) if lab == "EG" else (lambda c: "")
         L.append(f"{'XLM-R, BLP-2025' if i == 0 else ''} & {lab} & {r[('official_1c','mean')]:.4f}{sg('official_1c')} & "
                  f"{r[('joint_exact_match','mean')]:.4f}{sg('joint_exact_match')} & {r[('cvr_pct','mean')]:.2f}{sg('cvr_pct')} \\\\")
+    # decoding-time enforcement on the unconstrained model vs. the best loss-trained model under any decoding
+    xs_src, bs_src = "paper/v2_draft/stats/xlmr_mean_std.csv", "paper/v2_draft/stats/banhadex_mean_std.csv"
+    reg("xlmr.loss.best.joint_exact_match", max(X.loc[k][("joint_exact_match", "mean")] for k in X.index if k[0] == eg[0]), xs_src, "EG, best decoding", ".4f")
+    reg("bhx.loss.best.joint_exact_match", max(B.loc[k][("joint_exact_match", "mean")] for k in B.index if k[0] != "ml_unconstrained"), bs_src, "any loss, any decoding", ".4f")
     L.append(r"\midrule")
     for i, (mo, lab) in enumerate([("ml_unconstrained", "Unconstrained"), ("ml_exact_semantic", "Exact semantic"), ("ml_entropy_gated_semantic", "EG")]):
         r = B.loc[(mo, "raw")]
@@ -900,10 +907,12 @@ def generalization():
         for c in ["joint_exact_match", "mean_macro_f1", "cvr_pct", "binary_macro_f1"]:
             r = BT[(BT.comparison == f"{mo} vs ml_unconstrained") & (BT.decoding == "raw") & (BT.metric == c)].iloc[0]
             reg(f"bhx.ttest.{k}.{c}.delta", r.delta_mean, "paper/v2_draft/stats/banhadex_ttests.csv", "raw", "+.4f")
+            reg(f"bhx.ttest.{k}.{c}.absdelta", abs(r.delta_mean), "paper/v2_draft/stats/banhadex_ttests.csv", "|delta|, raw", ".4f")
             reg(f"bhx.ttest.{k}.{c}.p", r.p, "paper/v2_draft/stats/banhadex_ttests.csv", "raw", ".3f")
     for c in ["official_1c", "joint_exact_match", "cvr_pct", "avg_macro_f1"]:
         r = XT[(XT.decoding == "raw") & (XT.metric == c)].iloc[0]
         reg(f"xlmr.ttest.{c}.delta", r.delta_mean, "paper/v2_draft/stats/xlmr_ttests.csv", "EG minus unc, raw", "+.4f")
+        reg(f"xlmr.ttest.{c}.absdelta", abs(r.delta_mean), "paper/v2_draft/stats/xlmr_ttests.csv", "|EG minus unc|, raw", ".4f")
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     write_table("tab_general", L)
 
@@ -1005,6 +1014,7 @@ def lowdata():
                 for c in cols:
                     q = tt[(tt.fraction == fr) & (tt.method == m) & (tt.metric == c) & (tt.decoding == "raw")].iloc[0]
                     reg(f"{key}.delta.{c}", q.delta_mean, "paper/v2_draft/stats/lowdata_ttests.csv", "vs unc, raw", "+.2f" if c == "cvr_pct" else "+.4f")
+                    reg(f"{key}.absdelta.{c}", abs(q.delta_mean), "paper/v2_draft/stats/lowdata_ttests.csv", "|vs unc|, raw", ".2f" if c == "cvr_pct" else ".4f")
                     reg(f"{key}.p.{c}", q.p, "paper/v2_draft/stats/lowdata_ttests.csv", "paired t-test vs unc, raw", ".3f")
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     write_table("tab_lowdata", L)

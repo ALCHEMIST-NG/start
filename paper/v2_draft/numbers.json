@@ -1829,6 +1829,12 @@
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
+ "blp.ttest.add.raw.official_1c.absdelta4": {
+  "value": 0.004618736383442272,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
+ },
  "blp.ttest.add.raw.avg_macro_f1.delta": {
   "value": 0.001073081866022137,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -1846,6 +1852,12 @@
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
+ },
+ "blp.ttest.add.raw.avg_macro_f1.absdelta4": {
+  "value": 0.001073081866022137,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
  },
  "blp.ttest.add.raw.type_macro_f1.delta": {
   "value": 0.004724180187665961,
@@ -1865,6 +1877,12 @@
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
+ "blp.ttest.add.raw.type_macro_f1.absdelta4": {
+  "value": 0.004724180187665961,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
+ },
  "blp.ttest.add.raw.target_macro_f1.delta": {
   "value": -0.0021478414520453106,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -1882,6 +1900,12 @@
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
+ },
+ "blp.ttest.add.raw.target_macro_f1.absdelta4": {
+  "value": 0.0021478414520453106,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
  },
  "blp.ttest.add.raw.sev_macro_f1.delta": {
   "value": 0.0006429068624458356,
@@ -1901,6 +1925,12 @@
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
+ "blp.ttest.add.raw.sev_macro_f1.absdelta4": {
+  "value": 0.0006429068624458356,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
+ },
  "blp.ttest.add.raw.joint_exact_match.delta": {
   "value": -0.02075163398692807,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -1918,6 +1948,12 @@
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
+ },
+ "blp.ttest.add.raw.joint_exact_match.absdelta4": {
+  "value": 0.02075163398692807,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
  },
  "blp.ttest.add.raw.cvr_pct.delta": {
   "value": -1.3300653594771241,
@@ -1937,6 +1973,12 @@
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
+ "blp.ttest.add.raw.cvr_pct.absdelta4": {
+  "value": 1.3300653594771241,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
+ },
  "blp.ttest.exact.raw.official_1c.delta": {
   "value": -0.0034640522875817683,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -1954,6 +1996,12 @@
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
+ },
+ "blp.ttest.exact.raw.official_1c.absdelta4": {
+  "value": 0.0034640522875817683,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
  },
  "blp.ttest.exact.raw.avg_macro_f1.delta": {
   "value": -0.003351680524131262,
@@ -1973,6 +2021,12 @@
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
+ "blp.ttest.exact.raw.avg_macro_f1.absdelta4": {
+  "value": 0.003351680524131262,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
+ },
  "blp.ttest.exact.raw.type_macro_f1.delta": {
   "value": -0.006597625068500183,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -1990,6 +2044,12 @@
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
+ },
+ "blp.ttest.exact.raw.type_macro_f1.absdelta4": {
+  "value": 0.006597625068500183,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
  },
  "blp.ttest.exact.raw.target_macro_f1.delta": {
   "value": -0.0018291918819306103,
@@ -2009,6 +2069,12 @@
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
+ "blp.ttest.exact.raw.target_macro_f1.absdelta4": {
+  "value": 0.0018291918819306103,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
+ },
  "blp.ttest.exact.raw.sev_macro_f1.delta": {
   "value": -0.0016282246219630296,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -2026,6 +2092,12 @@
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
+ },
+ "blp.ttest.exact.raw.sev_macro_f1.absdelta4": {
+  "value": 0.0016282246219630296,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
  },
  "blp.ttest.exact.raw.joint_exact_match.delta": {
   "value": -0.018529411764705867,
@@ -2045,6 +2117,12 @@
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
+ "blp.ttest.exact.raw.joint_exact_match.absdelta4": {
+  "value": 0.018529411764705867,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
+ },
  "blp.ttest.exact.raw.cvr_pct.delta": {
   "value": -1.1372549019607845,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -2062,6 +2140,12 @@
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
+ },
+ "blp.ttest.exact.raw.cvr_pct.absdelta4": {
+  "value": 1.1372549019607845,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
  },
  "blp.ttest.eg.raw.official_1c.delta": {
   "value": -0.0019607843137254832,
@@ -2081,6 +2165,12 @@
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
+ "blp.ttest.eg.raw.official_1c.absdelta4": {
+  "value": 0.0019607843137254832,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
+ },
  "blp.ttest.eg.raw.avg_macro_f1.delta": {
   "value": -0.002559185891749194,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -2098,6 +2188,12 @@
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
+ },
+ "blp.ttest.eg.raw.avg_macro_f1.absdelta4": {
+  "value": 0.002559185891749194,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
  },
  "blp.ttest.eg.raw.type_macro_f1.delta": {
   "value": -0.005631236933741346,
@@ -2117,6 +2213,12 @@
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
+ "blp.ttest.eg.raw.type_macro_f1.absdelta4": {
+  "value": 0.005631236933741346,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
+ },
  "blp.ttest.eg.raw.target_macro_f1.delta": {
   "value": 0.0005246163229341757,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -2134,6 +2236,12 @@
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
+ },
+ "blp.ttest.eg.raw.target_macro_f1.absdelta4": {
+  "value": 0.0005246163229341757,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
  },
  "blp.ttest.eg.raw.sev_macro_f1.delta": {
   "value": -0.0025709370644403373,
@@ -2153,6 +2261,12 @@
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
+ "blp.ttest.eg.raw.sev_macro_f1.absdelta4": {
+  "value": 0.0025709370644403373,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
+ },
  "blp.ttest.eg.raw.joint_exact_match.delta": {
   "value": -0.009869281045751613,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -2170,6 +2284,12 @@
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
+ },
+ "blp.ttest.eg.raw.joint_exact_match.absdelta4": {
+  "value": 0.009869281045751613,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
  },
  "blp.ttest.eg.raw.cvr_pct.delta": {
   "value": -0.7777777777777778,
@@ -2189,6 +2309,12 @@
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
+ "blp.ttest.eg.raw.cvr_pct.absdelta4": {
+  "value": 0.7777777777777778,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
+ },
  "blp.ttest.cross.raw.official_1c.delta": {
   "value": -0.0031372549019607807,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -2206,6 +2332,12 @@
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
+ },
+ "blp.ttest.cross.raw.official_1c.absdelta4": {
+  "value": 0.0031372549019607807,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
  },
  "blp.ttest.cross.raw.avg_macro_f1.delta": {
   "value": -0.004144098604245509,
@@ -2225,6 +2357,12 @@
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
+ "blp.ttest.cross.raw.avg_macro_f1.absdelta4": {
+  "value": 0.004144098604245509,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
+ },
  "blp.ttest.cross.raw.type_macro_f1.delta": {
   "value": -0.008488397197125427,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -2242,6 +2380,12 @@
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
+ },
+ "blp.ttest.cross.raw.type_macro_f1.absdelta4": {
+  "value": 0.008488397197125427,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
  },
  "blp.ttest.cross.raw.target_macro_f1.delta": {
   "value": -0.0019038477859080194,
@@ -2261,6 +2405,12 @@
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
+ "blp.ttest.cross.raw.target_macro_f1.absdelta4": {
+  "value": 0.0019038477859080194,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
+ },
  "blp.ttest.cross.raw.sev_macro_f1.delta": {
   "value": -0.002040050829703007,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -2278,6 +2428,12 @@
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
+ },
+ "blp.ttest.cross.raw.sev_macro_f1.absdelta4": {
+  "value": 0.002040050829703007,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
  },
  "blp.ttest.cross.raw.joint_exact_match.delta": {
   "value": -0.014281045751633989,
@@ -2297,6 +2453,12 @@
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
+ "blp.ttest.cross.raw.joint_exact_match.absdelta4": {
+  "value": 0.014281045751633989,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
+ },
  "blp.ttest.cross.raw.cvr_pct.delta": {
   "value": -0.196078431372549,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -2314,6 +2476,12 @@
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
+ },
+ "blp.ttest.cross.raw.cvr_pct.absdelta4": {
+  "value": 0.196078431372549,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".4f"
  },
  "blp.boot.add.raw.official_1c.lo": {
   "value": -0.006252767145633697,
@@ -4451,6 +4619,12 @@
   "note": "relative change of AOPC comp, %",
   "fmt": "+.1f"
  },
+ "eraser.type.attn.comp.relchange_abs": {
+  "value": 8.352922749276459,
+  "source": "derived from eraser_v2_results.json",
+  "note": "|relative change of AOPC comp|, %",
+  "fmt": ".1f"
+ },
  "eraser.type.gxi.unc.comp": {
   "value": 0.12105584621429442,
   "source": "results/v2/nb2/results_nb2/eraser_v2_results.json",
@@ -4480,6 +4654,12 @@
   "source": "derived from eraser_v2_results.json",
   "note": "relative change of AOPC comp, %",
   "fmt": "+.1f"
+ },
+ "eraser.type.gxi.comp.relchange_abs": {
+  "value": 11.338002737205578,
+  "source": "derived from eraser_v2_results.json",
+  "note": "|relative change of AOPC comp|, %",
+  "fmt": ".1f"
  },
  "eraser.target.attn.unc.comp": {
   "value": 0.10718913502246141,
@@ -4511,6 +4691,12 @@
   "note": "relative change of AOPC comp, %",
   "fmt": "+.1f"
  },
+ "eraser.target.attn.comp.relchange_abs": {
+  "value": 2.2409028691457333,
+  "source": "derived from eraser_v2_results.json",
+  "note": "|relative change of AOPC comp|, %",
+  "fmt": ".1f"
+ },
  "eraser.target.gxi.unc.comp": {
   "value": 0.1050043215714395,
   "source": "results/v2/nb2/results_nb2/eraser_v2_results.json",
@@ -4540,6 +4726,12 @@
   "source": "derived from eraser_v2_results.json",
   "note": "relative change of AOPC comp, %",
   "fmt": "+.1f"
+ },
+ "eraser.target.gxi.comp.relchange_abs": {
+  "value": 0.1915330975375107,
+  "source": "derived from eraser_v2_results.json",
+  "note": "|relative change of AOPC comp|, %",
+  "fmt": ".1f"
  },
  "eraser.severity.attn.unc.comp": {
   "value": 0.05106100384891033,
@@ -4571,6 +4763,12 @@
   "note": "relative change of AOPC comp, %",
   "fmt": "+.1f"
  },
+ "eraser.severity.attn.comp.relchange_abs": {
+  "value": 0.5000639746569613,
+  "source": "derived from eraser_v2_results.json",
+  "note": "|relative change of AOPC comp|, %",
+  "fmt": ".1f"
+ },
  "eraser.severity.gxi.unc.comp": {
   "value": 0.05342259684205055,
   "source": "results/v2/nb2/results_nb2/eraser_v2_results.json",
@@ -4600,6 +4798,12 @@
   "source": "derived from eraser_v2_results.json",
   "note": "relative change of AOPC comp, %",
   "fmt": "+.1f"
+ },
+ "eraser.severity.gxi.comp.relchange_abs": {
+  "value": 2.798725701418725,
+  "source": "derived from eraser_v2_results.json",
+  "note": "|relative change of AOPC comp|, %",
+  "fmt": ".1f"
  },
  "bhx.unc.raw.binary_macro_f1.mean": {
   "value": 0.8907798692548244,
@@ -5309,11 +5513,29 @@
   "note": "items with >=1 gold word (of 500)",
   "fmt": null
  },
+ "xlmr.loss.best.joint_exact_match": {
+  "value": 0.5381045751633987,
+  "source": "paper/v2_draft/stats/xlmr_mean_std.csv",
+  "note": "EG, best decoding",
+  "fmt": ".4f"
+ },
+ "bhx.loss.best.joint_exact_match": {
+  "value": 0.5520263820185716,
+  "source": "paper/v2_draft/stats/banhadex_mean_std.csv",
+  "note": "any loss, any decoding",
+  "fmt": ".4f"
+ },
  "bhx.ttest.exact.joint_exact_match.delta": {
   "value": -0.005554109172958399,
   "source": "paper/v2_draft/stats/banhadex_ttests.csv",
   "note": "raw",
   "fmt": "+.4f"
+ },
+ "bhx.ttest.exact.joint_exact_match.absdelta": {
+  "value": 0.005554109172958399,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "|delta|, raw",
+  "fmt": ".4f"
  },
  "bhx.ttest.exact.joint_exact_match.p": {
   "value": 0.09254085108134578,
@@ -5327,6 +5549,12 @@
   "note": "raw",
   "fmt": "+.4f"
  },
+ "bhx.ttest.exact.mean_macro_f1.absdelta": {
+  "value": 0.002244939023595127,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "|delta|, raw",
+  "fmt": ".4f"
+ },
  "bhx.ttest.exact.mean_macro_f1.p": {
   "value": 0.20126682877436186,
   "source": "paper/v2_draft/stats/banhadex_ttests.csv",
@@ -5338,6 +5566,12 @@
   "source": "paper/v2_draft/stats/banhadex_ttests.csv",
   "note": "raw",
   "fmt": "+.4f"
+ },
+ "bhx.ttest.exact.cvr_pct.absdelta": {
+  "value": 0.16488761607220345,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "|delta|, raw",
+  "fmt": ".4f"
  },
  "bhx.ttest.exact.cvr_pct.p": {
   "value": 0.03417572122683712,
@@ -5351,6 +5585,12 @@
   "note": "raw",
   "fmt": "+.4f"
  },
+ "bhx.ttest.exact.binary_macro_f1.absdelta": {
+  "value": 0.002059103423369272,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "|delta|, raw",
+  "fmt": ".4f"
+ },
  "bhx.ttest.exact.binary_macro_f1.p": {
   "value": 0.3068653064689906,
   "source": "paper/v2_draft/stats/banhadex_ttests.csv",
@@ -5362,6 +5602,12 @@
   "source": "paper/v2_draft/stats/banhadex_ttests.csv",
   "note": "raw",
   "fmt": "+.4f"
+ },
+ "bhx.ttest.eg.joint_exact_match.absdelta": {
+  "value": 0.021522173045213866,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "|delta|, raw",
+  "fmt": ".4f"
  },
  "bhx.ttest.eg.joint_exact_match.p": {
   "value": 0.018327836976408607,
@@ -5375,6 +5621,12 @@
   "note": "raw",
   "fmt": "+.4f"
  },
+ "bhx.ttest.eg.mean_macro_f1.absdelta": {
+  "value": 0.004423054579587249,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "|delta|, raw",
+  "fmt": ".4f"
+ },
  "bhx.ttest.eg.mean_macro_f1.p": {
   "value": 0.2458630252910812,
   "source": "paper/v2_draft/stats/banhadex_ttests.csv",
@@ -5386,6 +5638,12 @@
   "source": "paper/v2_draft/stats/banhadex_ttests.csv",
   "note": "raw",
   "fmt": "+.4f"
+ },
+ "bhx.ttest.eg.cvr_pct.absdelta": {
+  "value": 0.10413954699297061,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "|delta|, raw",
+  "fmt": ".4f"
  },
  "bhx.ttest.eg.cvr_pct.p": {
   "value": 0.12011730987188027,
@@ -5399,6 +5657,12 @@
   "note": "raw",
   "fmt": "+.4f"
  },
+ "bhx.ttest.eg.binary_macro_f1.absdelta": {
+  "value": 0.005637283488072316,
+  "source": "paper/v2_draft/stats/banhadex_ttests.csv",
+  "note": "|delta|, raw",
+  "fmt": ".4f"
+ },
  "bhx.ttest.eg.binary_macro_f1.p": {
   "value": 0.024835687122727594,
   "source": "paper/v2_draft/stats/banhadex_ttests.csv",
@@ -5411,11 +5675,23 @@
   "note": "EG minus unc, raw",
   "fmt": "+.4f"
  },
+ "xlmr.ttest.official_1c.absdelta": {
+  "value": 0.0073420479302831465,
+  "source": "paper/v2_draft/stats/xlmr_ttests.csv",
+  "note": "|EG minus unc|, raw",
+  "fmt": ".4f"
+ },
  "xlmr.ttest.joint_exact_match.delta": {
   "value": -0.025326797385620898,
   "source": "paper/v2_draft/stats/xlmr_ttests.csv",
   "note": "EG minus unc, raw",
   "fmt": "+.4f"
+ },
+ "xlmr.ttest.joint_exact_match.absdelta": {
+  "value": 0.025326797385620898,
+  "source": "paper/v2_draft/stats/xlmr_ttests.csv",
+  "note": "|EG minus unc|, raw",
+  "fmt": ".4f"
  },
  "xlmr.ttest.cvr_pct.delta": {
   "value": -0.8529411764705882,
@@ -5423,11 +5699,23 @@
   "note": "EG minus unc, raw",
   "fmt": "+.4f"
  },
+ "xlmr.ttest.cvr_pct.absdelta": {
+  "value": 0.8529411764705882,
+  "source": "paper/v2_draft/stats/xlmr_ttests.csv",
+  "note": "|EG minus unc|, raw",
+  "fmt": ".4f"
+ },
  "xlmr.ttest.avg_macro_f1.delta": {
   "value": 0.0015955291770792062,
   "source": "paper/v2_draft/stats/xlmr_ttests.csv",
   "note": "EG minus unc, raw",
   "fmt": "+.4f"
+ },
+ "xlmr.ttest.avg_macro_f1.absdelta": {
+  "value": 0.0015955291770792062,
+  "source": "paper/v2_draft/stats/xlmr_ttests.csv",
+  "note": "|EG minus unc|, raw",
+  "fmt": ".4f"
  },
  "low.thr.max_abs_exact_gap": {
   "value": 0.0034640522875816204,
@@ -5513,6 +5801,12 @@
   "note": "vs unc, raw",
   "fmt": "+.4f"
  },
+ "low.f5.add.absdelta.official_1c": {
+  "value": 0.0008714596949890666,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
+ },
  "low.f5.add.p.official_1c": {
   "value": 0.7359002333151328,
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
@@ -5524,6 +5818,12 @@
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
   "note": "vs unc, raw",
   "fmt": "+.4f"
+ },
+ "low.f5.add.absdelta.avg_macro_f1": {
+  "value": 0.004320315347307276,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
  },
  "low.f5.add.p.avg_macro_f1": {
   "value": 0.021886368157385334,
@@ -5537,6 +5837,12 @@
   "note": "vs unc, raw",
   "fmt": "+.4f"
  },
+ "low.f5.add.absdelta.joint_exact_match": {
+  "value": 0.01986928104575166,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
+ },
  "low.f5.add.p.joint_exact_match": {
   "value": 0.04318031451794608,
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
@@ -5548,6 +5854,12 @@
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
   "note": "vs unc, raw",
   "fmt": "+.2f"
+ },
+ "low.f5.add.absdelta.cvr_pct": {
+  "value": 0.0,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".2f"
  },
  "low.f5.add.p.cvr_pct": {
   "value": 1.0,
@@ -5597,6 +5909,12 @@
   "note": "vs unc, raw",
   "fmt": "+.4f"
  },
+ "low.f5.eg.absdelta.official_1c": {
+  "value": 0.002026143790849644,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
+ },
  "low.f5.eg.p.official_1c": {
   "value": 0.026324794002597674,
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
@@ -5608,6 +5926,12 @@
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
   "note": "vs unc, raw",
   "fmt": "+.4f"
+ },
+ "low.f5.eg.absdelta.avg_macro_f1": {
+  "value": 0.0002296565615510134,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
  },
  "low.f5.eg.p.avg_macro_f1": {
   "value": 0.9403427330552284,
@@ -5621,6 +5945,12 @@
   "note": "vs unc, raw",
   "fmt": "+.4f"
  },
+ "low.f5.eg.absdelta.joint_exact_match": {
+  "value": 0.018137254901960814,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
+ },
  "low.f5.eg.p.joint_exact_match": {
   "value": 0.007863414317541062,
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
@@ -5632,6 +5962,12 @@
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
   "note": "vs unc, raw",
   "fmt": "+.2f"
+ },
+ "low.f5.eg.absdelta.cvr_pct": {
+  "value": 0.0,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".2f"
  },
  "low.f5.eg.p.cvr_pct": {
   "value": 1.0,
@@ -5711,6 +6047,12 @@
   "note": "vs unc, raw",
   "fmt": "+.4f"
  },
+ "low.f10.add.absdelta.official_1c": {
+  "value": 0.002559912854030455,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
+ },
  "low.f10.add.p.official_1c": {
   "value": 0.08511817965006944,
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
@@ -5722,6 +6064,12 @@
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
   "note": "vs unc, raw",
   "fmt": "+.4f"
+ },
+ "low.f10.add.absdelta.avg_macro_f1": {
+  "value": 0.0038350488572049257,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
  },
  "low.f10.add.p.avg_macro_f1": {
   "value": 0.04544435072179446,
@@ -5735,6 +6083,12 @@
   "note": "vs unc, raw",
   "fmt": "+.4f"
  },
+ "low.f10.add.absdelta.joint_exact_match": {
+  "value": 0.017745098039215645,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
+ },
  "low.f10.add.p.joint_exact_match": {
   "value": 0.010761558755143312,
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
@@ -5746,6 +6100,12 @@
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
   "note": "vs unc, raw",
   "fmt": "+.2f"
+ },
+ "low.f10.add.absdelta.cvr_pct": {
+  "value": 0.11111111111111112,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".2f"
  },
  "low.f10.add.p.cvr_pct": {
   "value": 0.1536945222993523,
@@ -5795,6 +6155,12 @@
   "note": "vs unc, raw",
   "fmt": "+.4f"
  },
+ "low.f10.eg.absdelta.official_1c": {
+  "value": 0.0017102396514160716,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
+ },
  "low.f10.eg.p.official_1c": {
   "value": 0.41275061532247614,
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
@@ -5806,6 +6172,12 @@
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
   "note": "vs unc, raw",
   "fmt": "+.4f"
+ },
+ "low.f10.eg.absdelta.avg_macro_f1": {
+  "value": 0.0016663341582913531,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
  },
  "low.f10.eg.p.avg_macro_f1": {
   "value": 0.33677141250863185,
@@ -5819,6 +6191,12 @@
   "note": "vs unc, raw",
   "fmt": "+.4f"
  },
+ "low.f10.eg.absdelta.joint_exact_match": {
+  "value": 0.014117647058823476,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
+ },
  "low.f10.eg.p.joint_exact_match": {
   "value": 0.03592081356198002,
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
@@ -5830,6 +6208,12 @@
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
   "note": "vs unc, raw",
   "fmt": "+.2f"
+ },
+ "low.f10.eg.absdelta.cvr_pct": {
+  "value": 0.11111111111111112,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".2f"
  },
  "low.f10.eg.p.cvr_pct": {
   "value": 0.1536945222993523,
@@ -5909,6 +6293,12 @@
   "note": "vs unc, raw",
   "fmt": "+.4f"
  },
+ "low.f25.add.absdelta.official_1c": {
+  "value": 0.0010566448801743178,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
+ },
  "low.f25.add.p.official_1c": {
   "value": 0.8016782855920574,
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
@@ -5920,6 +6310,12 @@
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
   "note": "vs unc, raw",
   "fmt": "+.4f"
+ },
+ "low.f25.add.absdelta.avg_macro_f1": {
+  "value": 0.002221947755147428,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
  },
  "low.f25.add.p.avg_macro_f1": {
   "value": 0.28694163773998377,
@@ -5933,6 +6329,12 @@
   "note": "vs unc, raw",
   "fmt": "+.4f"
  },
+ "low.f25.add.absdelta.joint_exact_match": {
+  "value": 0.005980392156862783,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
+ },
  "low.f25.add.p.joint_exact_match": {
   "value": 0.5215011680353102,
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
@@ -5944,6 +6346,12 @@
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
   "note": "vs unc, raw",
   "fmt": "+.2f"
+ },
+ "low.f25.add.absdelta.cvr_pct": {
+  "value": 1.0686274509803924,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".2f"
  },
  "low.f25.add.p.cvr_pct": {
   "value": 0.2553609404075029,
@@ -5993,6 +6401,12 @@
   "note": "vs unc, raw",
   "fmt": "+.4f"
  },
+ "low.f25.eg.absdelta.official_1c": {
+  "value": 0.003431372549019559,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
+ },
  "low.f25.eg.p.official_1c": {
   "value": 0.439947560042399,
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
@@ -6004,6 +6418,12 @@
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
   "note": "vs unc, raw",
   "fmt": "+.4f"
+ },
+ "low.f25.eg.absdelta.avg_macro_f1": {
+  "value": 1.0195961661962905e-05,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
  },
  "low.f25.eg.p.avg_macro_f1": {
   "value": 0.9946845721670006,
@@ -6017,6 +6437,12 @@
   "note": "vs unc, raw",
   "fmt": "+.4f"
  },
+ "low.f25.eg.absdelta.joint_exact_match": {
+  "value": 0.00937908496732028,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
+ },
  "low.f25.eg.p.joint_exact_match": {
   "value": 0.36629767081314807,
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
@@ -6028,6 +6454,12 @@
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
   "note": "vs unc, raw",
   "fmt": "+.2f"
+ },
+ "low.f25.eg.absdelta.cvr_pct": {
+  "value": 0.738562091503268,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".2f"
  },
  "low.f25.eg.p.cvr_pct": {
   "value": 0.25595876187638134,
@@ -6107,6 +6539,12 @@
   "note": "vs unc, raw",
   "fmt": "+.4f"
  },
+ "low.f100.add.absdelta.official_1c": {
+  "value": 0.004618736383442272,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
+ },
  "low.f100.add.p.official_1c": {
   "value": 0.272083428088824,
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
@@ -6118,6 +6556,12 @@
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
   "note": "vs unc, raw",
   "fmt": "+.4f"
+ },
+ "low.f100.add.absdelta.avg_macro_f1": {
+  "value": 0.001073081866022137,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
  },
  "low.f100.add.p.avg_macro_f1": {
   "value": 0.5962088083025718,
@@ -6131,6 +6575,12 @@
   "note": "vs unc, raw",
   "fmt": "+.4f"
  },
+ "low.f100.add.absdelta.joint_exact_match": {
+  "value": 0.02075163398692807,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
+ },
  "low.f100.add.p.joint_exact_match": {
   "value": 0.023893276914514733,
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
@@ -6142,6 +6592,12 @@
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
   "note": "vs unc, raw",
   "fmt": "+.2f"
+ },
+ "low.f100.add.absdelta.cvr_pct": {
+  "value": 1.3300653594771241,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".2f"
  },
  "low.f100.add.p.cvr_pct": {
   "value": 0.015848247141719823,
@@ -6191,6 +6647,12 @@
   "note": "vs unc, raw",
   "fmt": "+.4f"
  },
+ "low.f100.eg.absdelta.official_1c": {
+  "value": 0.0019607843137254832,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
+ },
  "low.f100.eg.p.official_1c": {
   "value": 0.29643470449831116,
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
@@ -6202,6 +6664,12 @@
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
   "note": "vs unc, raw",
   "fmt": "+.4f"
+ },
+ "low.f100.eg.absdelta.avg_macro_f1": {
+  "value": 0.002559185891749194,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
  },
  "low.f100.eg.p.avg_macro_f1": {
   "value": 0.3015977043552206,
@@ -6215,6 +6683,12 @@
   "note": "vs unc, raw",
   "fmt": "+.4f"
  },
+ "low.f100.eg.absdelta.joint_exact_match": {
+  "value": 0.009869281045751613,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".4f"
+ },
  "low.f100.eg.p.joint_exact_match": {
   "value": 0.05972370762604928,
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
@@ -6226,6 +6700,12 @@
   "source": "paper/v2_draft/stats/lowdata_ttests.csv",
   "note": "vs unc, raw",
   "fmt": "+.2f"
+ },
+ "low.f100.eg.absdelta.cvr_pct": {
+  "value": 0.7777777777777778,
+  "source": "paper/v2_draft/stats/lowdata_ttests.csv",
+  "note": "|vs unc|, raw",
+  "fmt": ".2f"
  },
  "low.f100.eg.p.cvr_pct": {
   "value": 0.02919390347213414,
