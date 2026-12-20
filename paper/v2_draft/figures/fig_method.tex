@@ -1,0 +1,35 @@
+% Method overview (Fig. 1), TikZ. Included by main.tex.
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=4.5pt]},
+  box/.style={draw=cink!60, rounded corners=2pt, align=center, inner sep=4pt},
+  hd/.style={draw=cink!60, rounded corners=2pt, align=center, inner sep=3pt, minimum width=2.0cm, minimum height=0.55cm},
+  lab/.style={font=\scriptsize, text=cink!75, align=center}]
+% input and encoder
+\node[box, text width=1.65cm, minimum height=1.1cm] (x) at (0,0) {Comment $x$\\[1pt]{\scriptsize Bengali social\\media}};
+\node[box, text width=2.0cm, minimum height=1.1cm] (enc) at (2.6,0) {Shared encoder\\[1pt]{\scriptsize BanglaBERT or XLM-R,\\mean pooling}};
+% heads
+\node[hd] (ht) at (5.45,0.8) {Type (6)};
+\node[hd] (hg) at (5.45,0) {Target (5)};
+\node[hd] (hs) at (5.45,-0.8) {Severity (3)};
+\node[draw=cink!35, dashed, rounded corners=3pt, inner sep=4pt, fit=(ht)(hg)(hs)] (heads) {};
+\node[lab, anchor=north] at (heads.south) {three heads, focal loss};
+\draw[->] (x) -- (enc);
+\foreach \h in {ht,hg,hs} \draw[->] (enc.east) -- (\h.west);
+% two paths
+\node[box, draw=corange, thick, text width=5.6cm] (tr) at (10.25,1.2)
+  {\textbf{Train it} (Sec.~\ref{sec:mlosses})\\[2pt]
+   $\textstyle\sum_h \ell_h + \lambda_e\,\mathcal{L}_{\mathrm{cons}}$,\ \ $\lambda_e$ from 0.01 to 1\\[1pt]
+   {\scriptsize\mbox{$\mathcal{L}_{\mathrm{cons}}$: additive, exact semantic, EG, EG + cross-task}}};
+\node[box, draw=cblue, thick, text width=5.6cm] (de) at (10.25,-1.2)
+  {\textbf{Decode it} (Sec.~\ref{sec:mdecoding})\\[2pt]
+   argmax, rule repair, or calibrated legal\\argmax over the 76 legal tuples in $\mathcal{S}$};
+\node[lab] (thr) at (10.25,0) {$\updownarrow$\ \ one threshold shift $\delta$ reproduces every loss (Sec.~\ref{sec:threshold})};
+\node[box, text width=2.1cm, minimum height=1.1cm] (out) at (15.0,0) {Label tuple $(t,g,s)$\\[1pt]{\scriptsize Official 1C, macro-F1,\\exact match, CVR}};
+\draw[->, corange, thick] (heads.east) to[out=0, in=180] (tr.west);
+\draw[->, cblue, thick] (heads.east) to[out=0, in=180] (de.west);
+\draw[->, corange, thick] (tr.east) to[out=0, in=150] (out.north west);
+\draw[->, cblue, thick] (de.east) to[out=0, in=210] (out.south west);
+% rule strip
+\node[lab, anchor=north, align=center] at ($(x.west |- de.south)!0.5!(out.east |- de.south)+(0,-0.12)$)
+  {\textbf{Rule (1):} $t=\textsc{None} \Rightarrow g=\textsc{None} \wedge s=\textsc{Little to None}$ (76 of 90 tuples legal).\\[1pt]
+   \textbf{Example violation:} $(\textsc{None},\ \text{Community},\ \text{Severe}) \xrightarrow{\ \text{repair}\ } (\textsc{None},\ \textsc{None},\ \textsc{Little to None})$};
+\end{tikzpicture}

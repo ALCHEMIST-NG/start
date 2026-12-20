@@ -1823,6 +1823,12 @@
   "note": "paired t-test, df=2",
   "fmt": ".3f"
  },
+ "blp.ttest.add.raw.official_1c.absdelta": {
+  "value": 0.004618736383442272,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".3f"
+ },
  "blp.ttest.add.raw.avg_macro_f1.delta": {
   "value": 0.001073081866022137,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -1833,6 +1839,12 @@
   "value": 0.5962088083025718,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "paired t-test, df=2",
+  "fmt": ".3f"
+ },
+ "blp.ttest.add.raw.avg_macro_f1.absdelta": {
+  "value": 0.001073081866022137,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
  "blp.ttest.add.raw.type_macro_f1.delta": {
@@ -1847,6 +1859,12 @@
   "note": "paired t-test, df=2",
   "fmt": ".3f"
  },
+ "blp.ttest.add.raw.type_macro_f1.absdelta": {
+  "value": 0.004724180187665961,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".3f"
+ },
  "blp.ttest.add.raw.target_macro_f1.delta": {
   "value": -0.0021478414520453106,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -1857,6 +1875,12 @@
   "value": 0.5384890684151225,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "paired t-test, df=2",
+  "fmt": ".3f"
+ },
+ "blp.ttest.add.raw.target_macro_f1.absdelta": {
+  "value": 0.0021478414520453106,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
  "blp.ttest.add.raw.sev_macro_f1.delta": {
@@ -1871,6 +1895,12 @@
   "note": "paired t-test, df=2",
   "fmt": ".3f"
  },
+ "blp.ttest.add.raw.sev_macro_f1.absdelta": {
+  "value": 0.0006429068624458356,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".3f"
+ },
  "blp.ttest.add.raw.joint_exact_match.delta": {
   "value": -0.02075163398692807,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -1881,6 +1911,12 @@
   "value": 0.023893276914514733,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "paired t-test, df=2",
+  "fmt": ".3f"
+ },
+ "blp.ttest.add.raw.joint_exact_match.absdelta": {
+  "value": 0.02075163398692807,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
  "blp.ttest.add.raw.cvr_pct.delta": {
@@ -1895,6 +1931,12 @@
   "note": "paired t-test, df=2",
   "fmt": ".3f"
  },
+ "blp.ttest.add.raw.cvr_pct.absdelta": {
+  "value": 1.3300653594771241,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".3f"
+ },
  "blp.ttest.exact.raw.official_1c.delta": {
   "value": -0.0034640522875817683,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -1905,6 +1947,12 @@
   "value": 0.3402858768085215,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "paired t-test, df=2",
+  "fmt": ".3f"
+ },
+ "blp.ttest.exact.raw.official_1c.absdelta": {
+  "value": 0.0034640522875817683,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
  "blp.ttest.exact.raw.avg_macro_f1.delta": {
@@ -1919,6 +1967,12 @@
   "note": "paired t-test, df=2",
   "fmt": ".3f"
  },
+ "blp.ttest.exact.raw.avg_macro_f1.absdelta": {
+  "value": 0.003351680524131262,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".3f"
+ },
  "blp.ttest.exact.raw.type_macro_f1.delta": {
   "value": -0.006597625068500183,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -1929,6 +1983,12 @@
   "value": 0.4266691171017579,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "paired t-test, df=2",
+  "fmt": ".3f"
+ },
+ "blp.ttest.exact.raw.type_macro_f1.absdelta": {
+  "value": 0.006597625068500183,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
  "blp.ttest.exact.raw.target_macro_f1.delta": {
@@ -1943,6 +2003,12 @@
   "note": "paired t-test, df=2",
   "fmt": ".3f"
  },
+ "blp.ttest.exact.raw.target_macro_f1.absdelta": {
+  "value": 0.0018291918819306103,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".3f"
+ },
  "blp.ttest.exact.raw.sev_macro_f1.delta": {
   "value": -0.0016282246219630296,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -1953,6 +2019,12 @@
   "value": 0.7504081054010286,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "paired t-test, df=2",
+  "fmt": ".3f"
+ },
+ "blp.ttest.exact.raw.sev_macro_f1.absdelta": {
+  "value": 0.0016282246219630296,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
  "blp.ttest.exact.raw.joint_exact_match.delta": {
@@ -1967,6 +2039,12 @@
   "note": "paired t-test, df=2",
   "fmt": ".3f"
  },
+ "blp.ttest.exact.raw.joint_exact_match.absdelta": {
+  "value": 0.018529411764705867,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".3f"
+ },
  "blp.ttest.exact.raw.cvr_pct.delta": {
   "value": -1.1372549019607845,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -1977,6 +2055,12 @@
   "value": 0.0733925711458174,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "paired t-test, df=2",
+  "fmt": ".3f"
+ },
+ "blp.ttest.exact.raw.cvr_pct.absdelta": {
+  "value": 1.1372549019607845,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
  "blp.ttest.eg.raw.official_1c.delta": {
@@ -1991,6 +2075,12 @@
   "note": "paired t-test, df=2",
   "fmt": ".3f"
  },
+ "blp.ttest.eg.raw.official_1c.absdelta": {
+  "value": 0.0019607843137254832,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".3f"
+ },
  "blp.ttest.eg.raw.avg_macro_f1.delta": {
   "value": -0.002559185891749194,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -2001,6 +2091,12 @@
   "value": 0.3015977043552206,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "paired t-test, df=2",
+  "fmt": ".3f"
+ },
+ "blp.ttest.eg.raw.avg_macro_f1.absdelta": {
+  "value": 0.002559185891749194,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
  "blp.ttest.eg.raw.type_macro_f1.delta": {
@@ -2015,6 +2111,12 @@
   "note": "paired t-test, df=2",
   "fmt": ".3f"
  },
+ "blp.ttest.eg.raw.type_macro_f1.absdelta": {
+  "value": 0.005631236933741346,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".3f"
+ },
  "blp.ttest.eg.raw.target_macro_f1.delta": {
   "value": 0.0005246163229341757,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -2025,6 +2127,12 @@
   "value": 0.6963372736600599,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "paired t-test, df=2",
+  "fmt": ".3f"
+ },
+ "blp.ttest.eg.raw.target_macro_f1.absdelta": {
+  "value": 0.0005246163229341757,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
  "blp.ttest.eg.raw.sev_macro_f1.delta": {
@@ -2039,6 +2147,12 @@
   "note": "paired t-test, df=2",
   "fmt": ".3f"
  },
+ "blp.ttest.eg.raw.sev_macro_f1.absdelta": {
+  "value": 0.0025709370644403373,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".3f"
+ },
  "blp.ttest.eg.raw.joint_exact_match.delta": {
   "value": -0.009869281045751613,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -2049,6 +2163,12 @@
   "value": 0.05972370762604928,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "paired t-test, df=2",
+  "fmt": ".3f"
+ },
+ "blp.ttest.eg.raw.joint_exact_match.absdelta": {
+  "value": 0.009869281045751613,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
  "blp.ttest.eg.raw.cvr_pct.delta": {
@@ -2063,6 +2183,12 @@
   "note": "paired t-test, df=2",
   "fmt": ".3f"
  },
+ "blp.ttest.eg.raw.cvr_pct.absdelta": {
+  "value": 0.7777777777777778,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".3f"
+ },
  "blp.ttest.cross.raw.official_1c.delta": {
   "value": -0.0031372549019607807,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -2073,6 +2199,12 @@
   "value": 0.4568376948726579,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "paired t-test, df=2",
+  "fmt": ".3f"
+ },
+ "blp.ttest.cross.raw.official_1c.absdelta": {
+  "value": 0.0031372549019607807,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
  "blp.ttest.cross.raw.avg_macro_f1.delta": {
@@ -2087,6 +2219,12 @@
   "note": "paired t-test, df=2",
   "fmt": ".3f"
  },
+ "blp.ttest.cross.raw.avg_macro_f1.absdelta": {
+  "value": 0.004144098604245509,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".3f"
+ },
  "blp.ttest.cross.raw.type_macro_f1.delta": {
   "value": -0.008488397197125427,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -2097,6 +2235,12 @@
   "value": 0.3848841420766894,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "paired t-test, df=2",
+  "fmt": ".3f"
+ },
+ "blp.ttest.cross.raw.type_macro_f1.absdelta": {
+  "value": 0.008488397197125427,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
  "blp.ttest.cross.raw.target_macro_f1.delta": {
@@ -2111,6 +2255,12 @@
   "note": "paired t-test, df=2",
   "fmt": ".3f"
  },
+ "blp.ttest.cross.raw.target_macro_f1.absdelta": {
+  "value": 0.0019038477859080194,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".3f"
+ },
  "blp.ttest.cross.raw.sev_macro_f1.delta": {
   "value": -0.002040050829703007,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -2121,6 +2271,12 @@
   "value": 0.5148890877773102,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "paired t-test, df=2",
+  "fmt": ".3f"
+ },
+ "blp.ttest.cross.raw.sev_macro_f1.absdelta": {
+  "value": 0.002040050829703007,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
  "blp.ttest.cross.raw.joint_exact_match.delta": {
@@ -2135,6 +2291,12 @@
   "note": "paired t-test, df=2",
   "fmt": ".3f"
  },
+ "blp.ttest.cross.raw.joint_exact_match.absdelta": {
+  "value": 0.014281045751633989,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
+  "fmt": ".3f"
+ },
  "blp.ttest.cross.raw.cvr_pct.delta": {
   "value": -0.196078431372549,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
@@ -2145,6 +2307,12 @@
   "value": 0.7918547916561212,
   "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
   "note": "paired t-test, df=2",
+  "fmt": ".3f"
+ },
+ "blp.ttest.cross.raw.cvr_pct.absdelta": {
+  "value": 0.196078431372549,
+  "source": "paper/v2_draft/stats/blp_ttests_matched.csv",
+  "note": "|delta|, matched raw-vs-raw",
   "fmt": ".3f"
  },
  "blp.boot.add.raw.official_1c.lo": {
@@ -3406,6 +3574,342 @@
   "source": "results/v2/nb1/results_nb1/unconstrained_seed42.json",
   "note": "seed 42, raw",
   "fmt": null
+ },
+ "pc.type.None.unc": {
+  "value": 0.8200969980340981,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.None.add": {
+  "value": 0.8046795108144686,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.None.eg": {
+  "value": 0.814402950723713,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.None.n": {
+  "value": 5751,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "test support",
+  "fmt": ",d"
+ },
+ "pc.type.Abusive.unc": {
+  "value": 0.5067339469094749,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.Abusive.add": {
+  "value": 0.5259432509844656,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.Abusive.eg": {
+  "value": 0.5089105000944464,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.Abusive.n": {
+  "value": 2312,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "test support",
+  "fmt": ",d"
+ },
+ "pc.type.Profane.unc": {
+  "value": 0.7218313083412188,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.Profane.add": {
+  "value": 0.7208033580914134,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.Profane.eg": {
+  "value": 0.7149189238006283,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.Profane.n": {
+  "value": 709,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "test support",
+  "fmt": ",d"
+ },
+ "pc.type.PoliticalHate.unc": {
+  "value": 0.5663860945507763,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.PoliticalHate.add": {
+  "value": 0.5695903843315469,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.PoliticalHate.eg": {
+  "value": 0.5602717709259722,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.PoliticalHate.n": {
+  "value": 1220,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "test support",
+  "fmt": ",d"
+ },
+ "pc.type.ReligiousHate.unc": {
+  "value": 0.49404404535519236,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.ReligiousHate.add": {
+  "value": 0.5028100554416344,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.ReligiousHate.eg": {
+  "value": 0.509282332646145,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.ReligiousHate.n": {
+  "value": 179,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "test support",
+  "fmt": ",d"
+ },
+ "pc.type.Sexism.unc": {
+  "value": 0.11498723616714583,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.Sexism.add": {
+  "value": 0.12859815082037304,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.Sexism.eg": {
+  "value": 0.08250572956455308,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.type.Sexism.n": {
+  "value": 29,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "test support",
+  "fmt": ",d"
+ },
+ "pc.target.None.unc": {
+  "value": 0.8214260266332528,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.target.None.add": {
+  "value": 0.8214896052378701,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.target.None.eg": {
+  "value": 0.8228521108778842,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.target.None.n": {
+  "value": 6093,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "test support",
+  "fmt": ",d"
+ },
+ "pc.target.Individual.unc": {
+  "value": 0.6139496262167291,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.target.Individual.add": {
+  "value": 0.6152698417630605,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.target.Individual.eg": {
+  "value": 0.617893237529405,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.target.Individual.n": {
+  "value": 1571,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "test support",
+  "fmt": ",d"
+ },
+ "pc.target.Organization.unc": {
+  "value": 0.5720515512086686,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.target.Organization.add": {
+  "value": 0.5706805133189918,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.target.Organization.eg": {
+  "value": 0.5665952437220931,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.target.Organization.n": {
+  "value": 1152,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "test support",
+  "fmt": ",d"
+ },
+ "pc.target.Community.unc": {
+  "value": 0.4271093692568046,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.target.Community.add": {
+  "value": 0.4216694066475828,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.target.Community.eg": {
+  "value": 0.43316959571078123,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.target.Community.n": {
+  "value": 759,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "test support",
+  "fmt": ",d"
+ },
+ "pc.target.Society.unc": {
+  "value": 0.434710541662102,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.target.Society.add": {
+  "value": 0.4293985407498256,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.target.Society.eg": {
+  "value": 0.4313600087520644,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.target.Society.n": {
+  "value": 625,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "test support",
+  "fmt": ",d"
+ },
+ "pc.sev.LittletoNone.unc": {
+  "value": 0.8562670301409181,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.sev.LittletoNone.add": {
+  "value": 0.8531711094616462,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.sev.LittletoNone.eg": {
+  "value": 0.8563854412828859,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.sev.LittletoNone.n": {
+  "value": 6737,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "test support",
+  "fmt": ",d"
+ },
+ "pc.sev.Mild.unc": {
+  "value": 0.4315725487386853,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.sev.Mild.add": {
+  "value": 0.43738081578945326,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.sev.Mild.eg": {
+  "value": 0.4161578427573967,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.sev.Mild.n": {
+  "value": 2001,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "test support",
+  "fmt": ",d"
+ },
+ "pc.sev.Severe.unc": {
+  "value": 0.541188033409464,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.sev.Severe.add": {
+  "value": 0.5404044076253055,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.sev.Severe.eg": {
+  "value": 0.5487715170554637,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "3-seed mean per-class F1, raw",
+  "fmt": ".3f"
+ },
+ "pc.sev.Severe.n": {
+  "value": 1462,
+  "source": "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)",
+  "note": "test support",
+  "fmt": ",d"
  },
  "blp.best_epoch.min": {
   "value": 2,

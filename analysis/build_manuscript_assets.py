@@ -343,6 +343,7 @@ def nb1(args, data):
         k = f"blp.ttest.{short[r.comparison.split(' ')[0]]}.raw.{r.metric}"
         reg(k + ".delta", r.delta_mean, "paper/v2_draft/stats/blp_ttests_matched.csv", "matched raw-vs-raw, 3 seeds")
         reg(k + ".p", r.p, "paper/v2_draft/stats/blp_ttests_matched.csv", "paired t-test, df=2", ".3f")
+        reg(k + ".absdelta", abs(r.delta_mean), "paper/v2_draft/stats/blp_ttests_matched.csv", "|delta|, matched raw-vs-raw", ".3f")
     for _, r in bt.iterrows():
         tag = short[r.comparison.split(' ')[0]] + ("" if r.decoding != "mixed" else "VsRep")
         dec = dshort.get(r.decoding, "raw")
@@ -533,6 +534,21 @@ def nb1(args, data):
             reg(f"diag.{key}.{c}", r[c], f"results/v2/nb1/results_nb1/{rid}.json", "seed 42, raw")
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     write_table("tab_diagnostics", L)
+    C = [r"\begin{table}[t]", r"\centering",
+         r"\caption{The baseline recipe matters (unconstrained model, no consistency loss; BLP-2025 test, seed 42, argmax). "
+         r"Type: Type macro-F1. ECE before temperature scaling.}",
+         r"\label{tab:diagnostics}", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
+         r"\begin{tabular}{lcccc}", r"\toprule",
+         r"Training recipe & 1C $\uparrow$ & Macro $\uparrow$ & Type $\uparrow$ & ECE $\downarrow$ \\", r"\midrule"]
+    clab = {"diag_v1_buggy_focal_cls_s42": r"Focal ($\gamma{=}2$), weights in $p_y$, [CLS], no MSD",
+            "diag_ce_meanpool_s42": r"Cross-entropy, mean pool, MSD",
+            "diag_fixed_focal_b050_s42": r"Focal, $w_c\propto(\cdot)^{0.5}$, mean pool, MSD",
+            "unconstrained_seed42": r"Focal, $w_c\propto(\cdot)^{0.25}$, mean pool, MSD (ours)"}
+    for lab, r, rid in drows:
+        ece = r["ece_mean"] if "ece_mean" in r.index else r["ece_raw"]
+        C.append(f"{clab[rid]} & {r['official_1c']:.4f} & {r['avg_macro_f1']:.4f} & {r['type_macro_f1']:.4f} & {ece:.3f} \\\\")
+    C += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    write_table("tab_diagnostics_compact", C)
 
     # ---- per-class F1 (raw, 3-seed mean) ----
     pc = {}
@@ -558,6 +574,28 @@ def nb1(args, data):
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     write_table("tab_per_class", L)
     pd.DataFrame(rows_pc).to_csv(OUT / "stats" / "blp_per_class_f1.csv", index=False)
+
+    # compact per-class table for the paper: unconstrained, additive and EG
+    for m in ["additive_v1"]:
+        for head in ["type", "target", "sev"]:
+            arr = np.array([jsons[f"{m}_seed{s}"]["raw"][f"{head}_per_class_f1"] for s in SEEDS])
+            pc[(m, head)] = (arr.mean(0), arr.std(0, ddof=1))
+    src_pc = "results/v2/nb1/results_nb1/<run>.json (raw per-class F1)"
+    L = [r"\begin{table}[t]", r"\centering",
+         r"\caption{Per-class F1 on the BLP-2025 test set (argmax, 3-seed mean). $n$: test comments with that gold label.}",
+         r"\label{tab:per_class}", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{llrccc}", r"\toprule",
+         r"Head & Class & $n$ & Unconstr. & Additive & EG \\"]
+    for head in ["type", "target", "sev"]:
+        L.append(r"\midrule")
+        for i, c in enumerate(labs[head]):
+            u, a, e = (pc[(m, head)][0][i] for m in ["unconstrained", "additive_v1", "entropy_gated_semantic"])
+            hlab = {"type": "Type", "target": "Target", "sev": "Severity"}[head] if i == 0 else ""
+            L.append(f"{hlab} & {c} & {sup[head][i]:,} & {u:.3f} & {a:.3f} & {e:.3f} \\\\")
+            for mk, v in (("unc", u), ("add", a), ("eg", e)):
+                reg(f"pc.{head}.{c.replace(' ', '')}.{mk}", v, src_pc, "3-seed mean per-class F1, raw", ".3f")
+            reg(f"pc.{head}.{c.replace(' ', '')}.n", int(sup[head][i]), src_pc, "test support", ",d")
+    L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    write_table("tab_per_class_compact", L)
 
     # ---- dev-set training dynamics (for the figure script) ----
     hist = []
@@ -627,6 +665,18 @@ def nb2(args, ctx):
             reg(f"abl.{kk}.{c}", r[c], "results/v2/nb2/results_nb2/ablations_nb2.csv", "seed 42, raw", ".2f" if c == "cvr_pct" else None)
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     write_table("tab_ablations", L)
+    C = [r"\begin{table}[t]", r"\centering",
+         r"\caption{Loss variants (BLP-2025 test, BanglaBERT, seed 42, argmax). Every variant that cuts violations also lowers exact match.}",
+         r"\label{tab:ablations}", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
+         r"\begin{tabular}{lcccc}", r"\toprule",
+         r"Variant & 1C $\uparrow$ & Macro $\uparrow$ & Exact $\uparrow$ & CVR (\%) $\downarrow$ \\", r"\midrule"]
+    for k, lab in [("lambda=0.0", "No consistency loss"), ("lambda=1.0", "EG, $\\lambda$ ramped to 1 (default)"),
+                   ("sched_constant_1.0", "EG, constant $\\lambda=1$"), ("severe_term_2v", "Additive (default)"),
+                   ("severe_term_0v", "Additive, no Severe term")]:
+        r = a.loc[k]
+        C.append(f"{lab} & {r.official_1c:.4f} & {r.avg_macro_f1:.4f} & {r.joint_exact_match:.4f} & {r.cvr_pct:.2f} \\\\")
+    C += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    write_table("tab_ablations_compact", C)
     lam = abl[abl.ablation.str.startswith("lambda=")].copy()
     lam["lambda_max"] = lam.ablation.str.replace("lambda=", "").astype(float)
     rho_c, p_c = stats.spearmanr(lam.lambda_max, lam.cvr_pct)
@@ -747,6 +797,20 @@ def nb2(args, ctx):
             L.append(r"\midrule")
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     write_table("tab_eraser", L)
+    C = [r"\begin{table}[t]", r"\centering",
+         r"\caption{ERASER faithfulness (AOPC over the top 5--50\% of tokens; 1{,}000-comment slice, seed 42). Comp.: probability drop when "
+         r"the top tokens are masked. Suff.: drop when only they are kept. G$\times$I: gradient$\times$input.}",
+         r"\label{tab:eraser}", r"\scriptsize", r"\setlength{\tabcolsep}{3.5pt}", r"\begin{tabular}{llcccc}", r"\toprule",
+         r" & & \multicolumn{2}{c}{Comp.\ $\uparrow$} & \multicolumn{2}{c}{Suff.\ $\downarrow$} \\",
+         r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}",
+         r"Head & Attribution & Unconstr. & EG & Unconstr. & EG \\", r"\midrule"]
+    for head in ["type", "target", "severity"]:
+        for i, attr in enumerate(["attention", "grad_x_input"]):
+            u, g = E["unconstrained_seed42"][head][attr], E["entropy_gated_semantic_seed42"][head][attr]
+            alab = "Attention" if attr == "attention" else "G$\\times$I"
+            C.append(f"{head.capitalize() if i == 0 else ''} & {alab} & {u['aopc_comp']:.3f} & {g['aopc_comp']:.3f} & {u['aopc_suff']:.3f} & {g['aopc_suff']:.3f} \\\\")
+    C += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    write_table("tab_eraser_compact", C)
 
 
 # ═════════════════════════════ NB3: BANHADEX ═════════════════════════════

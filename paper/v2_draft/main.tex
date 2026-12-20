@@ -9,7 +9,7 @@
 \usepackage{cite}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,fit}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
 \usepackage{pifont}
 \usepackage[hidelinks]{hyperref}
 \input{numbers.tex}
@@ -35,7 +35,7 @@
 % supplied by QPAIN (e.g. \IEEEpubid{\makebox[\columnwidth]{979-8-xxxx-xxxx-x/26/\$31.00~\copyright2026 IEEE\hfill}
 % \hspace{\columnsep}\makebox[\columnwidth]{}} after \maketitle, with \IEEEoverridecommandlockouts before \documentclass options take effect).
 
-\title{Label Consistency in Bengali Hate Speech}
+\title{Train It or Decode It? Enforcing Label Consistency\\in Multi-Task Bengali Hate Speech Detection}
 
 \ifblind
 \author{}
@@ -50,19 +50,23 @@ avronilroy173@gmail.com, nahidgazi.ang@gmail.com, rahmanms@sust.edu, husna-cse@s
 % ════════════════════════════════════════════════════════════════════
 \begin{abstract}
 Multi-task hate speech classifiers predict the type, target and severity of a comment with
-separate output heads, so they can return contradictory labels, such as a non-hateful
-comment that is ``severe''. We ask whether the annotation rule that forbids such outputs
-should be enforced during training or at decoding time. On BLP-2025 Subtask~1C, a
-well-trained BanglaBERT breaks the rule on only \vBlpUncRawCvrPctMean\% of 10,200 test
-comments. Four training-time consistency losses lower this rate to as little as
-\vBlpAddRawCvrPctMean\%, but none improves the official score, and all of them lower joint
-exact match. The reason is simple: the losses make the model call more comments hateful.
-Shifting a single decision threshold of the unconstrained model reproduces each loss's
-exact match to within \vThrMaxAbsExactGap. Enforcing the rule at decoding time instead
-removes every violation and keeps the best exact match. The same holds for XLM-R, for the
-BANHADEX dataset and with only 5\% of the training data. Small generative LLMs score far
-below the fine-tuned encoder, and forcing them to follow the rule makes their output valid
-but not more accurate.
+separate output heads. Because each head decides on its own, they can return contradictory
+labels, such as a non-hateful comment that is severe and aimed at a community, which a
+moderation system cannot act on. We ask whether the annotation rule that forbids such
+outputs should be enforced during training, through consistency losses, or at decoding
+time. On the BLP-2025 Subtask~1C benchmark, we compare four consistency losses, three of them
+based on semantic loss, with rule repair and calibrated decoding over the 76 legal label
+tuples, using two encoders, two datasets, three seeds and training sets from 5\% to 100\%.
+A well-trained BanglaBERT already breaks the rule on only \vBlpUncRawCvrPctMean\% of
+10,200 test comments. The losses lower this rate to as little as \vBlpAddRawCvrPctMean\%,
+but none improves the official score, and all of them lower joint exact match, by
+\vBlpTtestEgRawJointExactMatchAbsdelta{} to \vBlpTtestAddRawJointExactMatchAbsdelta. We show why: the losses mainly make the model call
+more comments hateful, and shifting one decision threshold of the unconstrained model
+reproduces each loss's exact match to within \vThrMaxAbsExactGap. Decoding-time
+enforcement, in contrast, removes every violation and gives the best exact match
+(\vBlpUncRepJointExactMatchMean). Small generative LLMs stay well below the fine-tuned
+encoder even when their output is forced to follow the rule. For label rules that can be
+checked at inference time, decoding is the simpler and more accurate choice.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -71,6 +75,17 @@ Bengali hate speech, multi-task learning, label consistency, semantic loss, cons
 
 % ════════════════════════════════════════════════════════════════════
 \section{Introduction}
+\begin{figure*}[t]
+\centering
+\input{figures/fig_method.tex}
+\caption{Overview. A shared encoder feeds three classification heads. The annotation rule
+can be enforced while training, by adding a consistency loss on the heads' probabilities
+(top, orange), or at inference, by decoding the unconstrained model's outputs so that no
+illegal tuple is returned (bottom, blue). Both paths are evaluated with the same metrics; a
+single threshold shift of the unconstrained model reproduces the effect of every loss.}
+\label{fig:method}
+\end{figure*}
+
 
 Fine-grained hate speech detection asks three questions about a comment: what kind of hate
 it contains, whom it targets and how severe it is. BanglaMultiHate annotates these three
@@ -152,30 +167,7 @@ direction only: \vDataBlpTrainHatefulNoneTarget{} hateful training comments also
 target. The consistency violation rate (\cvr) is the share of predicted tuples that break
 Eq.~\eqref{eq:rule}.
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=4pt]},
-  box/.style={draw=cink!60, rounded corners=2pt, align=center, inner sep=3pt, minimum height=0.5cm},
-  hd/.style={box, minimum width=1.05cm}]
-\node[align=center] (x) {Comment\\$x$};
-\node[box, right=0.3cm of x, minimum width=1.5cm] (enc) {BanglaBERT\\mean pooling};
-\node[hd, right=0.45cm of enc, yshift=0.6cm] (ht) {Type};
-\node[hd, right=0.45cm of enc] (hg) {Target};
-\node[hd, right=0.45cm of enc, yshift=-0.6cm] (hs) {Severity};
-\node[draw=cink!35, dashed, rounded corners=3pt, inner sep=3pt, fit=(ht)(hg)(hs)] (heads) {};
-\draw[->] (x) -- (enc);
-\foreach \h in {ht,hg,hs} \draw[->] (enc.east) -- (\h.west);
-\node[box, draw=corange, right=0.55cm of heads.north east, anchor=north west, yshift=0.15cm, text width=2.6cm] (tr)
-  {\textbf{Train it}\\$\sum_h \ell_h + \lambda\,\mathcal{L}_{\mathrm{cons}}$};
-\node[box, draw=cblue, right=0.55cm of heads.south east, anchor=south west, yshift=-0.15cm, text width=2.6cm] (de)
-  {\textbf{Decode it}\\argmax $\mid$ repair $\mid$ legal argmax over $\legal$};
-\draw[->, corange, thick] (heads.east) ++(0,0.05) -- (tr.west);
-\draw[->, cblue, thick] (heads.east) ++(0,-0.05) -- (de.west);
-\end{tikzpicture}
-\caption{Two places to enforce Eq.~\eqref{eq:rule}: a consistency loss on the heads'
-probabilities during training (top), or a decoding rule on their outputs at inference (bottom).}
-\label{fig:method}
-\end{figure}
+
 
 \subsection{Multi-task encoder}
 BanglaBERT \cite{bhattacharjee2022banglabert} encodes the comment, and mean pooling feeds
@@ -183,10 +175,14 @@ three heads (Fig.~\ref{fig:method}). Each head has one 256-unit hidden layer and
 multi-sample dropout (five samples, $p=0.3$) \cite{inoue2019msd}, and is trained with a
 focal loss \cite{lin2017focal}, $\ell=-w_y(1-p_y)^{\gamma}\log p_y$, with $\gamma=1.5$ and
 class weights $w_c\propto(N/Kn_c)^{0.25}$. The weights scale the loss but do not enter
-$p_y$. This detail matters: when the weights are folded into $p_y$, a common mistake,
-Official 1C at seed 42 falls from \vDiagFinalOfficialOnec{} to \vDiagBuggyOfficialOnec.
+$p_y$. This detail matters (Table~\ref{tab:diagnostics}): when the weights are folded
+into $p_y$, a common mistake, Official 1C at seed 42 falls from \vDiagFinalOfficialOnec{}
+to \vDiagBuggyOfficialOnec{} and Type macro-F1 from \vDiagFinalTypeMacroFOne{} to
+\vDiagBuggyTypeMacroFOne. We therefore compare all methods against this strong baseline.
 
-\subsection{Consistency losses}
+\input{tables/tab_diagnostics_compact.tex}
+
+\subsection{Consistency losses}\label{sec:mlosses}
 Let $\pi=P(t{=}\lnone)$, $\tau=P(g{=}\lnone)$ and $\sigma=P(s{=}\llittle)$. The
 \emph{additive} penalty adds up the probability of each kind of violation:
 $\mathcal{L}_{\text{add}}=\pi[(1-\tau)+(1-\sigma)+2P(s{=}\text{Severe})]$. The \emph{exact
@@ -204,7 +200,7 @@ Type probabilities into the Target and Severity heads. The training objective is
 $\sum_h\ell_h+\lambda_e\mathcal{L}$, with $\lambda_e$ rising linearly from 0.01 to 1 over
 eight epochs.
 
-\subsection{Decoding}
+\subsection{Decoding}\label{sec:mdecoding}
 \emph{Argmax} takes each head's most probable label. \emph{Rule repair} sets Target and
 Severity to \lnone{} and \llittle{} whenever the predicted Type is \lnone. \emph{Calibrated
 legal argmax} first calibrates each head with a temperature fitted on the development set
@@ -287,9 +283,14 @@ Fig.~\ref{fig:threshold}): exact match differs by at most \vThrMaxAbsExactGap{} 
 (Fig.~\ref{fig:lambda}): as the maximum EG weight $\lambda_{\max}$ grows from 0 to 5,
 \cvr{} falls from \vAblLamZeropZeroCvrPct\% to \vAblLamFivepZeroCvrPct\% and exact match
 from \vAblLamZeropZeroJointExactMatch{} to \vAblLamFivepZeroJointExactMatch{} (Spearman
-$\rho=\vAblSpearmanExactRho$).
+$\rho=\vAblSpearmanExactRho$). Other loss variants behave the same way
+(Table~\ref{tab:ablations}): a constant weight without warm-up and the additive penalty
+without its Severe term also cut violations to at most \vAblSchedConstantOnepZeroCvrPct\%
+and lower exact match to \vAblSchedConstantOnepZeroJointExactMatch{} and
+\vAblSevereTermZerovJointExactMatch.
 
 \input{tables/tab_threshold.tex}
+\input{tables/tab_ablations_compact.tex}
 
 \begin{figure}[t]
 \centering
@@ -340,7 +341,47 @@ $\vLowFFiveEgDeltaJointExactMatch$ (EG, $p=\vLowFFiveEgPJointExactMatch$). No lo
 Official 1C significantly at any size, and the threshold-shifted unconstrained model again
 matches each loss's exact match to within \vLowThrMaxAbsExactGap.
 
-% Comparison table (Conclusion) defined here so the full-width float lands near the end.
+\subsection{Which classes are affected?}\label{sec:perclass}
+\input{tables/tab_per_class_compact.tex}
+Per-class F1 confirms the threshold view (Table~\ref{tab:per_class}). The additive penalty
+lowers F1 for the \lnone{} type from \vPcTypeNoneUnc{} to \vPcTypeNoneAdd{} and raises it
+for Abusive, the hate type closest to the benign boundary, from \vPcTypeAbusiveUnc{} to
+\vPcTypeAbusiveAdd. Target and Severity classes change by less than 0.02. The losses do not
+rescue rare classes: Sexism, with \vPcTypeSexismN{} test comments, stays near 0.1 F1 under
+every model (\vPcTypeSexismUnc, \vPcTypeSexismAdd{} and \vPcTypeSexismEg).
+
+
+
+\subsection{Generative LLMs under the same rule}\label{sec:llm}
+\input{tables/tab_llm_compact.tex}
+We prompt TigerLLM-1B \cite{raihan2025tigerllm} and Qwen2.5-3B \cite{qwen2024qwen25} with
+six labelled examples, one per Type, and also fine-tune TigerLLM with QLoRA
+\cite{dettmers2023qlora} on 15,000 training comments. Each model is decoded in four ways, from free generation (L0) to
+decoding that makes violations impossible (L2a, L2b). On a 1,000-comment test slice
+(Table~\ref{tab:llm}), the best LLM, fine-tuned TigerLLM with free generation, reaches
+Official 1C \vLlmQloraLZeroOfficialOnec, against \vLlmSliceBertUncRawOfficialOnec{} for
+BanglaBERT and \vLlmSliceMajorityOfficialOnec{} for predicting \lnone{} everywhere. Qwen2.5
+answers all-\lnone{} for \vLlmQwenLZeroAllNonePct\% of comments. Restricting TigerLLM to the
+label schema (L1) even raises its \cvr{} to \vLlmTigerLOneCvrAllPct\%, and enforcing the
+rule (L2a, L2b) removes violations without improving accuracy. A valid, consistent output
+is not a correct one.
+
+\subsection{Do the losses change the explanations?}\label{sec:expl}
+\input{tables/tab_eraser_compact.tex}
+\input{tables/tab_plausibility_compact.tex}
+On the 1,000-comment slice, EG makes the Type head's top-ranked tokens matter more for its
+prediction (Table~\ref{tab:eraser}): ERASER comprehensiveness \cite{deyoung2020eraser} rises by
+\vEraserTypeAttnCompRelchange\% for attention and \vEraserTypeGxiCompRelchange\% for
+gradient$\times$input \cite{shrikumar2016gxi}. However, sufficiency gets worse (attention:
+\vEraserTypeAttnUncSuff{} to \vEraserTypeAttnEgSuff; lower is better), so faithfulness
+changes in both directions; the Target and Severity heads barely change. Against the human explanations of BANHADEX
+(Table~\ref{tab:plausibility}), gradient$\times$input finds the explanation words well above
+chance, and EG does not change this. Scoring word pieces against whole words, an easy
+mistake with WordPiece models, would understate this F1 (\vBhxPlausUncGxiWordMaxFOne{}) as
+\vBhxPlausUncGxiNbThreeOriginalFOne.
+
+% ════════════════════════════════════════════════════════════════════
+% Comparison table (Conclusion) (full-width float; defined after the single-column tables so float order is kept).
 \begin{table*}[t]
 \centering
 \caption{This work and major prior work (\yes: yes; \no: no; \partly: partly). Tr: label rule
@@ -365,52 +406,31 @@ Grammar-guided decoding \cite{willard2023outlines,dong2025xgrammar} & general & 
 \end{tabular}
 \end{table*}
 
-\subsection{Generative LLMs under the same rule}\label{sec:llm}
-\input{tables/tab_llm_compact.tex}
-We prompt TigerLLM-1B \cite{raihan2025tigerllm} and Qwen2.5-3B \cite{qwen2024qwen25} with
-six labelled examples, one per Type, and also fine-tune TigerLLM with QLoRA
-\cite{dettmers2023qlora} on 15,000 training comments. Each model is decoded in four ways, from free generation (L0) to
-decoding that makes violations impossible (L2a, L2b). On a 1,000-comment test slice
-(Table~\ref{tab:llm}), the best LLM, fine-tuned TigerLLM with free generation, reaches
-Official 1C \vLlmQloraLZeroOfficialOnec, against \vLlmSliceBertUncRawOfficialOnec{} for
-BanglaBERT and \vLlmSliceMajorityOfficialOnec{} for predicting \lnone{} everywhere. Qwen2.5
-answers all-\lnone{} for \vLlmQwenLZeroAllNonePct\% of comments. Restricting TigerLLM to the
-label schema (L1) even raises its \cvr{} to \vLlmTigerLOneCvrAllPct\%, and enforcing the
-rule (L2a, L2b) removes violations without improving accuracy. A valid, consistent output
-is not a correct one.
-
-\subsection{Do the losses change the explanations?}\label{sec:expl}
-\input{tables/tab_plausibility_compact.tex}
-On the 1,000-comment slice, EG makes the Type head's top-ranked tokens matter more for its
-prediction: ERASER comprehensiveness \cite{deyoung2020eraser} rises by
-\vEraserTypeAttnCompRelchange\% for attention and \vEraserTypeGxiCompRelchange\% for
-gradient$\times$input \cite{shrikumar2016gxi}. However, sufficiency gets worse (attention:
-\vEraserTypeAttnUncSuff{} to \vEraserTypeAttnEgSuff; lower is better), so faithfulness
-changes in both directions. Against the human explanations of BANHADEX
-(Table~\ref{tab:plausibility}), gradient$\times$input finds the explanation words well above
-chance, and EG does not change this. Scoring word pieces against whole words, an easy
-mistake with WordPiece models, would understate this F1 (\vBhxPlausUncGxiWordMaxFOne{}) as
-\vBhxPlausUncGxiNbThreeOriginalFOne.
-
-% ════════════════════════════════════════════════════════════════════
 \section{Discussion and Limitations}
 
-When the rule is known and can be checked at inference time, as in BLP-2025
-Subtask~1C, our results favour decoding: it is exact, costs nothing and keeps the
-classifier's accuracy. The consistency losses act as a recall control rather than as a
-source of new knowledge; the same effect is available by moving one threshold, which is
-also easier to tune to a moderation policy. A second lesson concerns baselines: a weak
-classification loss makes the multi-task model less accurate, and gains reported against
-such a baseline may come from the baseline rather than from the method.
+\textbf{Practical implications.} When the rule is known and can be checked at inference
+time, as in BLP-2025 Subtask~1C, our results favour decoding: it is exact, costs nothing
+and keeps the classifier's accuracy. The consistency losses act as a recall control rather
+than as a source of new knowledge; the same effect is available by moving one threshold,
+which is also easier to tune to a moderation policy. Baselines matter too: a weak
+classification loss makes the multi-task model far less accurate
+(Table~\ref{tab:diagnostics}), and gains reported against such a baseline may come from the
+baseline rather than from the method.
 
-The study has limits. Each configuration uses three seeds, so the $t$-tests have two
-degrees of freedom; we therefore also report bootstrap intervals and a retraining noise
-floor. The $\lambda$ sweep and the explanation analyses use one seed. Both datasets come
-from Bengali social media, and the rule is simple; richer constraints that cannot be
-checked cheaply at inference may still favour training-time losses. The LLM results cover
-small models and one prompt format.
+\textbf{Limitations.} Each configuration uses three seeds, so the $t$-tests have two degrees
+of freedom; we therefore also report bootstrap intervals and a retraining noise floor. The
+$\lambda$ sweep and the explanation analyses use one seed. Both datasets come from Bengali
+social media, and the rule is simple; richer constraints that cannot be checked cheaply at
+inference may still favour training-time losses. The LLM results cover small models and
+one prompt format.
 
-% ════════════════════════════════════════════════════════════════════
+\textbf{Ethical considerations.} We use public research datasets and report only aggregate
+results; no comment text is shown. Automatic hate speech labels are error-prone, especially
+for rare classes such as Sexism, so these models should support human moderators rather
+than replace them. Consistent labels make a system easier to audit, but consistency does not
+imply correctness, as our LLM results show. Code and results will be released upon
+acceptance.
+
 \section{Conclusion and Future Work}
 
 
